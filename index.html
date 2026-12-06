@@ -1015,7 +1015,7 @@ textarea:focus {
   <style id="index-page-styles">
     /* =====================================================
        PAGE-SPECIFIC STYLES (Strictly Scoped to index.html)
-       Pure Obsidian, Steel Silver & Crisp White Palette
+       Obsidian, Steel Silver & Crisp White + Celestial Icon Accents
     ===================================================== */
 
     /* Profile Image Ambient Breathing Glow */
@@ -1086,7 +1086,7 @@ textarea:focus {
       100% { transform: scale(0.95); opacity: 0.75; }
     }
 
-    /* Introduction & Smooth Growing Window */
+    /* Introduction & Dynamic Growing Window */
     .intro-text {
       max-width: 850px;
       margin: 0 auto;
@@ -1106,22 +1106,22 @@ textarea:focus {
       font-family: 'Space Grotesk', sans-serif;
       color: var(--heading);
       margin-bottom: 18px;
-      animation: fadeGlowIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeGlowIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .para-wrapper {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transform: translateY(10px);
-      filter: blur(3px);
+      transform: translateY(12px);
+      filter: blur(4px);
       margin-bottom: 0;
       transition:
-        grid-template-rows 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-        margin-bottom 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.0s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.9s ease;
+        grid-template-rows 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-bottom 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 2.0s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 2.0s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.8s ease;
     }
 
     .para-wrapper.visible {
@@ -1130,6 +1130,7 @@ textarea:focus {
       transform: translateY(0);
       filter: blur(0);
       margin-bottom: 20px;
+      animation: mildParaFlash 2.4s ease-out forwards;
     }
 
     .para-wrapper.visible:last-child {
@@ -1144,11 +1145,20 @@ textarea:focus {
       margin: 0;
     }
 
+    @keyframes mildParaFlash {
+      0% {
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
+      }
+      100% {
+        text-shadow: 0 0 0px rgba(255, 255, 255, 0);
+      }
+    }
+
     @keyframes fadeGlowIn {
       from {
         opacity: 0;
         transform: translateY(8px);
-        text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
       }
       to {
         opacity: 1;
@@ -1158,23 +1168,23 @@ textarea:focus {
     }
 
     /* =====================================================
-       RESEARCH & TECHNICAL SNAPSHOT (4-CARD MONOCHROME GRID)
+       RESEARCH & TECHNICAL SNAPSHOT (4-CARD GRID)
     ===================================================== */
     .glance-wrap {
       margin-top: 38px;
-      padding-top: 28px;
+      padding-top: 26px;
       border-top: 1px solid var(--border);
     }
 
     .glance-label {
-      text-align: center;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       color: var(--text-muted);
-      margin: 0 0 20px;
+      text-align: center;
+      margin-bottom: 20px;
     }
 
     .glance-grid {
@@ -1184,7 +1194,7 @@ textarea:focus {
     }
 
     .glance-card {
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(16, 16, 24, 0.72);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 18px;
@@ -1193,27 +1203,28 @@ textarea:focus {
     }
 
     .glance-card:hover {
-      background: rgba(255, 255, 255, 0.055);
       border-color: var(--border-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      background: rgba(22, 22, 32, 0.9);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
     }
 
     .glance-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--heading);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       transition: var(--transition);
     }
 
-    /* Vibrant Celestial Icon Accent Badges */
+    .glance-card:hover .glance-icon {
+      transform: scale(1.07);
+    }
+
     .icon-cyan {
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.12);
@@ -1240,17 +1251,6 @@ textarea:focus {
       background: rgba(167, 139, 250, 0.12);
       border-color: rgba(167, 139, 250, 0.3);
       box-shadow: 0 0 14px rgba(167, 139, 250, 0.14);
-    }
-
-    .chip-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      flex-shrink: 0;
     }
 
     .glance-card h3 {
@@ -1280,7 +1280,6 @@ textarea:focus {
       margin-bottom: 24px;
     }
 
-    /* Scoped reset against global button style in style.css */
     button.tab-btn {
       position: relative;
       overflow: hidden;
@@ -1354,7 +1353,6 @@ textarea:focus {
       transform: scale(1);
     }
 
-    /* Silver-White Auto-Slide Progress Bar */
     .carousel-progress-track {
       width: 100%;
       height: 3px;
@@ -1434,202 +1432,76 @@ textarea:focus {
     }
 
     /* =====================================================
-       "ASK ABOUT MY WORK" LAUNCHER WINDOW (#ask-ai)
-       Obsidian, Steel Silver & Crisp White Observatory Theme
-    ===================================================== */
-    section.ai-launcher-section {
-      text-align: center;
-      padding: 54px 40px;
-      background:
-        radial-gradient(ellipse 65% 50% at 75% 15%, rgba(255, 255, 255, 0.055), transparent 70%),
-        var(--panel);
-    }
-
-    .ai-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      margin-bottom: 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-hover);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--heading);
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.05);
-    }
-
-    .ai-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-      animation: pulse 2.5s infinite;
-      flex-shrink: 0;
-    }
-
-    /* Scoped override ONLY for the launcher heading */
-    .ai-launcher-section h2.ai-launcher-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
-      font-weight: 700;
-      text-transform: none;
-      letter-spacing: -0.02em;
-      border-bottom: none;
-      padding-bottom: 0;
-      margin: 0 0 14px;
-      color: var(--heading);
-    }
-
-    .ai-launcher-section h2.ai-launcher-title::after {
-      display: none;
-    }
-
-    .ai-launcher-subtitle {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 30px;
-      line-height: 1.75;
-    }
-
-    /* Centered 2-Row Flex-Wrap Grid of 4 Prompt Pills */
-    .ai-prompt-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      max-width: 720px;
-      margin: 0 auto 30px;
-    }
-
-    button.ai-prompt-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 999px;
-      background: rgba(16, 16, 24, 0.82);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0.01em;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-prompt-chip:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--heading);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 255, 255, 0.08);
-    }
-
-    /* High-Contrast Crisp White/Silver Pill CTA */
-    button.ai-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 28px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-      color: var(--background);
-      border: 1px solid #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      text-transform: none;
-      letter-spacing: 0.01em;
-      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.5);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-cta-btn:hover {
-      background: #ffffff;
-      color: var(--background);
-      border-color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 34px rgba(255, 255, 255, 0.28), 0 6px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    /* =====================================================
-       FLOATING "Ask AI" BUTTON & GEMINI CHAT DRAWER
+       COMPACT RIGHT-SIDE "Ask AI" TAB & FLOATING CHAT DRAWER
     ===================================================== */
     button.ai-fab {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       right: 20px;
       z-index: 9998;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
-      color: var(--background);
-      border: 1px solid #ffffff;
+      background: rgba(14, 14, 22, 0.92);
+      color: var(--heading);
+      border: 1px solid var(--border-hover);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       text-transform: none;
       letter-spacing: 0.02em;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 18px rgba(56, 189, 248, 0.14);
       cursor: pointer;
       transition: var(--transition);
     }
 
     button.ai-fab:hover {
-      background: #ffffff;
+      background: var(--heading);
       color: var(--background);
-      border-color: #ffffff;
+      border-color: var(--heading);
       transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 255, 255, 0.25);
     }
 
     .ai-drawer {
       position: fixed;
-      bottom: 78px;
+      bottom: 74px;
       right: 20px;
-      z-index: 9998;
-      width: min(410px, calc(100vw - 28px));
-      max-height: 74vh;
-      background: rgba(11, 11, 16, 0.96);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 255, 255, 0.06);
+      z-index: 9999;
+      width: min(390px, calc(100vw - 28px));
+      height: min(520px, calc(100vh - 110px));
       display: flex;
       flex-direction: column;
+      background: rgba(12, 12, 18, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 255, 255, 0.05);
       overflow: hidden;
       opacity: 0;
-      transform: translateY(14px) scale(0.97);
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(14px) scale(0.97);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
     }
 
     .ai-drawer.open {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      visibility: visible;
       pointer-events: auto;
+      transform: translateY(0) scale(1);
     }
 
     .ai-chat-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px;
+      padding: 12px 14px;
       background: rgba(255, 255, 255, 0.035);
       border-bottom: 1px solid var(--border);
     }
@@ -1638,140 +1510,54 @@ textarea:focus {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .ai-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      flex-shrink: 0;
+    }
+
+    .ai-status-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .ai-status-meta > span:first-child {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--heading);
     }
 
-    .ai-status-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
     .ai-status-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 500;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    .ai-status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-      animation: pulse 2.5s infinite;
-      flex-shrink: 0;
-    }
-
-    .ai-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 260px;
-      max-height: 46vh;
-      scroll-behavior: smooth;
-    }
-
-    .ai-messages::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .ai-messages::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-
-    .ai-msg {
-      max-width: 88%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      line-height: 1.62;
-      word-wrap: break-word;
-    }
-
-    .ai-msg p {
-      margin: 0 0 8px;
-    }
-
-    .ai-msg p:last-child {
-      margin-bottom: 0;
-    }
-
-    .ai-msg ul {
-      margin: 6px 0 8px;
-      padding-left: 18px;
-    }
-
-    .ai-msg li {
-      margin-bottom: 4px;
-    }
-
-    .ai-msg a {
-      color: #38bdf8;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .ai-msg a:hover {
-      color: #ffffff;
-    }
-
-    .ai-msg code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 0.82rem;
-    }
-
-    .ai-msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-      color: var(--background);
-      border-bottom-right-radius: 4px;
-      font-weight: 500;
-    }
-
-    .ai-msg.model {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
-
-    .ai-followups {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    button.ai-followup-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
+    button.ai-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0.01em;
+      color: var(--text);
       box-shadow: none;
+      letter-spacing: 0;
+      text-transform: none;
       cursor: pointer;
       transition: var(--transition);
     }
 
-    button.ai-followup-btn:hover {
+    button.ai-icon-btn:hover {
       background: rgba(255, 255, 255, 0.14);
       color: var(--heading);
       border-color: var(--border-hover);
@@ -1779,16 +1565,111 @@ textarea:focus {
       box-shadow: none;
     }
 
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .ai-msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      word-wrap: break-word;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--heading);
+      color: var(--background);
+      font-weight: 500;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-msg.model {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-msg.model p {
+      margin: 0 0 8px;
+    }
+
+    .ai-msg.model p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ai-msg.model ul {
+      margin: 6px 0 8px;
+      padding-left: 18px;
+    }
+
+    .ai-msg.model li {
+      margin-bottom: 4px;
+    }
+
+    .ai-msg.model a {
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ai-msg.model code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82em;
+    }
+
+    .ai-followups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    button.ai-followup-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      box-shadow: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-followup-chip:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--heading);
+      transform: translateY(-1px);
+      box-shadow: none;
+    }
+
     .ai-typing {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 10px 14px;
-      align-self: flex-start;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      border-bottom-left-radius: 4px;
     }
 
     .ai-typing span {
@@ -1796,14 +1677,14 @@ textarea:focus {
       height: 6px;
       border-radius: 50%;
       background: #94a3b8;
-      animation: aiBounce 1.2s infinite ease-in-out;
+      animation: typingBounce 1.2s infinite ease-in-out;
     }
 
     .ai-typing span:nth-child(2) { animation-delay: 0.16s; }
     .ai-typing span:nth-child(3) { animation-delay: 0.32s; }
 
-    @keyframes aiBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
       40% { transform: translateY(-4px); opacity: 1; }
     }
 
@@ -1811,21 +1692,20 @@ textarea:focus {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(10, 10, 16, 0.9);
     }
 
     .ai-input {
       flex: 1;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(16, 16, 24, 0.9);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--heading);
       font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-      transition: var(--transition);
+      font-size: 0.84rem;
     }
 
     .ai-input::placeholder {
@@ -1836,18 +1716,18 @@ textarea:focus {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       border-radius: 50%;
       background: var(--heading);
       color: var(--background);
       border: 1px solid var(--heading);
-      text-transform: none;
-      letter-spacing: 0;
       box-shadow: none;
-      cursor: pointer;
+      letter-spacing: 0;
+      text-transform: none;
       flex-shrink: 0;
+      cursor: pointer;
       transition: var(--transition);
     }
 
@@ -1855,8 +1735,8 @@ textarea:focus {
       background: #e2e8f0;
       border-color: #e2e8f0;
       color: var(--background);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
     }
 
     button.ai-send-btn:disabled {
@@ -1865,39 +1745,11 @@ textarea:focus {
       transform: none;
     }
 
-    button.ai-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0.02em;
-      box-shadow: none;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--heading);
-      border-color: var(--border-hover);
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* Position Background Credit cleanly at bottom-left so it never overlaps .ai-fab */
+    /* Background Image Credit positioned at Bottom-Left to avoid overlap with Ask AI tab */
     .bg-credit {
-      left: 18px;
       right: auto;
-      bottom: 14px;
+      left: 18px;
+      transition: opacity 1.4s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .bg-credit.fade-out {
@@ -1910,7 +1762,7 @@ textarea:focus {
       pointer-events: auto;
     }
 
-    /* Responsive Adjustments for Scoped Elements */
+    /* Responsive Adjustments */
     @media (max-width: 900px) {
       .glance-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1940,29 +1792,20 @@ textarea:focus {
         padding: 22px 18px;
       }
 
-      section.ai-launcher-section {
-        padding: 36px 20px;
-      }
-
-      button.ai-prompt-chip {
-        font-size: 0.82rem;
-        padding: 10px 15px;
-      }
-
       button.ai-fab {
         bottom: 16px;
         right: 14px;
-        padding: 10px 16px;
+        padding: 9px 14px;
       }
 
       .ai-drawer {
         right: 14px;
-        bottom: 70px;
+        bottom: 66px;
       }
 
       .bg-credit {
         left: 12px;
-        bottom: 12px;
+        bottom: 10px;
         max-width: 58vw;
       }
     }
@@ -1976,7 +1819,7 @@ textarea:focus {
     src="images/profile.jpg"
     alt="Manjunath Bestha"
     class="profile-avatar"
-    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 180 180&quot;><defs><radialGradient id=&quot;g&quot; cx=&quot;35%&quot; cy=&quot;30%&quot; r=&quot;75%&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#1e2433&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/></radialGradient></defs><rect width=&quot;180&quot; height=&quot;180&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;90&quot; cy=&quot;90&quot; r=&quot;82&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.16)&quot; stroke-width=&quot;1.5&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, Inter, sans-serif&quot; font-size=&quot;54&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;>MB</text><text x=&quot;50%&quot; y=&quot;74%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#94a3b8&quot; font-family=&quot;Inter, sans-serif&quot; font-size=&quot;11&quot; letter-spacing=&quot;3&quot;>IIA · HANLE</text></svg>');"
+    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><radialGradient id=&quot;g&quot; cx=&quot;50%&quot; cy=&quot;40%&quot; r=&quot;65%&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#1e293b&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/></radialGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;88&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.22)&quot; stroke-width=&quot;1.5&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;>MB</text></svg>');"
   >
   <h1>Manjunath Bestha</h1>
   <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
@@ -1999,7 +1842,6 @@ textarea:focus {
         <span class="dropdown-label">On This Page</span>
         <a href="#about" class="active-sub">About Me</a>
         <a href="#research-interests">Research Interests</a>
-        <a href="#ask-ai">Ask AI About Me</a>
       </div>
     </div>
 
@@ -2060,7 +1902,6 @@ textarea:focus {
         <span class="dropdown-label">Home Page</span>
         <a href="#about">About Me</a>
         <a href="#research-interests">Research Interests</a>
-        <a href="#ask-ai">Ask AI About Me</a>
 
         <div class="dropdown-divider"></div>
 
@@ -2075,7 +1916,7 @@ textarea:focus {
   <div class="center-text">
 
     <p class="greeting-heading">
-      Hello, welcome to my research page.
+      Hi there! 👋
     </p>
 
     <div class="intro-text">
@@ -2127,7 +1968,6 @@ textarea:focus {
 
       <div class="glance-card">
         <div class="glance-icon icon-cyan" aria-hidden="true">
-          <!-- Optical Prism & Refracting Rays SVG -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 4 19 20 19 12 3"/><path d="M2 13l5.2-1.5"/><path d="M16.8 11.5L22 9"/><path d="M17.4 13L22 13"/><path d="M18 14.5L22 17"/></svg>
         </div>
         <h3>Optical Design</h3>
@@ -2136,7 +1976,6 @@ textarea:focus {
 
       <div class="glance-card">
         <div class="glance-icon icon-amber" aria-hidden="true">
-          <!-- Ringed Exoplanet with Transit Orbit SVG -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M2.5 14.5c2.2 2.2 7.8 1.5 12.6-1.2 4.8-2.7 7-6.3 5.4-8.3-1.6-2-6.7-1.2-11.5 1.5"/><circle cx="18.5" cy="6.5" r="1.2"/></svg>
         </div>
         <h3>Exoplanet Spectroscopy</h3>
@@ -2145,7 +1984,6 @@ textarea:focus {
 
       <div class="glance-card">
         <div class="glance-icon icon-emerald" aria-hidden="true">
-          <!-- Precision Mechanical Gear / Lens Mount SVG -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.93 4.93l2.12 2.12"/><path d="M16.95 16.95l2.12 2.12"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.93 19.07l2.12-2.12"/><path d="M16.95 7.05l2.12-2.12"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3 2.5"/></svg>
         </div>
         <h3>Optomechanics &amp; FEA</h3>
@@ -2154,7 +1992,6 @@ textarea:focus {
 
       <div class="glance-card">
         <div class="glance-icon icon-violet" aria-hidden="true">
-          <!-- Spectral Waveform / Terminal Chart SVG -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 14h2.5l1.5-5 2 8 2-6 1.5 3H18"/></svg>
         </div>
         <h3>Data &amp; Modeling</h3>
@@ -2267,64 +2104,6 @@ textarea:focus {
 </section>
 
 
-<!-- SECTION 3: "ASK ABOUT MY WORK" AI LAUNCHER WINDOW -->
-<section id="ask-ai" class="ai-launcher-section">
-
-  <div class="ai-badge">
-    <span class="ai-badge-dot"></span>
-    <span>Interactive AI Academic Assistant</span>
-  </div>
-
-  <h2 class="ai-launcher-title">Ask About My Work</h2>
-
-  <p class="ai-launcher-subtitle">
-    Have a question about my PhD thesis, HROS-TMT optical designs, KELT-9 b observations, software stack—or any general astronomy, physics, or everyday question? Pick a topic below or start a conversation directly.
-  </p>
-
-  <!-- 2-Row Flex-Wrap Grid of 4 Prompt Pills -->
-  <div class="ai-prompt-grid" role="group" aria-label="Suggested questions">
-    <button type="button" class="ai-prompt-chip" data-prompt="What is your PhD thesis about?">
-      <span class="chip-icon icon-amber" aria-hidden="true">
-        <!-- Academic Mortarboard SVG -->
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
-      </span>
-      <span>What is your PhD thesis about?</span>
-    </button>
-
-    <button type="button" class="ai-prompt-chip" data-prompt="Tell me about the HROS-TMT ADC design">
-      <span class="chip-icon icon-cyan" aria-hidden="true">
-        <!-- Telescope / Optical Lens SVG -->
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l13-7 3 6-13 7-3-6z"/><path d="M11 16l-2 5"/><path d="M13 15l3 6"/><path d="M16 6l2-1 3 6-2 1"/></svg>
-      </span>
-      <span>Tell me about the HROS-TMT ADC design</span>
-    </button>
-
-    <button type="button" class="ai-prompt-chip" data-prompt="How do you study KELT-9 b?">
-      <span class="chip-icon icon-amber" aria-hidden="true">
-        <!-- Ringed Planet SVG -->
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M3 15c2 2 7.5 1.2 12-1.5s6.5-6 5-7.8c-1.5-1.8-6.5-1-11 1.6"/></svg>
-      </span>
-      <span>How do you study KELT-9 b?</span>
-    </button>
-
-    <button type="button" class="ai-prompt-chip" data-prompt="What technical tools & software do you use?">
-      <span class="chip-icon icon-violet" aria-hidden="true">
-        <!-- Code / Terminal SVG -->
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-      </span>
-      <span>What technical tools &amp; software do you use?</span>
-    </button>
-  </div>
-
-  <!-- High-Contrast Pill CTA Button -->
-  <button type="button" class="ai-cta-btn" id="open-ai-cta">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
-    <span>Open AI Chat Assistant</span>
-  </button>
-
-</section>
-
-
 <footer>
   <p>© Manjunath Bestha</p>
 </footer>
@@ -2339,9 +2118,9 @@ textarea:focus {
 </div>
 
 
-<!-- Floating Bottom-Right "Ask AI" Button -->
-<button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Research Assistant">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
+<!-- Compact Floating Right-Side "Ask AI" Tab -->
+<button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Assistant">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
   <span>Ask AI</span>
 </button>
 
@@ -2443,13 +2222,13 @@ textarea:focus {
   }
 
   /* =====================================================
-     2. SMOOTH BIO REVEAL & CAROUSEL BINDINGS
+     2. DYNAMIC BIO REVEAL & CAROUSEL BINDINGS
   ===================================================== */
   document.addEventListener("DOMContentLoaded", function () {
-    // Crisp, responsive paragraph reveal (350ms initial, 900ms stagger)
+    // Original smooth paragraph-by-paragraph dynamic expansion (every 5.5s)
     const wrappers = document.querySelectorAll(".para-wrapper");
-    const initialDelay = 350;
-    const delayBetweenParas = 900;
+    const initialDelay = 600;
+    const delayBetweenParas = 5500;
 
     wrappers.forEach((wrapper, index) => {
       setTimeout(() => {
@@ -2529,13 +2308,12 @@ textarea:focus {
   /* =====================================================
      4. 3-TIER UNRESTRICTED HYBRID AI ASSISTANT
      - Tier 1: Live Gemini (via GEMINI_PROXY_URL or runtime-injected key)
-     - Tier 2: Built-in Academic Knowledge Engine (Manjunath's full profile)
-     - Tier 3: Unrestricted General Q&A (Safe Math Evaluator + CORS Wikipedia API)
+     - Tier 2: Academic Knowledge Engine (only for Manjunath's profile)
+     - Tier 3: Unrestricted General Q&A (Safe Math + CORS Wikipedia API)
   ===================================================== */
   (function initAIAssistant() {
-    // Optional: Paste a Cloudflare Worker / backend proxy URL for live Gemini on static hosting.
     const GEMINI_PROXY_URL = "";
-    const RUNTIME_GEMINI_API_KEY = ""; // Automatically provided in Canvas runtime; safely bypassed on static GitHub Pages.
+    const RUNTIME_GEMINI_API_KEY = "";
 
     const drawerMessages = document.getElementById("drawer-messages");
     const drawerForm = document.getElementById("drawer-chat-form");
@@ -2544,18 +2322,16 @@ textarea:focus {
     const drawerResetBtn = document.getElementById("drawer-reset-btn");
     const drawerCloseBtn = document.getElementById("drawer-close-btn");
     const aiFab = document.getElementById("ai-fab");
-    const openAiCta = document.getElementById("open-ai-cta");
     const aiDrawer = document.getElementById("ai-drawer");
-    const launcherChips = document.querySelectorAll(".ai-prompt-chip");
 
     const WELCOME_TEXT =
-      "Hello! I am Manjunath Bestha's AI assistant. Ask me about his **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b spectroscopy**, or **technical stack**—or ask me **any general question** (astronomy, physics, math, coding, or everyday topics)!";
+      "Hi! Ask me about **Manjunath's research** (PhD thesis, HROS–TMT ADC, KELT-9 b) or **any general question** (astronomy, science, math, or everyday topics).";
 
     const DEFAULT_FOLLOWUPS = [
       "What is your PhD thesis about?",
       "Tell me about the HROS-TMT ADC design",
       "How do you study KELT-9 b?",
-      "What is an atmospheric dispersion corrector?"
+      "What are exoplanets?"
     ];
 
     const SYSTEM_INSTRUCTION = `You are a helpful, concise, and scientifically accurate AI assistant on Manjunath Bestha's personal academic website.
@@ -2662,7 +2438,7 @@ You have two roles:
       }
     ];
 
-    let messages = []; // { role: 'user' | 'model', text: string, followups?: string[] }
+    let messages = [];
     let isBusy = false;
 
     function escapeHTML(str) {
@@ -2739,12 +2515,12 @@ You have two roles:
           const followWrap = document.createElement("div");
           followWrap.className = "ai-followups";
           msg.followups.forEach((qText) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "ai-followup-btn";
-            btn.textContent = qText;
-            btn.addEventListener("click", () => sendUserMessage(qText));
-            followWrap.appendChild(btn);
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "ai-followup-chip";
+            chip.textContent = qText;
+            chip.addEventListener("click", () => sendUserMessage(qText));
+            followWrap.appendChild(chip);
           });
           drawerMessages.appendChild(followWrap);
         }
@@ -2753,7 +2529,6 @@ You have two roles:
       if (showTyping) {
         const typing = document.createElement("div");
         typing.className = "ai-typing";
-        typing.setAttribute("aria-label", "Assistant is typing");
         typing.innerHTML = "<span></span><span></span><span></span>";
         drawerMessages.appendChild(typing);
       }
@@ -2761,19 +2536,40 @@ You have two roles:
       drawerMessages.scrollTop = drawerMessages.scrollHeight;
     }
 
-    // Tier 2: Weighted Multi-Topic Academic Knowledge Engine (returns null if general query)
+    // Detect whether the user is asking about Manjunath specifically vs. a general question
+    function isPersonalProfileQuery(query) {
+      const q = query.toLowerCase().trim();
+      const personalTriggers = [
+        /\b(manjunath|bestha|you|your|yours|his|him|he|author|this site|this page)\b/,
+        /\b(hros|tmt|kelt[\s-]?9|hanle|iao|iia|calcutta|bengaluru|mo-hrts|mots|rasti|hors3s|icpeh|hfosc|hesp|wasp[\s-]?49|wasp[\s-]?121|hd\s?209458|petitradtrans|pyechelle)\b/,
+        /\b(phd|thesis|defense|postdoc|fellowship|cv|resume|contact|email|publication|publications|papers|proceedings|software stack|technical stack)\b/
+      ];
+      return personalTriggers.some((rx) => rx.test(q));
+    }
+
+    // Tier 2: Weighted Multi-Topic Academic Knowledge Engine (only for personal/profile queries)
     function queryAcademicKnowledgeEngine(query) {
       const q = query.toLowerCase().trim();
 
-      // Greetings
       if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)\b/.test(q) && q.length < 30) {
         return {
-          text: "Hello! I'm Manjunath Bestha's AI assistant. Ask me about his **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b spectroscopy**, or **any general question** in astronomy, math, or science!",
+          text: "Hello! Ask me about **Manjunath's work** (PhD thesis, HROS–TMT ADC, KELT-9 b) or **any general question** in astronomy, physics, math, or everyday topics.",
           followups: DEFAULT_FOLLOWUPS.slice(0, 3)
         };
       }
 
-      // Score all academic profile topics
+      if (/^(what is the (date|time)|what day is it|current (date|time))\b/.test(q)) {
+        const now = new Date();
+        return {
+          text: `It is currently **${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}** on **${now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}**.`,
+          followups: DEFAULT_FOLLOWUPS.slice(0, 2)
+        };
+      }
+
+      if (!isPersonalProfileQuery(q)) {
+        return null;
+      }
+
       let bestTopic = null;
       let bestScore = 0;
 
@@ -2813,7 +2609,6 @@ You have two roles:
         .replace(/\^/g, "**")
         .trim();
 
-      // Only allow numbers, operators, parentheses, spaces, and Math.sqrt/sin/cos/log/pi
       if (!/[0-9]/.test(cleaned) || !/[+\-*/()^]|\bsqrt\b/.test(cleaned)) return null;
       const safeExpr = cleaned
         .replace(/\bsqrt\(/g, "Math.sqrt(")
@@ -2838,39 +2633,50 @@ You have two roles:
 
     // Tier 3B: Free CORS-Enabled Wikipedia API for Unrestricted General Knowledge
     async function queryWikipediaGeneral(query) {
-      const searchTerm = query
-        .replace(/^(what is|what are|who is|who was|tell me about|explain|define|how does|where is)\s+/i, "")
+      const cleaned = query
+        .replace(/^(can you |could you |please )?(tell me |explain |define |describe )?(what all are|what all is|what are all|what are the types of|what are|what is|who is|who was|where is|when was|how does|how do|why does|why do|types of|list of)\s+/i, "")
+        .replace(/^(a |an |the )/i, "")
         .replace(/[?!.]+$/g, "")
         .trim();
 
+      const searchTerm = cleaned.length >= 2 ? cleaned : query.replace(/[?!.]+$/g, "").trim();
       if (!searchTerm || searchTerm.length < 2) return null;
 
       try {
-        const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=1&format=json&origin=*`;
+        const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=3&format=json&origin=*`;
         const searchRes = await fetch(searchUrl);
         if (!searchRes.ok) return null;
         const searchData = await searchRes.json();
-        const topHit = searchData?.query?.search?.[0];
-        if (!topHit || !topHit.title) return null;
+        const hits = searchData?.query?.search || [];
+        if (hits.length === 0) return null;
 
-        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topHit.title)}`;
+        const topTitle = hits[0].title;
+        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`;
         const summaryRes = await fetch(summaryUrl);
         if (!summaryRes.ok) return null;
         const summary = await summaryRes.json();
         if (!summary.extract) return null;
 
-        const pageLink = summary.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topHit.title)}`;
+        const pageLink = summary.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topTitle)}`;
+        const related = hits
+          .slice(1, 3)
+          .map((h) => `What is ${h.title}?`);
+
         return {
           text: `**${summary.title}**\n\n${summary.extract}\n\n[Read more on Wikipedia](${pageLink})`,
-          followups: ["What is your PhD thesis about?", "Tell me about the HROS-TMT ADC design"]
+          followups: [...related, "What is your PhD thesis about?"].slice(0, 3)
         };
       } catch (_) {
         return null;
       }
     }
 
-    // Tier 1: Live Gemini 2.5 Flash (via Proxy or Runtime-Injected Key)
+    // Tier 1: Live Gemini 2.5 Flash (only runs if Proxy URL or Runtime API key is present)
     async function callLiveGemini(apiHistory) {
+      if (!GEMINI_PROXY_URL && !RUNTIME_GEMINI_API_KEY) {
+        return null;
+      }
+
       const endpoint = GEMINI_PROXY_URL
         ? GEMINI_PROXY_URL
         : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${RUNTIME_GEMINI_API_KEY}`;
@@ -2917,11 +2723,9 @@ You have two roles:
         }));
 
       try {
-        // Tier 1: Live Gemini LLM (if proxy or runtime key works)
         let replyText = await callLiveGemini(apiHistory);
         let followups = DEFAULT_FOLLOWUPS.slice(0, 3);
 
-        // Tier 2: Local Academic Profile Knowledge Engine
         if (!replyText) {
           const academicResult = queryAcademicKnowledgeEngine(text);
           if (academicResult) {
@@ -2931,7 +2735,6 @@ You have two roles:
           }
         }
 
-        // Tier 3A: Safe Math Evaluator for arithmetic queries
         if (!replyText) {
           const mathResult = trySafeMathEval(text);
           if (mathResult) {
@@ -2940,7 +2743,6 @@ You have two roles:
           }
         }
 
-        // Tier 3B: Free CORS-Enabled Wikipedia API for general knowledge
         if (!replyText) {
           const wikiResult = await queryWikipediaGeneral(text);
           if (wikiResult) {
@@ -2949,7 +2751,6 @@ You have two roles:
           }
         }
 
-        // Friendly Fallback if nothing matched
         if (!replyText) {
           replyText =
             "I couldn't find an exact summary for that query right now. Try rephrasing with a specific topic (e.g., *\"What is an echelle spectrograph?\"*, *\"25 * 48\"*), or ask me anything about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, or **publications**!";
@@ -2983,7 +2784,6 @@ You have two roles:
       }
     }
 
-    // Bind Drawer Form & Controls
     if (drawerForm) {
       drawerForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -2993,26 +2793,14 @@ You have two roles:
 
     if (drawerResetBtn) drawerResetBtn.addEventListener("click", resetChat);
     if (aiFab) aiFab.addEventListener("click", () => toggleDrawer());
-    if (openAiCta) openAiCta.addEventListener("click", () => toggleDrawer(true));
     if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => toggleDrawer(false));
 
-    // Close drawer with Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && aiDrawer && aiDrawer.classList.contains("open")) {
         toggleDrawer(false);
       }
     });
 
-    // Bind Launcher Prompt Pills: open drawer & send immediately
-    launcherChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const prompt = chip.getAttribute("data-prompt");
-        toggleDrawer(true);
-        if (prompt) sendUserMessage(prompt);
-      });
-    });
-
-    // Initialize with welcome message
     resetChat();
   })();
 </script>
