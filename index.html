@@ -1,497 +1,2114 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <title>Manjunath Bestha | Exoplanets & Instrumentation</title>
+  <title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Manjunath Bestha — PhD Candidate in Astronomical Instrumentation & Exoplanet Spectroscopy at the Indian Institute of Astrophysics, Bengaluru.">
+  <link rel="stylesheet" href="style.css">
 
-  <!-- Google Fonts: Space Grotesk & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style id="existing-style-css">
+/* EXISTING style.css — Included here for standalone preview only. Remove this <style> block when deploying alongside your external style.css file. */
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#06080f',
-            midnight: '#0c1120',
-            starlight: '#e2e8f0',
-            nebula: '#38bdf8',
-          }
-        }
-      }
+/* =========================================================
+   PERSONAL RESEARCH WEBSITE
+   Obsidian, Steel Silver & Crisp White Observatory Theme
+========================================================= */
+
+/* -------------------------
+1. IMPORT FONTS
+------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+
+/* -------------------------
+2. ROOT VARIABLES (Obsidian, Silver & White Palette)
+------------------------- */
+
+:root {
+    --background: #060608;       /* Deep Observatory Night */
+    --background-soft: #0b0b10;
+
+    /* Translucent glass panels */
+    --panel: rgba(14, 14, 20, 0.88);
+    --panel-light: rgba(20, 20, 28, 0.94);
+    --panel-solid: #09090e;
+
+    /* Refined specular borders */
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(203, 213, 225, 0.4); /* Clean Silver Hover Border */
+
+    /* Crisp White & Silver Typography */
+    --text: #cbd5e1;             /* Clean Cool Silver Gray */
+    --text-muted: #94a3b8;       /* Muted Slate Gray */
+    --heading: #ffffff;          /* Pure White Headings */
+
+    /* Professional Steel Silver & White Accents */
+    --accent: #94a3b8;          /* Steel Silver Accent */
+    --accent-hover: #ffffff;    /* Pure White Highlight */
+    --accent-royal: #334155;    /* Deep Slate Blue-Gray */
+    --accent-glow: rgba(255, 255, 255, 0.08);
+
+    --radius: 12px;
+    --radius-sm: 6px;
+    --content-width: 1040px;
+
+    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.75);
+    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 255, 255, 0.08);
+    --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* -------------------------
+3. GLOBAL RESET
+------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+
+    color: var(--text);
+    background-color: var(--background);
+
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* -------------------------
+4. CINEMATIC BACKGROUND
+------------------------- */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(6, 6, 8, 0.4) 0%,
+            rgba(10, 10, 15, 0.8) 45%,
+            rgba(6, 6, 8, 0.98) 90%
+        ),
+        url("images/hct.png");
+
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.03);
+}
+
+/* Subtle neutral starlight glow */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse 90% 45% at 50% 0%,
+            rgba(255, 255, 255, 0.04),
+            transparent 70%
+        );
+}
+
+
+/* -------------------------
+5. TYPOGRAPHY
+------------------------- */
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--heading);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+    margin-top: 0;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+p {
+    margin: 0 0 18px;
+}
+
+small {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+
+/* -------------------------
+6. LINKS
+------------------------- */
+
+a {
+    color: var(--heading);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--text-muted);
+}
+
+
+/* -------------------------
+7. MAIN HERO HEADER
+------------------------- */
+
+header {
+    text-align: center;
+    padding: 95px 20px 35px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+header img {
+    width: 175px;
+    height: 175px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    padding: 4px;
+    background: rgba(14, 14, 20, 0.8);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.08);
+    transition: var(--transition);
+}
+
+header img:hover {
+    transform: scale(1.03);
+    border-color: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+header h1 {
+    margin: 0 0 12px;
+}
+
+header p {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--text);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    margin: 6px 0;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+
+/* -------------------------
+8. UNIVERSAL STICKY NAVIGATION
+------------------------- */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: fit-content;
+    max-width: 96%;
+    margin: 20px auto 50px;
+    padding: 8px 14px;
+    background: rgba(10, 10, 15, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    position: sticky;
+    top: 16px;
+    z-index: 9999;
+}
+
+nav > a,
+.nav-group > a,
+.nav-dropdown > span,
+.nav-dropdown > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 30px;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+}
+
+.nav-dropdown > span::after,
+.nav-dropdown > a::after,
+.nav-group > a::after {
+    content: "▾";
+    font-size: 11px;
+    color: var(--text-muted);
+    transition: transform 0.25s ease;
+}
+
+.nav-dropdown:hover > span::after,
+.nav-dropdown:hover > a::after,
+.nav-group:hover > a::after {
+    transform: rotate(180deg);
+    color: var(--heading);
+}
+
+nav > a:hover,
+nav > a.active,
+.nav-group:hover > a,
+.nav-dropdown:hover > span,
+.nav-dropdown:hover > a,
+.nav-dropdown.active > span,
+.nav-dropdown.active > a {
+    color: var(--heading);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+
+/* -------------------------
+9. MULTI-SECTION & "MORE" DROPDOWNS
+------------------------- */
+
+.nav-dropdown,
+.nav-group {
+    position: relative;
+}
+
+.dropdown-content,
+.nav-menu {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    min-width: 240px;
+    padding: 8px;
+    background: rgba(12, 12, 18, 0.98);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 255, 255, 0.05);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    z-index: 10000;
+}
+
+.nav-dropdown.more-menu .dropdown-content,
+.nav-dropdown:last-child .dropdown-content {
+    left: auto;
+    right: 0;
+    transform: translateY(8px);
+}
+
+.dropdown-content::before,
+.nav-menu::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+}
+
+.nav-dropdown:hover .dropdown-content,
+.nav-dropdown:focus-within .dropdown-content,
+.nav-group:hover .nav-menu,
+.nav-group:focus-within .nav-menu {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown.more-menu:hover .dropdown-content,
+.nav-dropdown.more-menu:focus-within .dropdown-content,
+.nav-dropdown:last-child:hover .dropdown-content,
+.nav-dropdown:last-child:focus-within .dropdown-content {
+    transform: translateY(0);
+}
+
+.dropdown-label {
+    display: block;
+    padding: 6px 14px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--text-muted);
+}
+
+.dropdown-divider {
+    height: 1px;
+    margin: 6px 8px;
+    background: var(--border);
+}
+
+.dropdown-content a,
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.dropdown-content a:hover,
+.nav-menu a:hover,
+.dropdown-content a.active-sub {
+    color: var(--heading);
+    background: rgba(255, 255, 255, 0.1);
+    padding-left: 18px;
+}
+
+.dropdown-content a::after {
+    content: "→";
+    opacity: 0;
+    font-size: 12px;
+    color: var(--heading);
+    transform: translateX(-6px);
+    transition: var(--transition);
+}
+
+.dropdown-content a:hover::after,
+.dropdown-content a.active-sub::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* -------------------------
+10. IN-SECTION SUB-NAVIGATION BAR
+------------------------- */
+
+.section-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+.section-header-bar h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.subsection-switcher {
+    position: relative;
+    display: inline-block;
+}
+
+.subsection-switcher-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.subsection-switcher-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--heading);
+    border-color: var(--border-hover);
+}
+
+.subsection-switcher .dropdown-content {
+    left: auto;
+    right: 0;
+    transform: translateY(8px);
+    min-width: 220px;
+}
+
+.subsection-switcher:hover .dropdown-content,
+.subsection-switcher:focus-within .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+
+/* -------------------------
+11. CONTENT SECTIONS
+------------------------- */
+
+section {
+    width: min(92%, var(--content-width));
+    margin: 38px auto;
+    padding: 45px 50px;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: border-color 0.3s ease;
+}
+
+section:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+section h2 {
+    position: relative;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 1.45rem;
+}
+
+section h2::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 65px;
+    height: 2px;
+    background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.center-text {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+.center-text h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    width: 120px;
+}
+
+.center-text p {
+    color: var(--text);
+}
+
+
+/* -------------------------
+12. MULTI-COLUMN & BIO LAYOUT UTILITIES
+------------------------- */
+
+.about-split {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.about-split img {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    box-shadow: -12px 12px 0px rgba(255, 255, 255, 0.06), 0 15px 35px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border);
+}
+
+.grid-3,
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin: 28px 0;
+}
+
+
+/* -------------------------
+13. RESEARCH / PUBLICATION CARDS
+------------------------- */
+
+.card,
+.publication,
+.research-card,
+.link-card {
+    background: rgba(16, 16, 24, 0.75);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 20px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-3 .card,
+.portal-grid .card,
+.grid-3 .research-card,
+.grid-3 .link-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover,
+.publication:hover,
+.research-card:hover,
+.link-card:hover {
+    border-color: var(--border-hover);
+    background: rgba(22, 22, 32, 0.92);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card h3,
+.publication h3,
+.research-card h3,
+.link-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--heading);
+    font-size: 1.2rem;
+    letter-spacing: 0.01em;
+}
+
+.card p,
+.publication p,
+.research-card p,
+.link-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.icon-circle {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--heading);
+    transition: var(--transition);
+}
+
+.card:hover .icon-circle {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.08);
+}
+
+
+/* -------------------------
+14. IMAGES AND FIGURES
+------------------------- */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 30px auto;
+    text-align: center;
+}
+
+figure img {
+    display: block;
+    margin: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    transition: var(--transition);
+}
+
+figure img:hover {
+    border-color: var(--border-hover);
+}
+
+figcaption {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-style: italic;
+}
+
+.portrait-highlight {
+    text-align: center;
+}
+
+.portrait-highlight img {
+    max-width: 220px;
+    margin: auto;
+    border-radius: var(--radius-sm);
+}
+
+
+/* -------------------------
+15. LISTS
+------------------------- */
+
+ul, ol {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+li::marker {
+    color: var(--heading);
+}
+
+
+/* -------------------------
+16. BLOCKQUOTES
+------------------------- */
+
+blockquote {
+    margin: 28px 0;
+    padding: 22px 28px;
+    border-left: 3px solid #ffffff;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--text);
+}
+
+
+/* -------------------------
+17. TABLES
+------------------------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    background: rgba(12, 12, 18, 0.75);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--heading);
+    background: rgba(255, 255, 255, 0.06);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+td {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+}
+
+
+/* -------------------------
+18. BUTTONS
+------------------------- */
+
+button,
+.button {
+    display: inline-block;
+    padding: 12px 26px;
+    color: var(--heading);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+button:hover,
+.button:hover {
+    color: var(--background);
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
+}
+
+
+/* -------------------------
+19. FOOTER
+------------------------- */
+
+footer {
+    text-align: center;
+    padding: 45px 20px 60px;
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+footer a {
+    color: var(--text-muted);
+}
+
+footer a:hover {
+    color: var(--heading);
+}
+
+
+/* -------------------------
+20. HORIZONTAL RULE & CODE
+------------------------- */
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    margin: 35px 0;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 22px;
+    background: #08080c;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+    color: #e2e8f0;
+}
+
+
+/* -------------------------
+21. BACKGROUND CREDIT STICKER
+------------------------- */
+
+.bg-credit {
+    position: fixed;
+    bottom: 12px;
+    right: 18px;
+    z-index: 999;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.45);
+    background: rgba(6, 6, 8, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.bg-credit:hover {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(10, 10, 15, 0.85);
+}
+
+
+/* -------------------------
+22. MOBILE RESPONSIVENESS
+------------------------- */
+
+@media (max-width: 768px) {
+    header {
+        padding-top: 55px;
     }
-  </script>
 
-  <style>
-    :root {
-      --bg-deep: #05070e;
-      --surface-glass: rgba(13, 18, 34, 0.58);
-      --surface-glass-strong: rgba(11, 15, 29, 0.86);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-bright: rgba(226, 232, 240, 0.34);
-      --text-main: #cbd5e1;
-      --text-heading: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-cyan: #7dd3fc;
-      --accent-indigo: #818cf8;
+    header img {
+        width: 135px;
+        height: 135px;
     }
 
-    * {
-      box-sizing: border-box;
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    nav {
+        width: 94%;
+        margin: 20px auto 35px;
+        border-radius: 16px;
+        padding: 6px;
+        top: 10px;
+    }
+
+    nav > a,
+    .nav-group > a,
+    .nav-dropdown > span,
+    .nav-dropdown > a {
+        padding: 9px 12px;
+        font-size: 10.5px;
+        letter-spacing: 0.8px;
+    }
+
+    section {
+        width: 94%;
+        padding: 28px 22px;
+        margin: 22px auto;
+    }
+
+    .about-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .about-split img {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    section h2 {
+        font-size: 1.35rem;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 65%),
-        radial-gradient(ellipse 60% 45% at 85% 25%, rgba(99, 102, 241, 0.10), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 15% 75%, rgba(14, 165, 233, 0.08), transparent 60%);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+        font-size: 15px;
     }
 
-    /* Animated Starfield Canvas */
-    #starfield-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      pointer-events: none;
+    .dropdown-content,
+    .nav-menu {
+        min-width: 210px;
+        left: 0;
+        transform: translateY(8px);
     }
 
-    /* Subtle Hanle Horizon Silhouette Glow */
-    .hanle-horizon {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 22vh;
-      background: linear-gradient(to top, rgba(5, 7, 14, 0.92) 0%, rgba(5, 7, 14, 0.45) 55%, transparent 100%);
-      z-index: -1;
-      pointer-events: none;
+    .nav-dropdown:hover .dropdown-content,
+    .nav-dropdown:focus-within .dropdown-content,
+    .nav-group:hover .nav-menu,
+    .nav-group:focus-within .nav-menu {
+        transform: translateY(0);
     }
 
-    /* Glassmorphism Utilities */
-    .glass-panel {
-      background: var(--surface-glass);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+
+/* -------------------------
+23. SMALL MOBILE
+------------------------- */
+
+@media (max-width: 420px) {
+    header img {
+        width: 115px;
+        height: 115px;
     }
 
-    .glass-panel-strong {
-      background: var(--surface-glass-strong);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    nav {
+        padding: 5px;
     }
 
-    /* Profile Avatar Ambient Breathing Glow */
-    .profile-ring {
-      position: relative;
-      border-radius: 9999px;
-      padding: 3px;
-      background: linear-gradient(135deg, rgba(125, 211, 252, 0.6), rgba(129, 140, 248, 0.35), rgba(255, 255, 255, 0.2));
+    nav > a,
+    .nav-group > a,
+    .nav-dropdown > span,
+    .nav-dropdown > a {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 22px 18px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: rgba(22, 22, 32, 0.85);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+  </style>
+
+  <style id="index-page-styles">
+    /* =====================================================
+       PAGE-SPECIFIC STYLES (Strictly Scoped to index.html)
+       Pure Obsidian, Steel Silver & Crisp White Palette
+    ===================================================== */
+
+    /* Profile Image Ambient Breathing Glow */
+    .profile-avatar {
       animation: profileFloat 6s ease-in-out infinite;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
-    }
-
-    .profile-ring:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 36px rgba(125, 211, 252, 0.32);
     }
 
     @keyframes profileFloat {
-      0%, 100% { box-shadow: 0 0 18px rgba(125, 211, 252, 0.12); }
-      50% { box-shadow: 0 0 30px rgba(125, 211, 252, 0.28); }
+      0%, 100% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 255, 255, 0.06); }
+      50% { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.18); }
     }
 
-    /* Live Status Banner with Glass Shimmer */
+    /* Live Status / Milestone Banner with Mild Glass Shimmer */
     .live-banner {
       position: relative;
       overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px auto 22px;
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: var(--heading);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.04);
+      text-align: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     .live-banner::after {
       content: "";
       position: absolute;
       top: 0;
-      left: -130%;
-      width: 55%;
+      left: -120%;
+      width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.14),
+        transparent
+      );
       transform: skewX(-20deg);
-      animation: shimmerSweep 6.5s infinite;
+      animation: shimmerSweep 7s infinite;
     }
 
     @keyframes shimmerSweep {
-      0%, 62% { left: -130%; }
-      100% { left: 165%; }
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .pulse-dot {
-      animation: pulseGlow 2.4s infinite;
+      width: 8px;
+      height: 8px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffffff;
+      animation: pulse 2.5s infinite;
+      flex-shrink: 0;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(0.95); opacity: 0.78; box-shadow: 0 0 8px #7dd3fc; }
-      50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 16px #7dd3fc, 0 0 6px #ffffff; }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.35); opacity: 1; box-shadow: 0 0 16px #ffffff, 0 0 6px #ffffff; }
+      100% { transform: scale(0.95); opacity: 0.75; }
     }
 
-    /* Dropdown Navigation */
-    .nav-dropdown {
-      position: relative;
+    /* Introduction & Smooth Growing Window */
+    .intro-text {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: left;
+      line-height: 1.9;
     }
 
-    .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(8px);
-      min-width: 230px;
+    .intro-lead {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      color: var(--heading);
+      line-height: 1.9;
+    }
+
+    .greeting-heading {
+      font-size: 1.6rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--heading);
+      margin-bottom: 18px;
+      animation: fadeGlowIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .para-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
       opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
-      z-index: 60;
+      transform: translateY(10px);
+      filter: blur(3px);
+      margin-bottom: 0;
+      transition:
+        grid-template-rows 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-bottom 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.0s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s ease;
     }
 
-    .nav-dropdown.align-right .dropdown-menu {
-      left: auto;
-      right: 0;
-      transform: translateY(8px);
-    }
-
-    .nav-dropdown:hover .dropdown-menu,
-    .nav-dropdown:focus-within .dropdown-menu,
-    .nav-dropdown.open .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .nav-dropdown.align-right:hover .dropdown-menu,
-    .nav-dropdown.align-right:focus-within .dropdown-menu,
-    .nav-dropdown.align-right.open .dropdown-menu {
-      transform: translateY(0);
-    }
-
-    /* Bridge gap so hover doesn't drop */
-    .nav-dropdown::after {
-      content: "";
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      height: 12px;
-    }
-
-    /* Smooth Staggered Bio Reveal */
-    .bio-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      filter: blur(4px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.8s ease;
-    }
-
-    .bio-reveal.visible {
+    .para-wrapper.visible {
+      grid-template-rows: 1fr;
       opacity: 1;
       transform: translateY(0);
       filter: blur(0);
+      margin-bottom: 20px;
     }
 
-    /* Research Slider */
+    .para-wrapper.visible:last-child {
+      margin-bottom: 0;
+    }
+
+    .para-inner {
+      overflow: hidden;
+    }
+
+    .para-inner p {
+      margin: 0;
+    }
+
+    @keyframes fadeGlowIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: none;
+      }
+    }
+
+    /* =====================================================
+       RESEARCH & TECHNICAL SNAPSHOT (4-CARD MONOCHROME GRID)
+    ===================================================== */
+    .glance-wrap {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .glance-label {
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .glance-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .glance-card:hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .glance-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      margin-bottom: 12px;
+      transition: var(--transition);
+    }
+
+    /* Vibrant Celestial Icon Accent Badges */
+    .icon-cyan {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+    }
+
+    .icon-amber {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.3);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.14);
+    }
+
+    .icon-emerald {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.3);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.14);
+    }
+
+    .icon-violet {
+      color: #a78bfa;
+      background: rgba(167, 139, 250, 0.12);
+      border-color: rgba(167, 139, 250, 0.3);
+      box-shadow: 0 0 14px rgba(167, 139, 250, 0.14);
+    }
+
+    .chip-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .glance-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 0 0 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .glance-card p {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* =====================================================
+       RESEARCH INTERESTS CAROUSEL
+    ===================================================== */
+    .research-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    /* Scoped reset against global button style in style.css */
+    button.tab-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 22px;
+      background: rgba(16, 16, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      color: var(--text-muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      box-shadow: none;
+      cursor: pointer;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    button.tab-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--heading);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.08);
+    }
+
+    button.tab-btn.active-tab {
+      background: var(--heading);
+      color: var(--background);
+      border-color: var(--heading);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 22px rgba(255, 255, 255, 0.22);
+    }
+
+    .carousel-shell {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .research-slider-viewport {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+
     .research-slider-track {
       display: flex;
       width: 100%;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
-    .research-slide {
+    .tab-content {
       flex: 0 0 100%;
       width: 100%;
+      padding: 32px 42px;
       opacity: 0.45;
-      transform: scale(0.98);
-      transition: opacity 0.75s ease, transform 0.75s ease;
+      transform: scale(0.985);
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .research-slide.active-slide {
+    .tab-content.active-slide {
       opacity: 1;
       transform: scale(1);
     }
 
-    /* Progress Bar Animation */
-    .slide-progress-fill {
+    /* Silver-White Auto-Slide Progress Bar */
+    .carousel-progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .carousel-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
-      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.65), #ffffff);
+      transition: width 0.08s linear;
     }
 
-    /* Chat Drawer Scrollbar */
-    .chat-scroll::-webkit-scrollbar {
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 4px;
+    }
+
+    button.carousel-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1rem;
+      text-transform: none;
+      letter-spacing: 0;
+      box-shadow: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.carousel-arrow:hover {
+      background: var(--heading);
+      color: var(--background);
+      border-color: var(--heading);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+    }
+
+    .carousel-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .carousel-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .carousel-counter-pill .counter-dot {
       width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 9999px;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.45);
+      height: 6px;
+      border-radius: 50%;
+      background: var(--heading);
+      opacity: 0.8;
     }
 
-    /* Typing indicator dots */
-    .typing-dot {
-      animation: typingBounce 1.3s infinite ease-in-out both;
+    /* =====================================================
+       "ASK ABOUT MY WORK" LAUNCHER WINDOW (#ask-ai)
+       Obsidian, Steel Silver & Crisp White Observatory Theme
+    ===================================================== */
+    section.ai-launcher-section {
+      text-align: center;
+      padding: 54px 40px;
+      background:
+        radial-gradient(ellipse 65% 50% at 75% 15%, rgba(255, 255, 255, 0.055), transparent 70%),
+        var(--panel);
     }
-    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
 
-    @keyframes typingBounce {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40% { transform: scale(1); opacity: 1; }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-hover);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--heading);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.05);
     }
 
-    /* Background Credit Fade */
+    .ai-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      animation: pulse 2.5s infinite;
+      flex-shrink: 0;
+    }
+
+    /* Scoped override ONLY for the launcher heading */
+    .ai-launcher-section h2.ai-launcher-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      border-bottom: none;
+      padding-bottom: 0;
+      margin: 0 0 14px;
+      color: var(--heading);
+    }
+
+    .ai-launcher-section h2.ai-launcher-title::after {
+      display: none;
+    }
+
+    .ai-launcher-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 30px;
+      line-height: 1.75;
+    }
+
+    /* Centered 2-Row Flex-Wrap Grid of 4 Prompt Pills */
+    .ai-prompt-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+
+    button.ai-prompt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(16, 16, 24, 0.82);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-prompt-chip:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--heading);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 255, 255, 0.08);
+    }
+
+    /* High-Contrast Crisp White/Silver Pill CTA */
+    button.ai-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      color: var(--background);
+      border: 1px solid #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 28px rgba(255, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-cta-btn:hover {
+      background: #ffffff;
+      color: var(--background);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 34px rgba(255, 255, 255, 0.28), 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    /* =====================================================
+       FLOATING "Ask AI" BUTTON & GEMINI CHAT DRAWER
+    ===================================================== */
+    button.ai-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9998;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      color: var(--background);
+      border: 1px solid #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 22px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-fab:hover {
+      background: #ffffff;
+      color: var(--background);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 255, 255, 0.3);
+    }
+
+    .ai-drawer {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      z-index: 9998;
+      width: min(410px, calc(100vw - 28px));
+      max-height: 74vh;
+      background: rgba(11, 11, 16, 0.96);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ai-drawer.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .ai-chat-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ai-status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    .ai-status-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .ai-status-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ai-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+      animation: pulse 2.5s infinite;
+      flex-shrink: 0;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 260px;
+      max-height: 46vh;
+      scroll-behavior: smooth;
+    }
+
+    .ai-messages::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .ai-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    .ai-msg {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      word-wrap: break-word;
+    }
+
+    .ai-msg p {
+      margin: 0 0 8px;
+    }
+
+    .ai-msg p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ai-msg ul {
+      margin: 6px 0 8px;
+      padding-left: 18px;
+    }
+
+    .ai-msg li {
+      margin-bottom: 4px;
+    }
+
+    .ai-msg a {
+      color: #38bdf8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ai-msg a:hover {
+      color: #ffffff;
+    }
+
+    .ai-msg code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    .ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+      color: var(--background);
+      border-bottom-right-radius: 4px;
+      font-weight: 500;
+    }
+
+    .ai-msg.model {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-followups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    button.ai-followup-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      box-shadow: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-followup-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--heading);
+      border-color: var(--border-hover);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ai-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #94a3b8;
+      animation: aiBounce 1.2s infinite ease-in-out;
+    }
+
+    .ai-typing span:nth-child(2) { animation-delay: 0.16s; }
+    .ai-typing span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes aiBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .ai-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .ai-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 16, 24, 0.9);
+      color: var(--heading);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      transition: var(--transition);
+    }
+
+    .ai-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    button.ai-send-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--heading);
+      color: var(--background);
+      border: 1px solid var(--heading);
+      text-transform: none;
+      letter-spacing: 0;
+      box-shadow: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    button.ai-send-btn:hover {
+      background: #e2e8f0;
+      border-color: #e2e8f0;
+      color: var(--background);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+    }
+
+    button.ai-send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button.ai-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      box-shadow: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button.ai-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--heading);
+      border-color: var(--border-hover);
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Position Background Credit cleanly at bottom-left so it never overlaps .ai-fab */
     .bg-credit {
-      transition: opacity 1.2s ease, background 0.25s ease, color 0.25s ease;
+      left: 18px;
+      right: auto;
+      bottom: 14px;
     }
+
     .bg-credit.fade-out {
-      opacity: 0.18;
+      opacity: 0;
+      pointer-events: none;
     }
+
     .bg-credit:hover {
       opacity: 1 !important;
+      pointer-events: auto;
     }
 
-    /* Formatted AI Markdown Styles */
-    .ai-prose p { margin-bottom: 0.55rem; }
-    .ai-prose p:last-child { margin-bottom: 0; }
-    .ai-prose ul { list-style-type: disc; padding-left: 1.2rem; margin: 0.45rem 0; }
-    .ai-prose li { margin-bottom: 0.25rem; }
-    .ai-prose strong { color: #f8fafc; font-weight: 600; }
-    .ai-prose code {
-      background: rgba(125, 211, 252, 0.14);
-      color: #bae6fd;
-      padding: 0.1rem 0.35rem;
-      border-radius: 0.3rem;
-      font-size: 0.85em;
+    /* Responsive Adjustments for Scoped Elements */
+    @media (max-width: 900px) {
+      .glance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
-    .ai-prose a {
-      color: #7dd3fc;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+
+    @media (max-width: 600px) {
+      .live-banner {
+        font-size: 0.76rem;
+        padding: 8px 12px;
+      }
+
+      .intro-lead {
+        font-size: 1.05rem;
+      }
+
+      .glance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      button.tab-btn {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+      }
+
+      .tab-content {
+        padding: 22px 18px;
+      }
+
+      section.ai-launcher-section {
+        padding: 36px 20px;
+      }
+
+      button.ai-prompt-chip {
+        font-size: 0.82rem;
+        padding: 10px 15px;
+      }
+
+      button.ai-fab {
+        bottom: 16px;
+        right: 14px;
+        padding: 10px 16px;
+      }
+
+      .ai-drawer {
+        right: 14px;
+        bottom: 70px;
+      }
+
+      .bg-credit {
+        left: 12px;
+        bottom: 12px;
+        max-width: 58vw;
+      }
     }
   </style>
 </head>
 
-<body class="selection:bg-sky-400/30 selection:text-white">
+<body>
 
-  <!-- Animated Starfield Background -->
-  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
-  <div class="hanle-horizon" aria-hidden="true"></div>
+<header>
+  <img
+    src="images/profile.jpg"
+    alt="Manjunath Bestha"
+    class="profile-avatar"
+    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 180 180&quot;><defs><radialGradient id=&quot;g&quot; cx=&quot;35%&quot; cy=&quot;30%&quot; r=&quot;75%&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#1e2433&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/></radialGradient></defs><rect width=&quot;180&quot; height=&quot;180&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;90&quot; cy=&quot;90&quot; r=&quot;82&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.16)&quot; stroke-width=&quot;1.5&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, Inter, sans-serif&quot; font-size=&quot;54&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;>MB</text><text x=&quot;50%&quot; y=&quot;74%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#94a3b8&quot; font-family=&quot;Inter, sans-serif&quot; font-size=&quot;11&quot; letter-spacing=&quot;3&quot;>IIA · HANLE</text></svg>');"
+  >
+  <h1>Manjunath Bestha</h1>
+  <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
+  <p>Indian Institute of Astrophysics, Bengaluru</p>
 
-  <!-- =====================================================
-       HEADER & UNIVERSAL NAVIGATION
-  ===================================================== -->
-  <header class="relative pt-10 pb-8 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+  <!-- Thesis Status -->
+  <div>
+    <div class="live-banner">
+      <span class="pulse-dot"></span>
+      <span>PhD Thesis Submitted — Awaiting Defense (2026)</span>
+    </div>
+  </div>
 
-    <!-- Profile Avatar with Graceful Fallback -->
-    <div class="flex justify-center mb-5">
-      <div class="profile-ring w-32 h-32 sm:w-36 sm:h-36">
-        <img
-          id="profile-img"
-          src="images/profile.jpg"
-          alt="Manjunath Bestha"
-          class="w-full h-full object-cover rounded-full bg-slate-900"
-          onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';"
-        >
-        <!-- Graceful Celestial Monogram Fallback -->
-        <div
-          id="profile-fallback"
-          style="display: none;"
-          class="w-full h-full rounded-full bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-950 items-center justify-center flex-col relative overflow-hidden"
-          aria-label="Manjunath Bestha Monogram"
-        >
-          <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 30% 25%, #38bdf8, transparent 60%);"></div>
-          <span class="font-display text-3xl sm:text-4xl font-bold tracking-wider text-white relative z-10">MB</span>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-300/80 mt-0.5 relative z-10">IIA · Hanle</span>
-        </div>
+  <!-- Universal Navigation -->
+  <nav>
+    <!-- About Dropdown -->
+    <div class="nav-dropdown active" tabindex="0">
+      <span class="active-sub">About</span>
+      <div class="dropdown-content">
+        <span class="dropdown-label">On This Page</span>
+        <a href="#about" class="active-sub">About Me</a>
+        <a href="#research-interests">Research Interests</a>
+        <a href="#ask-ai">Ask AI About Me</a>
       </div>
     </div>
 
-    <!-- Name & Affiliation -->
-    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white mb-2">
-      Manjunath Bestha
-    </h1>
-    <p class="text-sm sm:text-base font-medium text-sky-200/90 tracking-wide">
-      PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy
-    </p>
-    <p class="text-xs sm:text-sm text-slate-400 mt-1">
-      Indian Institute of Astrophysics, Bengaluru
-    </p>
-
-    <!-- Live Thesis Status Pill Banner -->
-    <div class="mt-5 mb-8 flex justify-center">
-      <div class="live-banner inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.05] border border-slate-400/20 backdrop-blur-md text-xs sm:text-sm text-slate-100 shadow-lg">
-        <span class="pulse-dot w-2 h-2 rounded-full bg-sky-300 shrink-0"></span>
-        <span>PhD Thesis Submitted — Awaiting Defense (2026)</span>
+    <!-- Research Dropdown -->
+    <div class="nav-dropdown" tabindex="0">
+      <a href="research.html">Research</a>
+      <div class="dropdown-content">
+        <span class="dropdown-label">Research Highlights</span>
+        <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
+        <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+        <a href="research.html#mots-systematics">Transmission Systematics</a>
+        <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
+        <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
+        <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
       </div>
     </div>
 
-    <!-- Sleek Glassmorphic Top Navigation Bar -->
-    <nav aria-label="Main Navigation" class="glass-panel inline-flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-3 py-2 rounded-2xl relative z-50">
-
-      <!-- About Dropdown -->
-      <div class="nav-dropdown" tabindex="0">
-        <button type="button" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-display font-medium text-white bg-white/10 hover:bg-white/15 transition flex items-center gap-1.5">
-          <span>About</span>
-          <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="dropdown-menu glass-panel-strong rounded-2xl p-2 text-left">
-          <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">On This Page</span>
-          <a href="#about" class="block px-3 py-2 rounded-xl text-sm text-sky-300 bg-sky-400/10 font-medium hover:bg-white/10 transition">About Me</a>
-          <a href="#research-interests" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Research Interests</a>
-          <a href="#ask-ai" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition flex items-center justify-between">
-            <span>Ask AI</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-semibold">NEW</span>
-          </a>
-        </div>
+    <!-- Publications Dropdown -->
+    <div class="nav-dropdown" tabindex="0">
+      <a href="publications.html">Publications</a>
+      <div class="dropdown-content">
+        <span class="dropdown-label">Publications</span>
+        <a href="publications.html#journals">Journal Articles</a>
+        <a href="publications.html#proceedings">Conference Proceedings</a>
+        <a href="publications.html#manuscripts">Manuscripts in Prep</a>
       </div>
+    </div>
 
-      <!-- Research Dropdown -->
-      <div class="nav-dropdown" tabindex="0">
-        <a href="research.html" class="px-3.5 py-2 rounded-xl text-sm font-display font-medium text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1.5">
-          <span>Research</span>
-          <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </a>
-        <div class="dropdown-menu glass-panel-strong rounded-2xl p-2 text-left w-64">
-          <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Research Highlights</span>
-          <a href="research.html#adc-tmt" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Broadband ADC (HROS–TMT)</a>
-          <a href="research.html#hanle-dispersion" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Atmospheric Dispersion (Hanle)</a>
-          <a href="research.html#mots-systematics" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Transmission Systematics</a>
-          <a href="research.html#kelt9b-feii" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">KELT-9 b Atmosphere</a>
-          <a href="research.html#mo-hrts" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">MO-HRTS Simulations</a>
-          <a href="research.html#elt-fiber" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">ELT Fiber Positioning</a>
-        </div>
+    <!-- More Dropdown -->
+    <div class="nav-dropdown more-menu" tabindex="0">
+      <span>More</span>
+      <div class="dropdown-content">
+        <span class="dropdown-label">Explore More</span>
+        <a href="thoughts.html">Thoughts</a>
+        <a href="achievements.html">Honors &amp; Recognitions</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="ul.html">Useful Links</a>
+        <div class="dropdown-divider"></div>
+        <span class="dropdown-label">Quick Navigation</span>
+        <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
+        <a href="contact.html">Get in Touch</a>
       </div>
+    </div>
+  </nav>
+</header>
 
-      <!-- Publications Dropdown -->
-      <div class="nav-dropdown" tabindex="0">
-        <a href="publications.html" class="px-3.5 py-2 rounded-xl text-sm font-display font-medium text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1.5">
-          <span>Publications</span>
-          <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </a>
-        <div class="dropdown-menu glass-panel-strong rounded-2xl p-2 text-left">
-          <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Publications</span>
-          <a href="publications.html#journals" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Journal Articles</a>
-          <a href="publications.html#proceedings" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Conference Proceedings</a>
-          <a href="publications.html#manuscripts" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Manuscripts in Prep</a>
-        </div>
+
+<!-- SECTION 1: ABOUT ME -->
+<section id="about">
+
+  <div class="section-header-bar">
+    <h2>About Me</h2>
+
+    <div class="subsection-switcher" tabindex="0">
+      <span class="subsection-switcher-btn">Jump to Section ▾</span>
+
+      <div class="dropdown-content">
+        <span class="dropdown-label">Home Page</span>
+        <a href="#about">About Me</a>
+        <a href="#research-interests">Research Interests</a>
+        <a href="#ask-ai">Ask AI About Me</a>
+
+        <div class="dropdown-divider"></div>
+
+        <span class="dropdown-label">Other Pages</span>
+        <a href="research.html">Research Highlights</a>
+        <a href="publications.html">Publications</a>
+        <a href="contact.html">Get in Touch</a>
       </div>
+    </div>
+  </div>
 
-      <!-- More Dropdown -->
-      <div class="nav-dropdown align-right" tabindex="0">
-        <button type="button" class="nav-trigger px-3.5 py-2 rounded-xl text-sm font-display font-medium text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1.5">
-          <span>More</span>
-          <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="dropdown-menu glass-panel-strong rounded-2xl p-2 text-left w-56">
-          <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Explore More</span>
-          <a href="thoughts.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Thoughts</a>
-          <a href="achievements.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Honors &amp; Recognitions</a>
-          <a href="gallery.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Gallery</a>
-          <a href="ul.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Useful Links</a>
-          <div class="my-1.5 border-t border-slate-700/60"></div>
-          <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quick Navigation</span>
-          <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-sm text-sky-300 hover:bg-white/10 transition">Download Full CV (PDF)</a>
-          <a href="contact.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Get in Touch</a>
-        </div>
-      </div>
+  <div class="center-text">
 
-    </nav>
-  </header>
+    <p class="greeting-heading">
+      Hello, welcome to my research page.
+    </p>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-14 pb-24">
+    <div class="intro-text">
 
-    <!-- =====================================================
-         SECTION 1: ABOUT ME
-    ===================================================== -->
-    <section id="about" class="glass-panel rounded-3xl p-6 sm:p-10">
-
-      <!-- Section Header Bar with Jump-to-Section Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-7 border-b border-slate-700/50">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Profile</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">About Me</h2>
-        </div>
-
-        <!-- Jump to Section Dropdown -->
-        <div class="nav-dropdown align-right" tabindex="0">
-          <button type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 bg-white/[0.06] hover:bg-white/10 border border-slate-600/40 transition flex items-center gap-2">
-            <span>Jump to Section ▾</span>
-          </button>
-          <div class="dropdown-menu glass-panel-strong rounded-2xl p-2 text-left w-56">
-            <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Home Page</span>
-            <a href="#about" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">About Me</a>
-            <a href="#research-interests" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Research Interests</a>
-            <a href="#ask-ai" class="block px-3 py-2 rounded-xl text-sm text-sky-300 hover:bg-white/10 transition">Ask AI Assistant</a>
-            <div class="my-1.5 border-t border-slate-700/60"></div>
-            <span class="block px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Other Pages</span>
-            <a href="research.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Research Highlights</a>
-            <a href="publications.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Publications</a>
-            <a href="contact.html" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/10 hover:text-white transition">Get in Touch</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bio Text with Comfortable Stagger Reveal -->
-      <div class="max-w-3xl mx-auto">
-        <p class="bio-reveal font-display text-2xl sm:text-3xl font-semibold text-white mb-5">
-          Hi there! 👋
-        </p>
-
-        <div class="space-y-5 text-slate-300 leading-relaxed">
-          <p class="bio-reveal font-display text-lg sm:text-xl text-slate-100 leading-relaxed">
+      <!-- Paragraph 1 -->
+      <div class="para-wrapper">
+        <div class="para-inner">
+          <p class="intro-lead">
             I am an astronomer working at the intersection of astronomical
             instrumentation and exoplanet science, with a particular interest
             in understanding planetary atmospheres through ground-based
             spectroscopy.
           </p>
+        </div>
+      </div>
 
-          <p class="bio-reveal text-base text-slate-300/95 leading-8">
+      <!-- Paragraph 2 -->
+      <div class="para-wrapper">
+        <div class="para-inner">
+          <p>
             My research explores how observations from ground-based telescopes
             can reveal the physical and chemical properties of distant
             exoplanets. Alongside observational astronomy, I work on the design
             and simulation of astronomical instruments, bringing together
             optical engineering, mechanical design, and data analysis.
           </p>
+        </div>
+      </div>
 
-          <p class="bio-reveal text-base text-slate-300/95 leading-8">
+      <!-- Paragraph 3 -->
+      <div class="para-wrapper">
+        <div class="para-inner">
+          <p>
             I completed the Integrated M.Tech–PhD program in Astronomical
             Instrumentation at the Indian Institute of Astrophysics (IIA),
             Bengaluru, and have submitted my PhD thesis to the University of
@@ -500,730 +2117,905 @@
         </div>
       </div>
 
-      <!-- At a Glance Expertise Strip -->
-      <div class="mt-10 pt-8 border-t border-slate-700/50">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 text-center mb-5">At a Glance</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-
-          <div class="rounded-2xl p-4 bg-white/[0.03] border border-slate-700/50 hover:border-sky-400/40 hover:bg-white/[0.05] transition group">
-            <div class="flex items-center gap-2.5 mb-1.5">
-              <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center text-sm">🔭</span>
-              <h3 class="font-display font-semibold text-sm text-white">Optical Design</h3>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Zemax · HROS-TMT ADC</p>
-          </div>
-
-          <div class="rounded-2xl p-4 bg-white/[0.03] border border-slate-700/50 hover:border-indigo-400/40 hover:bg-white/[0.05] transition group">
-            <div class="flex items-center gap-2.5 mb-1.5">
-              <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center text-sm">🪐</span>
-              <h3 class="font-display font-semibold text-sm text-white">Exoplanet Spectroscopy</h3>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">KELT-9 b · HCT &amp; GHOST</p>
-          </div>
-
-          <div class="rounded-2xl p-4 bg-white/[0.03] border border-slate-700/50 hover:border-emerald-400/40 hover:bg-white/[0.05] transition group">
-            <div class="flex items-center gap-2.5 mb-1.5">
-              <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-sm">⚙️</span>
-              <h3 class="font-display font-semibold text-sm text-white">Optomechanics &amp; FEA</h3>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">FreeCAD · ELT Fiber Systems</p>
-          </div>
-
-          <div class="rounded-2xl p-4 bg-white/[0.03] border border-slate-700/50 hover:border-violet-400/40 hover:bg-white/[0.05] transition group">
-            <div class="flex items-center gap-2.5 mb-1.5">
-              <span class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-300 flex items-center justify-center text-sm">📊</span>
-              <h3 class="font-display font-semibold text-sm text-white">Data &amp; Modeling</h3>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Python · petitRADTRANS · DRAGONS</p>
-          </div>
-
-        </div>
-      </div>
-
-    </section>
-
-    <!-- =====================================================
-         SECTION 2: RESEARCH INTERESTS CAROUSEL
-    ===================================================== -->
-    <section id="research-interests" class="glass-panel rounded-3xl p-6 sm:p-10">
-
-      <div class="text-center mb-8">
-        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">Focus Areas</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Research Interests</h2>
-        <p class="text-sm text-slate-400 mt-2">Explore my primary research areas:</p>
-      </div>
-
-      <!-- Interactive Carousel Container -->
-      <div id="research-carousel-zone" class="max-w-3xl mx-auto">
-
-        <!-- Interactive Tab Buttons -->
-        <div class="flex flex-wrap justify-center gap-2.5 mb-6" role="tablist" aria-label="Research Interest Tabs">
-          <button type="button" class="tab-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-semibold transition border" role="tab" aria-selected="true" data-index="0">
-            Exoplanet Atmospheres
-          </button>
-          <button type="button" class="tab-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-semibold transition border" role="tab" aria-selected="false" data-index="1">
-            Instrumentation
-          </button>
-          <button type="button" class="tab-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-semibold transition border" role="tab" aria-selected="false" data-index="2">
-            Observational Systematics
-          </button>
-        </div>
-
-        <!-- Viewport with Prev/Next Controls -->
-        <div class="relative">
-          <div id="research-viewport" class="overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-950/40">
-            <div id="research-track" class="research-slider-track">
-
-              <!-- Slide 1: Exoplanet Atmospheres -->
-              <div class="research-slide active-slide p-6 sm:p-9 text-center" role="tabpanel">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-300 text-xs font-medium mb-4">
-                  <span>01 / 03</span> · <span>Exoplanet Atmospheres</span>
-                </div>
-                <p class="text-sm sm:text-base text-slate-200 leading-8 max-w-2xl mx-auto">
-                  My research focuses on ground-based low- and high-resolution transmission spectroscopy of exoplanet atmospheres, particularly ultra-hot Jupiters such as KELT-9 b and other transiting systems. I use observations from ground-based facilities, including the 2 m Himalayan Chandra Telescope (HCT), to investigate planetary atmospheric properties and to develop observational techniques for precise atmospheric characterization.
-                </p>
-                <div class="mt-6">
-                  <a href="research.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-950 font-display font-semibold text-sm hover:bg-sky-100 hover:translate-x-0.5 transition shadow-lg">
-                    <span>View Research Highlights</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Slide 2: Instrumentation -->
-              <div class="research-slide p-6 sm:p-9 text-center" role="tabpanel">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs font-medium mb-4">
-                  <span>02 / 03</span> · <span>Instrumentation</span>
-                </div>
-                <p class="text-sm sm:text-base text-slate-200 leading-8 max-w-2xl mx-auto">
-                  I specialize in the design and simulation of astronomical instruments.
-                  This includes optical design of broadband Atmospheric Dispersion
-                  Correctors (ADCs) for the High-Resolution Optical Spectrograph on
-                  the Thirty Meter Telescope (HROS-TMT) and mechanical design of
-                  multi-functional fiber positioning systems for extremely large
-                  telescopes.
-                </p>
-                <div class="mt-6">
-                  <a href="research.html#adc-tmt" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-950 font-display font-semibold text-sm hover:bg-sky-100 hover:translate-x-0.5 transition shadow-lg">
-                    <span>Explore TMT &amp; Fiber Designs</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Slide 3: Observational Systematics -->
-              <div class="research-slide p-6 sm:p-9 text-center" role="tabpanel">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-xs font-medium mb-4">
-                  <span>03 / 03</span> · <span>Observational Systematics</span>
-                </div>
-                <p class="text-sm sm:text-base text-slate-200 leading-8 max-w-2xl mx-auto">
-                  I study the observational systematics that affect ground-based exoplanet transmission spectroscopy, focusing on elevation-dependent effects, instrumental flexure, and atmospheric refraction. By characterizing and correcting these sources of variability, I aim to improve the precision and reliability of planetary atmospheric measurements.
-                </p>
-                <div class="mt-6">
-                  <a href="publications.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-950 font-display font-semibold text-sm hover:bg-sky-100 hover:translate-x-0.5 transition shadow-lg">
-                    <span>Read Related Papers</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Auto-Slide Progress Bar -->
-            <div class="h-1 w-full bg-slate-800/80 overflow-hidden">
-              <div id="slide-progress-fill" class="slide-progress-fill"></div>
-            </div>
-          </div>
-
-          <!-- Controls Row: Prev / Status / Next -->
-          <div class="flex items-center justify-between mt-4 px-1">
-            <button id="prev-slide-btn" type="button" aria-label="Previous research area" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-slate-700/60 text-slate-300 hover:text-white transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-
-            <span id="carousel-status" class="text-xs text-slate-400">
-              Auto-advancing · Hover or tap to pause
-            </span>
-
-            <button id="next-slide-btn" type="button" aria-label="Next research area" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 border border-slate-700/60 text-slate-300 hover:text-white transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =====================================================
-         SECTION 3: ASK AI ABOUT MY WORK (SHOWCASE)
-    ===================================================== -->
-    <section id="ask-ai" class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
-
-      <div class="relative z-10 max-w-3xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold mb-4">
-          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          <span>Interactive AI Academic Assistant</span>
-        </div>
-
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
-          Ask About My Work
-        </h2>
-        <p class="text-sm sm:text-base text-slate-300 mt-2.5 max-w-xl mx-auto leading-relaxed">
-          Have a question about my PhD thesis, HROS-TMT optical designs, KELT-9 b observations, or software stack? Pick a topic below or start a conversation directly.
-        </p>
-
-        <!-- Starter Question Chips -->
-        <div class="flex flex-wrap justify-center gap-2.5 mt-7">
-          <button type="button" class="starter-chip px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-slate-200 bg-white/[0.05] hover:bg-sky-500/15 hover:text-white border border-slate-700/70 hover:border-sky-400/50 transition text-left" data-question="What is your PhD thesis about?">
-            ✨ What is your PhD thesis about?
-          </button>
-          <button type="button" class="starter-chip px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-slate-200 bg-white/[0.05] hover:bg-sky-500/15 hover:text-white border border-slate-700/70 hover:border-sky-400/50 transition text-left" data-question="Tell me about the HROS-TMT ADC design">
-            🔭 Tell me about the HROS-TMT ADC design
-          </button>
-          <button type="button" class="starter-chip px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-slate-200 bg-white/[0.05] hover:bg-sky-500/15 hover:text-white border border-slate-700/70 hover:border-sky-400/50 transition text-left" data-question="How do you study KELT-9 b?">
-            🪐 How do you study KELT-9 b?
-          </button>
-          <button type="button" class="starter-chip px-4 py-2.5 rounded-2xl text-xs sm:text-sm text-slate-200 bg-white/[0.05] hover:bg-sky-500/15 hover:text-white border border-slate-700/70 hover:border-sky-400/50 transition text-left" data-question="What technical tools & software do you use?">
-            💻 What technical tools &amp; software do you use?
-          </button>
-        </div>
-
-        <div class="mt-7">
-          <button type="button" id="open-chat-cta" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-display font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-sky-500/20">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-            <span>Open AI Chat Assistant</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =====================================================
-       FOOTER
-  ===================================================== -->
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs sm:text-sm text-slate-400 px-4">
-    <p>© Manjunath Bestha</p>
-  </footer>
-
-  <!-- =====================================================
-       BACKGROUND IMAGE CREDIT (BOTTOM-LEFT)
-  ===================================================== -->
-  <div id="bg-credit" class="bg-credit fixed bottom-4 left-4 z-40 max-w-[68vw] sm:max-w-none px-3 py-1.5 rounded-xl bg-slate-950/75 border border-slate-700/50 backdrop-blur-md text-[11px] text-slate-400">
-    Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
-    <a href="https://x.com/dorje_angchuk" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline">
-      Dorje Angchuk
-    </a>
+    </div>
   </div>
 
-  <!-- =====================================================
-       FLOATING AI CHAT TOGGLE BUTTON (BOTTOM-RIGHT)
-  ===================================================== -->
-  <button
-    id="chat-fab"
-    type="button"
-    aria-label="Ask AI about Manjunath"
-    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-display font-semibold text-sm shadow-2xl shadow-sky-500/30 hover:scale-105 active:scale-95 transition"
-  >
-    <svg id="fab-icon-chat" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-    <svg id="fab-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-    <span class="hidden sm:inline">Ask AI</span>
+  <!-- Research & Technical Snapshot -->
+  <div class="glance-wrap">
+    <p class="glance-label">Research &amp; Technical Snapshot</p>
+    <div class="glance-grid">
+
+      <div class="glance-card">
+        <div class="glance-icon icon-cyan" aria-hidden="true">
+          <!-- Optical Prism & Refracting Rays SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 4 19 20 19 12 3"/><path d="M2 13l5.2-1.5"/><path d="M16.8 11.5L22 9"/><path d="M17.4 13L22 13"/><path d="M18 14.5L22 17"/></svg>
+        </div>
+        <h3>Optical Design</h3>
+        <p>Zemax · HROS–TMT ADC · Echelle</p>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-icon icon-amber" aria-hidden="true">
+          <!-- Ringed Exoplanet with Transit Orbit SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M2.5 14.5c2.2 2.2 7.8 1.5 12.6-1.2 4.8-2.7 7-6.3 5.4-8.3-1.6-2-6.7-1.2-11.5 1.5"/><circle cx="18.5" cy="6.5" r="1.2"/></svg>
+        </div>
+        <h3>Exoplanet Spectroscopy</h3>
+        <p>KELT-9 b · HCT &amp; Gemini GHOST</p>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-icon icon-emerald" aria-hidden="true">
+          <!-- Precision Mechanical Gear / Lens Mount SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.93 4.93l2.12 2.12"/><path d="M16.95 16.95l2.12 2.12"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.93 19.07l2.12-2.12"/><path d="M16.95 7.05l2.12-2.12"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3 2.5"/></svg>
+        </div>
+        <h3>Optomechanics &amp; FEA</h3>
+        <p>FreeCAD · CalculiX · ELT Fiber</p>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-icon icon-violet" aria-hidden="true">
+          <!-- Spectral Waveform / Terminal Chart SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 14h2.5l1.5-5 2 8 2-6 1.5 3H18"/></svg>
+        </div>
+        <h3>Data &amp; Modeling</h3>
+        <p>Python · petitRADTRANS · DRAGONS</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- SECTION 2: RESEARCH INTERESTS -->
+<section id="research-interests">
+
+  <h2>Research Interests</h2>
+
+  <div class="center-text" style="margin-bottom: 14px;">
+    <p style="font-size: 0.95rem; color: var(--text-muted);">
+      Explore my primary research areas:
+    </p>
+  </div>
+
+  <!-- Interactive Wrapper (Pauses sideways auto-slide on hover/focus) -->
+  <div id="research-carousel-zone" tabindex="0" aria-label="Research Interests Carousel">
+
+    <!-- Interactive Tab Buttons -->
+    <div class="research-tabs" role="tablist">
+      <button type="button" class="tab-btn active-tab" role="tab" aria-selected="true" onclick="selectTab(0)">
+        Exoplanet Atmospheres
+      </button>
+
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(1)">
+        Instrumentation
+      </button>
+
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(2)">
+        Observational Systematics
+      </button>
+    </div>
+
+    <!-- Sideways Sliding Viewport -->
+    <div class="carousel-shell">
+      <div class="research-slider-viewport" id="research-viewport">
+        <div class="research-slider-track" id="research-track">
+
+          <!-- Tab 1: Exoplanets -->
+          <div id="tab-exoplanets" class="tab-content active-slide center-text" role="tabpanel">
+            <div class="carousel-counter-pill"><span class="counter-dot"></span>01 / 03 · Exoplanet Atmospheres</div>
+            <p>
+              My research focuses on ground-based low- and high-resolution transmission spectroscopy of exoplanet atmospheres, particularly ultra-hot Jupiters such as KELT-9 b and other transiting systems. I use observations from ground-based facilities, including the 2 m Himalayan Chandra Telescope (HCT), to investigate planetary atmospheric properties and to develop observational techniques for precise atmospheric characterization.
+            </p>
+
+            <a href="research.html" class="button" style="margin-top: 15px;">
+              View Research Highlights →
+            </a>
+          </div>
+
+          <!-- Tab 2: Instrumentation -->
+          <div id="tab-instrumentation" class="tab-content center-text" role="tabpanel">
+            <div class="carousel-counter-pill"><span class="counter-dot"></span>02 / 03 · Instrumentation</div>
+            <p>
+              I specialize in the design and simulation of astronomical instruments.
+              This includes optical design of broadband Atmospheric Dispersion
+              Correctors (ADCs) for the High-Resolution Optical Spectrograph on
+              the Thirty Meter Telescope (HROS-TMT) and mechanical design of
+              multi-functional fiber positioning systems for extremely large
+              telescopes.
+            </p>
+
+            <a href="research.html#adc-tmt" class="button" style="margin-top: 15px;">
+              Explore TMT &amp; Fiber Designs →
+            </a>
+          </div>
+
+          <!-- Tab 3: Systematics -->
+          <div id="tab-systematics" class="tab-content center-text" role="tabpanel">
+            <div class="carousel-counter-pill"><span class="counter-dot"></span>03 / 03 · Observational Systematics</div>
+            <p>
+              I study the observational systematics that affect ground-based exoplanet transmission spectroscopy, focusing on elevation-dependent effects, instrumental flexure, and atmospheric refraction. By characterizing and correcting these sources of variability, I aim to improve the precision and reliability of planetary atmospheric measurements.
+            </p>
+
+            <a href="publications.html" class="button" style="margin-top: 15px;">
+              Read Related Papers →
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Thin Silver-White Progress Bar -->
+        <div class="carousel-progress-track">
+          <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Arrow Controls -->
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous research area">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="carousel-meta" id="carousel-meta">01 / 03 · Auto-advancing (hover to pause)</span>
+        <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next research area">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SECTION 3: "ASK ABOUT MY WORK" AI LAUNCHER WINDOW -->
+<section id="ask-ai" class="ai-launcher-section">
+
+  <div class="ai-badge">
+    <span class="ai-badge-dot"></span>
+    <span>Interactive AI Academic Assistant</span>
+  </div>
+
+  <h2 class="ai-launcher-title">Ask About My Work</h2>
+
+  <p class="ai-launcher-subtitle">
+    Have a question about my PhD thesis, HROS-TMT optical designs, KELT-9 b observations, software stack—or any general astronomy, physics, or everyday question? Pick a topic below or start a conversation directly.
+  </p>
+
+  <!-- 2-Row Flex-Wrap Grid of 4 Prompt Pills -->
+  <div class="ai-prompt-grid" role="group" aria-label="Suggested questions">
+    <button type="button" class="ai-prompt-chip" data-prompt="What is your PhD thesis about?">
+      <span class="chip-icon icon-amber" aria-hidden="true">
+        <!-- Academic Mortarboard SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+      </span>
+      <span>What is your PhD thesis about?</span>
+    </button>
+
+    <button type="button" class="ai-prompt-chip" data-prompt="Tell me about the HROS-TMT ADC design">
+      <span class="chip-icon icon-cyan" aria-hidden="true">
+        <!-- Telescope / Optical Lens SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l13-7 3 6-13 7-3-6z"/><path d="M11 16l-2 5"/><path d="M13 15l3 6"/><path d="M16 6l2-1 3 6-2 1"/></svg>
+      </span>
+      <span>Tell me about the HROS-TMT ADC design</span>
+    </button>
+
+    <button type="button" class="ai-prompt-chip" data-prompt="How do you study KELT-9 b?">
+      <span class="chip-icon icon-amber" aria-hidden="true">
+        <!-- Ringed Planet SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M3 15c2 2 7.5 1.2 12-1.5s6.5-6 5-7.8c-1.5-1.8-6.5-1-11 1.6"/></svg>
+      </span>
+      <span>How do you study KELT-9 b?</span>
+    </button>
+
+    <button type="button" class="ai-prompt-chip" data-prompt="What technical tools & software do you use?">
+      <span class="chip-icon icon-violet" aria-hidden="true">
+        <!-- Code / Terminal SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+      </span>
+      <span>What technical tools &amp; software do you use?</span>
+    </button>
+  </div>
+
+  <!-- High-Contrast Pill CTA Button -->
+  <button type="button" class="ai-cta-btn" id="open-ai-cta">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
+    <span>Open AI Chat Assistant</span>
   </button>
 
-  <!-- =====================================================
-       FLOATING GLASSMORPHIC AI CHAT DRAWER
-  ===================================================== -->
-  <aside
-    id="chat-drawer"
-    aria-label="AI Assistant Chat"
-    class="fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[76vh] glass-panel-strong rounded-3xl flex flex-col overflow-hidden transition-all duration-300 origin-bottom-right opacity-0 scale-95 pointer-events-none"
-  >
-    <!-- Drawer Header -->
-    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-700/60 bg-slate-900/60">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-slate-950 font-display font-bold text-sm shadow-md">
-          MB
-        </div>
-        <div>
-          <h3 class="font-display font-semibold text-sm text-white leading-tight">Ask AI About Manjunath</h3>
-          <p class="text-[11px] text-sky-300/90 flex items-center gap-1.5 mt-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Academic Assistant · Gemini</span>
-          </p>
-        </div>
-      </div>
+</section>
 
-      <div class="flex items-center gap-1">
-        <button id="chat-reset-btn" type="button" title="Reset conversation" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        </button>
-        <button id="chat-close-btn" type="button" title="Close chat" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+
+<footer>
+  <p>© Manjunath Bestha</p>
+</footer>
+
+
+<!-- Background Image Credit (Bottom-Left) -->
+<div class="bg-credit">
+  Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
+  <a href="https://x.com/dorje_angchuk" target="_blank" rel="noopener noreferrer">
+    Dorje Angchuk
+  </a>
+</div>
+
+
+<!-- Floating Bottom-Right "Ask AI" Button -->
+<button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Research Assistant">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
+  <span>Ask AI</span>
+</button>
+
+<!-- Floating Glassmorphic AI Chat Drawer -->
+<aside class="ai-drawer" id="ai-drawer" aria-label="Ask Manjunath's AI">
+  <div class="ai-chat-topbar">
+    <div class="ai-status-group">
+      <span class="ai-status-dot"></span>
+      <div class="ai-status-meta">
+        <span>Ask Manjunath's AI</span>
+        <span class="ai-status-sub">Research Profile &amp; General Q&amp;A</span>
       </div>
     </div>
-
-    <!-- Messages Container -->
-    <div id="chat-messages" class="chat-scroll flex-1 overflow-y-auto p-4 space-y-3.5 text-sm min-h-[260px]">
-      <!-- Initial Welcome Message injected by JS -->
-    </div>
-
-    <!-- Input Form -->
-    <form id="chat-form" class="p-3.5 border-t border-slate-700/60 bg-slate-900/60 flex items-center gap-2">
-      <input
-        id="chat-input"
-        type="text"
-        placeholder="Ask about Manjunath's research..."
-        autocomplete="off"
-        class="flex-1 bg-slate-950/70 border border-slate-700/70 focus:border-sky-400/70 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none transition"
-      >
-      <button
-        id="chat-send-btn"
-        type="submit"
-        aria-label="Send message"
-        class="p-2.5 rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 transition disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+    <div style="display: flex; gap: 6px;">
+      <button type="button" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" aria-label="Reset conversation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
       </button>
-    </form>
-  </aside>
+      <button type="button" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" aria-label="Close chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
 
-  <!-- =====================================================
-       INTERACTIVE SCRIPTS
-  ===================================================== -->
-  <script>
-    /* =====================================================
-       1. ANIMATED HANLE STARFIELD CANVAS
-    ===================================================== */
-    (function initStarfield() {
-      const canvas = document.getElementById('starfield-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-      let width = 0;
-      let height = 0;
+  <div class="ai-messages" id="drawer-messages" aria-live="polite"></div>
 
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        const count = Math.min(180, Math.floor((width * height) / 9500));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 1.45 + 0.3,
-          baseAlpha: Math.random() * 0.55 + 0.2,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.012 + 0.004,
-          tint: Math.random() > 0.82 ? '186, 230, 253' : '248, 250, 252'
-        }));
+  <form class="ai-input-bar" id="drawer-chat-form">
+    <input
+      type="text"
+      class="ai-input"
+      id="drawer-chat-input"
+      placeholder="Ask about Manjunath or any general question..."
+      autocomplete="off"
+    >
+    <button type="submit" class="ai-send-btn" id="drawer-send-btn" aria-label="Send message">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</aside>
+
+
+<!-- Interactive Scripts -->
+<script>
+  /* =====================================================
+     1. RESEARCH INTERESTS CAROUSEL
+     (7.5s progress bar, hover/focus pause, arrows, swipe, keys)
+  ===================================================== */
+  let currentTabIndex = 0;
+  const totalTabs = 3;
+  const slideIntervalMs = 7500;
+  let carouselElapsed = 0;
+  let carouselLastTick = performance.now();
+  let carouselPaused = false;
+
+  function selectTab(index) {
+    currentTabIndex = (index + totalTabs) % totalTabs;
+    const track = document.getElementById("research-track");
+    const buttons = document.getElementsByClassName("tab-btn");
+    const slides = document.getElementsByClassName("tab-content");
+    const progressBar = document.getElementById("carousel-progress-bar");
+    const meta = document.getElementById("carousel-meta");
+
+    if (track) {
+      track.style.transform = `translateX(-${currentTabIndex * 100}%)`;
+    }
+
+    for (let j = 0; j < totalTabs; j++) {
+      const isActive = j === currentTabIndex;
+      if (buttons[j]) {
+        buttons[j].classList.toggle("active-tab", isActive);
+        buttons[j].setAttribute("aria-selected", String(isActive));
       }
+      if (slides[j]) {
+        slides[j].classList.toggle("active-slide", isActive);
+      }
+    }
 
-      function drawStars() {
-        ctx.clearRect(0, 0, width, height);
-        for (const s of stars) {
-          s.phase += s.speed;
-          const alpha = Math.max(0.08, s.baseAlpha + Math.sin(s.phase) * 0.25);
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
-          ctx.fill();
+    carouselElapsed = 0;
+    if (progressBar) progressBar.style.width = "0%";
+    if (meta) {
+      meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${carouselPaused ? "Paused" : "Auto-advancing (hover to pause)"}`;
+    }
+  }
+
+  function tickCarousel(now) {
+    const dt = now - carouselLastTick;
+    carouselLastTick = now;
+
+    if (!carouselPaused) {
+      carouselElapsed += dt;
+      const pct = Math.min(100, (carouselElapsed / slideIntervalMs) * 100);
+      const progressBar = document.getElementById("carousel-progress-bar");
+      if (progressBar) progressBar.style.width = `${pct}%`;
+
+      if (carouselElapsed >= slideIntervalMs) {
+        selectTab(currentTabIndex + 1);
+      }
+    }
+    requestAnimationFrame(tickCarousel);
+  }
+
+  /* =====================================================
+     2. SMOOTH BIO REVEAL & CAROUSEL BINDINGS
+  ===================================================== */
+  document.addEventListener("DOMContentLoaded", function () {
+    // Crisp, responsive paragraph reveal (350ms initial, 900ms stagger)
+    const wrappers = document.querySelectorAll(".para-wrapper");
+    const initialDelay = 350;
+    const delayBetweenParas = 900;
+
+    wrappers.forEach((wrapper, index) => {
+      setTimeout(() => {
+        wrapper.classList.add("visible");
+      }, initialDelay + index * delayBetweenParas);
+    });
+
+    // Carousel Controls
+    const carouselZone = document.getElementById("research-carousel-zone");
+    const viewport = document.getElementById("research-viewport");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const meta = document.getElementById("carousel-meta");
+
+    const setPaused = (paused) => {
+      carouselPaused = paused;
+      if (!paused) carouselLastTick = performance.now();
+      if (meta) {
+        meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${paused ? "Paused" : "Auto-advancing (hover to pause)"}`;
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", () => selectTab(currentTabIndex - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => selectTab(currentTabIndex + 1));
+
+    if (carouselZone) {
+      carouselZone.addEventListener("mouseenter", () => setPaused(true));
+      carouselZone.addEventListener("mouseleave", () => setPaused(false));
+      carouselZone.addEventListener("focusin", () => setPaused(true));
+      carouselZone.addEventListener("focusout", () => setPaused(false));
+      carouselZone.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          selectTab(currentTabIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          selectTab(currentTabIndex + 1);
         }
-        requestAnimationFrame(drawStars);
-      }
-
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('load', () => {
-        resizeCanvas();
-        drawStars();
       });
-    })();
+    }
 
-    /* =====================================================
-       2. MOBILE DROPDOWN TAP SUPPORT
-    ===================================================== */
-    document.querySelectorAll('.nav-dropdown > button').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const parent = btn.closest('.nav-dropdown');
-        const isOpen = parent.classList.contains('open');
-        document.querySelectorAll('.nav-dropdown.open').forEach(el => el.classList.remove('open'));
-        if (!isOpen) parent.classList.add('open');
-        e.stopPropagation();
-      });
-    });
-
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.nav-dropdown.open').forEach(el => el.classList.remove('open'));
-    });
-
-    /* =====================================================
-       3. COMFORTABLE STAGGERED BIO REVEAL (~0.45s stagger)
-    ===================================================== */
-    document.addEventListener('DOMContentLoaded', () => {
-      const reveals = document.querySelectorAll('.bio-reveal');
-      reveals.forEach((el, idx) => {
-        setTimeout(() => {
-          el.classList.add('visible');
-        }, 180 + idx * 420);
-      });
-    });
-
-    /* =====================================================
-       4. RESEARCH INTERESTS CAROUSEL (PROGRESS BAR + SWIPE)
-    ===================================================== */
-    (function initCarousel() {
-      const track = document.getElementById('research-track');
-      const slides = Array.from(document.querySelectorAll('.research-slide'));
-      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-      const progressFill = document.getElementById('slide-progress-fill');
-      const statusText = document.getElementById('carousel-status');
-      const carouselZone = document.getElementById('research-carousel-zone');
-      const viewport = document.getElementById('research-viewport');
-      const prevBtn = document.getElementById('prev-slide-btn');
-      const nextBtn = document.getElementById('next-slide-btn');
-
-      let currentIndex = 0;
-      const total = slides.length;
-      const durationMs = 7500;
-      let elapsed = 0;
-      let lastTick = performance.now();
-      let isPaused = false;
-
-      function updateUI(index) {
-        currentIndex = (index + total) % total;
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('active-slide', i === currentIndex);
-        });
-
-        tabBtns.forEach((btn, i) => {
-          const active = i === currentIndex;
-          btn.setAttribute('aria-selected', String(active));
-          if (active) {
-            btn.classList.add('bg-white', 'text-slate-950', 'border-white', 'shadow-lg');
-            btn.classList.remove('bg-white/[0.04]', 'text-slate-300', 'border-slate-700/70', 'hover:border-slate-400');
-          } else {
-            btn.classList.remove('bg-white', 'text-slate-950', 'border-white', 'shadow-lg');
-            btn.classList.add('bg-white/[0.04]', 'text-slate-300', 'border-slate-700/70', 'hover:border-slate-400');
-          }
-        });
-
-        elapsed = 0;
-        if (progressFill) progressFill.style.width = '0%';
-      }
-
-      function tick(now) {
-        const dt = now - lastTick;
-        lastTick = now;
-        if (!isPaused) {
-          elapsed += dt;
-          const pct = Math.min(100, (elapsed / durationMs) * 100);
-          if (progressFill) progressFill.style.width = `${pct}%`;
-          if (elapsed >= durationMs) {
-            updateUI(currentIndex + 1);
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      tabBtns.forEach((btn, i) => {
-        btn.addEventListener('click', () => updateUI(i));
-      });
-
-      prevBtn.addEventListener('click', () => updateUI(currentIndex - 1));
-      nextBtn.addEventListener('click', () => updateUI(currentIndex + 1));
-
-      // Pause on hover/focus
-      const pause = () => {
-        isPaused = true;
-        if (statusText) statusText.textContent = 'Paused';
-      };
-      const resume = () => {
-        isPaused = false;
-        lastTick = performance.now();
-        if (statusText) statusText.textContent = 'Auto-advancing · Hover or tap to pause';
-      };
-
-      carouselZone.addEventListener('mouseenter', pause);
-      carouselZone.addEventListener('mouseleave', resume);
-      carouselZone.addEventListener('focusin', pause);
-      carouselZone.addEventListener('focusout', resume);
-
-      // Keyboard navigation when focused inside carousel
-      carouselZone.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') updateUI(currentIndex - 1);
-        if (e.key === 'ArrowRight') updateUI(currentIndex + 1);
-      });
-
-      // Touch swipe support
+    // Touch swipe support on carousel viewport
+    if (viewport) {
       let touchStartX = 0;
-      viewport.addEventListener('touchstart', (e) => {
+      viewport.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].screenX;
-        pause();
+        setPaused(true);
       }, { passive: true });
 
-      viewport.addEventListener('touchend', (e) => {
+      viewport.addEventListener("touchend", (e) => {
         const diff = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(diff) > 45) {
-          updateUI(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+          selectTab(diff < 0 ? currentTabIndex + 1 : currentTabIndex - 1);
         }
-        resume();
+        setPaused(false);
       }, { passive: true });
+    }
 
-      updateUI(0);
-      requestAnimationFrame(tick);
-    })();
+    selectTab(0);
+    requestAnimationFrame(tickCarousel);
+  });
 
-    /* =====================================================
-       5. BACKGROUND CREDIT FADE-OUT
-    ===================================================== */
-    window.addEventListener('load', () => {
-      const credit = document.getElementById('bg-credit');
-      if (!credit) return;
-      setTimeout(() => {
-        if (!credit.matches(':hover')) {
-          credit.classList.add('fade-out');
+  /* =====================================================
+     3. BACKGROUND CREDIT FADE-OUT
+  ===================================================== */
+  window.addEventListener("load", function () {
+    const credit = document.querySelector(".bg-credit");
+    if (!credit) return;
+
+    setTimeout(() => {
+      if (!credit.matches(":hover")) {
+        credit.classList.add("fade-out");
+      }
+    }, 3500);
+  });
+
+  /* =====================================================
+     4. 3-TIER UNRESTRICTED HYBRID AI ASSISTANT
+     - Tier 1: Live Gemini (via GEMINI_PROXY_URL or runtime-injected key)
+     - Tier 2: Built-in Academic Knowledge Engine (Manjunath's full profile)
+     - Tier 3: Unrestricted General Q&A (Safe Math Evaluator + CORS Wikipedia API)
+  ===================================================== */
+  (function initAIAssistant() {
+    // Optional: Paste a Cloudflare Worker / backend proxy URL for live Gemini on static hosting.
+    const GEMINI_PROXY_URL = "";
+    const RUNTIME_GEMINI_API_KEY = ""; // Automatically provided in Canvas runtime; safely bypassed on static GitHub Pages.
+
+    const drawerMessages = document.getElementById("drawer-messages");
+    const drawerForm = document.getElementById("drawer-chat-form");
+    const drawerInput = document.getElementById("drawer-chat-input");
+    const drawerSendBtn = document.getElementById("drawer-send-btn");
+    const drawerResetBtn = document.getElementById("drawer-reset-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    const aiFab = document.getElementById("ai-fab");
+    const openAiCta = document.getElementById("open-ai-cta");
+    const aiDrawer = document.getElementById("ai-drawer");
+    const launcherChips = document.querySelectorAll(".ai-prompt-chip");
+
+    const WELCOME_TEXT =
+      "Hello! I am Manjunath Bestha's AI assistant. Ask me about his **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b spectroscopy**, or **technical stack**—or ask me **any general question** (astronomy, physics, math, coding, or everyday topics)!";
+
+    const DEFAULT_FOLLOWUPS = [
+      "What is your PhD thesis about?",
+      "Tell me about the HROS-TMT ADC design",
+      "How do you study KELT-9 b?",
+      "What is an atmospheric dispersion corrector?"
+    ];
+
+    const SYSTEM_INSTRUCTION = `You are a helpful, concise, and scientifically accurate AI assistant on Manjunath Bestha's personal academic website.
+You have two roles:
+1. Represent Manjunath Bestha's academic profile accurately (Integrated M.Tech–PhD in Astronomical Instrumentation at IIA Bengaluru; PhD thesis submitted to University of Calcutta, awaiting defense 2026; B.Tech Mechanical Engineering; broadband ADC for HROS–TMT submitted to RASTI; exoplanet transmission spectroscopy of ultra-hot Jupiters like KELT-9 b, WASP-49 b, WASP-121 b, HD 209458 b using HCT HESP/HFOSC and Gemini South GHOST; MO-HRTS simulations; IAO Hanle systematics; ELT fiber positioning; R4 Littrow echelle spectrograph design; Zemax, FreeCAD, OpenSCAD, CalculiX, Python, Astropy, DRAGONS, petitRADTRANS, PyEchelle; 1 published paper, 6 conference proceedings; contact bestha95@gmail.com, research.html, publications.html, cv/cv.pdf).
+2. Freely and accurately answer ANY general question (astronomy, physics, math, coding, or everyday topics) concisely and helpfully.`;
+
+    const KNOWLEDGE_TOPICS = [
+      {
+        id: "adc",
+        keywords: [
+          ["hros", 5], ["tmt", 5], ["adc", 6], ["dispersion corrector", 6], ["broadband", 3],
+          ["rasti", 5], ["prism", 4], ["thirty meter", 5], ["apex", 3], ["refraction", 2],
+          ["optical design", 3], ["lens", 2]
+        ],
+        answer:
+          "Manjunath designed a **broadband Atmospheric Dispersion Corrector (ADC)** for the **High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT)**.\n\n- **Optical Modeling:** Performed sequential ray-tracing and optimization in `Zemax OpticStudio`, tuning lens geometries and prism apex angles to minimize residual atmospheric dispersion across a wide optical bandpass.\n- **Publication:** Manuscript *\"A new broad-band atmospheric dispersion corrector for HROS-TMT\"* submitted to **RAS Techniques and Instruments (RASTI)**.\n\nExplore the full optical design details on research.html#adc-tmt.",
+        followups: ["How do you study KELT-9 b?", "What is your ELT fiber positioning work?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "exoplanets",
+        keywords: [
+          ["kelt-9", 6], ["kelt 9", 6], ["kelt", 5], ["exoplanet", 5], ["ultra-hot", 5],
+          ["jupiter", 4], ["atmosphere", 4], ["transmission spectroscopy", 5], ["fe ii", 5],
+          ["wasp-49", 5], ["wasp-121", 5], ["hd 209458", 5], ["ghost", 4], ["gemini", 3],
+          ["hesp", 4], ["hfosc", 4], ["hct", 4], ["mo-hrts", 5], ["transit", 3]
+        ],
+        answer:
+          "Manjunath studies the atmospheres of transiting exoplanets—particularly **ultra-hot Jupiters** such as **KELT-9 b** (including Fe II atmospheric signatures), **WASP-49 b**, **WASP-121 b**, and **HD 209458 b**—using ground-based low- and high-resolution transmission spectroscopy.\n\n- **Observational Facilities:** Uses the 2 m **Himalayan Chandra Telescope (HCT: HESP & HFOSC)** at IAO Hanle and **Gemini South (GHOST)**.\n- **Simulations:** Develops **Multi-Object High-Resolution Transmission Spectroscopy (MO-HRTS)** simulations to evaluate atmospheric recovery precision.\n\nSee research.html for project highlights.",
+        followups: ["Tell me about observational systematics", "Tell me about the HROS-TMT ADC design", "What are your publications?"]
+      },
+      {
+        id: "systematics",
+        keywords: [
+          ["systematic", 6], ["flexure", 5], ["elevation", 4], ["hanle", 5], ["iao", 4],
+          ["refraction", 4], ["dispersion", 3], ["ground-based", 3], ["variability", 3], ["mots", 5]
+        ],
+        answer:
+          "A core part of Manjunath's observational work focuses on characterizing and mitigating **ground-based transmission spectroscopy systematics**—especially at high-altitude sites like **IAO Hanle**.\n\n- **Key Effects Studied:** Atmospheric dispersion, elevation-dependent effects, instrumental flexure, and atmospheric refraction.\n- **Goal:** Accurately modeling and correcting these sources of variability to improve the precision and reliability of exoplanet atmospheric measurements.\n\nRead more on research.html and publications.html.",
+        followups: ["How do you study KELT-9 b?", "What is your PhD thesis about?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "elt_optomechanics",
+        keywords: [
+          ["elt", 5], ["fiber", 5], ["positioning", 5], ["optomechanic", 5], ["mechanical", 4],
+          ["cad", 4], ["fea", 5], ["calculix", 5], ["freecad", 5], ["openscad", 5],
+          ["techdraw", 4], ["tolerance", 4], ["stress", 3], ["thermal", 3], ["mount", 3]
+        ],
+        answer:
+          "Alongside optical engineering, Manjunath works on **optomechanical design and finite element analysis (FEA)** for next-generation telescopes:\n\n- **ELT Fiber Positioning:** Mechanical concept design of multi-functional fiber positioning systems for **Extremely Large Telescopes (ELTs)**.\n- **CAD & FEA Workflow:** Optomechanical lens cell tolerancing, 3D CAD modeling and TechDraw engineering drawings in `FreeCAD` and `OpenSCAD`, and structural/thermal FEA using `CalculiX`.\n\nView the ELT fiber concept on research.html#elt-fiber.",
+        followups: ["Tell me about echelle spectrograph design", "Tell me about the HROS-TMT ADC design", "What technical tools & software do you use?"]
+      },
+      {
+        id: "echelle",
+        keywords: [
+          ["echelle", 6], ["littrow", 6], ["r4", 5], ["grating", 5], ["collimator", 5],
+          ["triple-pass", 5], ["white-pupil", 5], ["spectrograph", 4], ["pyechelle", 4]
+        ],
+        answer:
+          "Manjunath has extensive experience in **high-resolution echelle spectrograph optical modeling**:\n\n- **Optical Design:** Sequential modeling in `Zemax OpticStudio`, including **R4 echelle gratings in Littrow configuration**, triple-pass collimators, and white-pupil alignment.\n- **End-to-End Simulations:** Uses `PyEchelle` to simulate 2D echelle spectral orders and evaluate instrument performance for exoplanet spectroscopy.\n\nExplore more on research.html.",
+        followups: ["Tell me about the HROS-TMT ADC design", "What technical tools & software do you use?", "What is your PhD thesis about?"]
+      },
+      {
+        id: "tools",
+        keywords: [
+          ["tool", 5], ["software", 5], ["stack", 5], ["python", 5], ["zemax", 4],
+          ["astropy", 5], ["dragons", 5], ["petitradtrans", 5], ["pyechelle", 4],
+          ["latex", 4], ["tikz", 4], ["linux", 4], ["miniforge", 4], ["code", 3], ["program", 3]
+        ],
+        answer:
+          "Manjunath's technical stack bridges optical engineering, mechanical CAD/FEA, and astrophysical data analysis:\n\n- **Optical & Optomechanical:** `Zemax OpticStudio`, `FreeCAD`, `OpenSCAD`, `CalculiX` (FEA)\n- **Scientific Python & Astronomy:** `Astropy`, `Astroplan`, `Astroquery`, `ccdproc`, `astroscrappy`, `NumPy`, `SciPy`, `Matplotlib`, `h5py`, Gemini `DRAGONS`, `petitRADTRANS`, and `PyEchelle`\n- **Documentation & Systems:** `LaTeX`, `TikZ`, Linux (`miniforge3`), and Windows.",
+        followups: ["What is your PhD thesis about?", "Tell me about the HROS-TMT ADC design", "How can I contact Manjunath?"]
+      },
+      {
+        id: "publications",
+        keywords: [
+          ["paper", 5], ["publication", 6], ["journal", 5], ["conference", 5], ["proceeding", 5],
+          ["hors3s", 6], ["owl", 5], ["uc santa cruz", 5], ["icpeh", 5], ["manuscript", 4], ["talk", 3]
+        ],
+        answer:
+          "Manjunath's academic output includes **1 published peer-reviewed journal paper**, **6 conference proceedings**, and **manuscripts in preparation/review** (including the HROS–TMT broadband ADC paper submitted to *RASTI*).\n\n- **Selected Programs & Conferences:** Presented at **HoRS3S** (Spain, 2026), the **OWL Summer Program at UC Santa Cruz** (2025), and **ICPEH** (2024).\n\nBrowse the complete bibliography on publications.html.",
+        followups: ["What is your PhD thesis about?", "How can I contact Manjunath?", "Tell me about the HROS-TMT ADC design"]
+      },
+      {
+        id: "contact",
+        keywords: [
+          ["contact", 6], ["email", 6], ["mail", 5], ["cv", 6], ["resume", 5], ["postdoc", 6],
+          ["collaborat", 5], ["hire", 5], ["position", 4], ["opportunity", 4], ["reach", 4], ["fellowship", 5]
+        ],
+        answer:
+          "Manjunath has submitted his PhD thesis (2026) and is currently awaiting his defense. He is actively open to **postdoctoral fellowships** and **research collaborations** in astronomical instrumentation and exoplanet spectroscopy.\n\n- **Email:** bestha95@gmail.com\n- **Contact Page:** contact.html\n- **Full CV:** cv/cv.pdf",
+        followups: ["What is your PhD thesis about?", "What are your publications?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "thesis",
+        keywords: [
+          ["phd", 5], ["thesis", 6], ["background", 4], ["education", 5], ["about", 3],
+          ["iia", 5], ["calcutta", 5], ["m.tech", 5], ["b.tech", 4], ["who is", 5],
+          ["summary", 4], ["research", 3], ["defense", 4], ["bengaluru", 4]
+        ],
+        answer:
+          "Manjunath Bestha completed the **Integrated M.Tech–PhD program in Astronomical Instrumentation** at the **Indian Institute of Astrophysics (IIA), Bengaluru** (following a B.Tech in Mechanical Engineering) and has submitted his PhD thesis to the **University of Calcutta** (awaiting defense, 2026).\n\nHis thesis bridges **astronomical instrumentation** and **observational exoplanet science**:\n- **Optical & Mechanical Design:** Broadband ADC for HROS–TMT and ELT fiber positioning concepts.\n- **Exoplanet Spectroscopy:** Ground-based transmission spectroscopy of ultra-hot Jupiters like KELT-9 b.\n- **Systematics:** Atmospheric dispersion and flexure studies at IAO Hanle (HCT).\n\nExplore research.html or download cv/cv.pdf for full details.",
+        followups: ["Tell me about the HROS-TMT ADC design", "How do you study KELT-9 b?", "What are your publications?"]
+      }
+    ];
+
+    let messages = []; // { role: 'user' | 'model', text: string, followups?: string[] }
+    let isBusy = false;
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function inlineFormat(str) {
+      return str
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\b(bestha95@gmail\.com)\b/g, '<a href="mailto:$1">$1</a>')
+        .replace(/\b(research\.html(?:#[a-z0-9-]+)?)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(publications\.html(?:#[a-z0-9-]+)?)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(contact\.html)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(cv\/cv\.pdf)\b/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function formatMarkdown(text) {
+      const safe = escapeHTML(text);
+      const lines = safe.split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          continue;
         }
-      }, 4000);
+        if (/^[-*]\s+/.test(line)) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${inlineFormat(line.replace(/^[-*]\s+/, ""))}</li>`;
+        } else {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<p>${inlineFormat(line)}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+      if (drawerSendBtn) drawerSendBtn.disabled = busy;
+      if (drawerInput) drawerInput.disabled = busy;
+    }
+
+    function renderDrawer(showTyping) {
+      if (!drawerMessages) return;
+      drawerMessages.innerHTML = "";
+
+      messages.forEach((msg, idx) => {
+        const bubble = document.createElement("div");
+        bubble.className = `ai-msg ${msg.role}`;
+        bubble.innerHTML = msg.role === "user" ? escapeHTML(msg.text) : formatMarkdown(msg.text);
+        drawerMessages.appendChild(bubble);
+
+        const isLastModelMsg = msg.role === "model" && idx === messages.length - 1 && !showTyping;
+        if (isLastModelMsg && Array.isArray(msg.followups) && msg.followups.length > 0) {
+          const followWrap = document.createElement("div");
+          followWrap.className = "ai-followups";
+          msg.followups.forEach((qText) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ai-followup-btn";
+            btn.textContent = qText;
+            btn.addEventListener("click", () => sendUserMessage(qText));
+            followWrap.appendChild(btn);
+          });
+          drawerMessages.appendChild(followWrap);
+        }
+      });
+
+      if (showTyping) {
+        const typing = document.createElement("div");
+        typing.className = "ai-typing";
+        typing.setAttribute("aria-label", "Assistant is typing");
+        typing.innerHTML = "<span></span><span></span><span></span>";
+        drawerMessages.appendChild(typing);
+      }
+
+      drawerMessages.scrollTop = drawerMessages.scrollHeight;
+    }
+
+    // Tier 2: Weighted Multi-Topic Academic Knowledge Engine (returns null if general query)
+    function queryAcademicKnowledgeEngine(query) {
+      const q = query.toLowerCase().trim();
+
+      // Greetings
+      if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)\b/.test(q) && q.length < 30) {
+        return {
+          text: "Hello! I'm Manjunath Bestha's AI assistant. Ask me about his **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b spectroscopy**, or **any general question** in astronomy, math, or science!",
+          followups: DEFAULT_FOLLOWUPS.slice(0, 3)
+        };
+      }
+
+      // Score all academic profile topics
+      let bestTopic = null;
+      let bestScore = 0;
+
+      for (const topic of KNOWLEDGE_TOPICS) {
+        let score = 0;
+        for (const [kw, weight] of topic.keywords) {
+          if (q.includes(kw)) {
+            score += weight;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestTopic = topic;
+        }
+      }
+
+      if (bestTopic && bestScore >= 4) {
+        return {
+          text: bestTopic.answer,
+          followups: bestTopic.followups
+        };
+      }
+
+      return null;
+    }
+
+    // Tier 3A: Instant Safe Arithmetic & Math Evaluator
+    function trySafeMathEval(query) {
+      const cleaned = query
+        .toLowerCase()
+        .replace(/^(what is|calculate|compute|solve|eval|evaluate)\s+/i, "")
+        .replace(/[?=,]/g, "")
+        .replace(/\btimes\b|\bmultiplied by\b/g, "*")
+        .replace(/\bdivided by\b/g, "/")
+        .replace(/\bplus\b/g, "+")
+        .replace(/\bminus\b/g, "-")
+        .replace(/\^/g, "**")
+        .trim();
+
+      // Only allow numbers, operators, parentheses, spaces, and Math.sqrt/sin/cos/log/pi
+      if (!/[0-9]/.test(cleaned) || !/[+\-*/()^]|\bsqrt\b/.test(cleaned)) return null;
+      const safeExpr = cleaned
+        .replace(/\bsqrt\(/g, "Math.sqrt(")
+        .replace(/\bpi\b/g, "Math.PI");
+
+      if (!/^[0-9+\-*/().\sMathsqrtPI]+$/.test(safeExpr)) return null;
+
+      try {
+        const result = Function(`"use strict"; return (${safeExpr});`)();
+        if (typeof result === "number" && Number.isFinite(result)) {
+          const formatted = Number.isInteger(result) ? result : Number(result.toFixed(6));
+          return {
+            text: `**Result:** \`${cleaned}\` = **${formatted}**`,
+            followups: ["What is your PhD thesis about?", "How do you study KELT-9 b?"]
+          };
+        }
+      } catch (_) {
+        return null;
+      }
+      return null;
+    }
+
+    // Tier 3B: Free CORS-Enabled Wikipedia API for Unrestricted General Knowledge
+    async function queryWikipediaGeneral(query) {
+      const searchTerm = query
+        .replace(/^(what is|what are|who is|who was|tell me about|explain|define|how does|where is)\s+/i, "")
+        .replace(/[?!.]+$/g, "")
+        .trim();
+
+      if (!searchTerm || searchTerm.length < 2) return null;
+
+      try {
+        const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=1&format=json&origin=*`;
+        const searchRes = await fetch(searchUrl);
+        if (!searchRes.ok) return null;
+        const searchData = await searchRes.json();
+        const topHit = searchData?.query?.search?.[0];
+        if (!topHit || !topHit.title) return null;
+
+        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topHit.title)}`;
+        const summaryRes = await fetch(summaryUrl);
+        if (!summaryRes.ok) return null;
+        const summary = await summaryRes.json();
+        if (!summary.extract) return null;
+
+        const pageLink = summary.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topHit.title)}`;
+        return {
+          text: `**${summary.title}**\n\n${summary.extract}\n\n[Read more on Wikipedia](${pageLink})`,
+          followups: ["What is your PhD thesis about?", "Tell me about the HROS-TMT ADC design"]
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // Tier 1: Live Gemini 2.5 Flash (via Proxy or Runtime-Injected Key)
+    async function callLiveGemini(apiHistory) {
+      const endpoint = GEMINI_PROXY_URL
+        ? GEMINI_PROXY_URL
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${RUNTIME_GEMINI_API_KEY}`;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: apiHistory,
+            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) return null;
+        const data = await response.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.reply || null;
+      } catch (_) {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    async function sendUserMessage(rawText) {
+      const text = rawText.trim();
+      if (!text || isBusy) return;
+
+      setBusy(true);
+      if (drawerInput) drawerInput.value = "";
+
+      messages.push({ role: "user", text });
+      renderDrawer(true);
+
+      const apiHistory = messages
+        .slice(1)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+      try {
+        // Tier 1: Live Gemini LLM (if proxy or runtime key works)
+        let replyText = await callLiveGemini(apiHistory);
+        let followups = DEFAULT_FOLLOWUPS.slice(0, 3);
+
+        // Tier 2: Local Academic Profile Knowledge Engine
+        if (!replyText) {
+          const academicResult = queryAcademicKnowledgeEngine(text);
+          if (academicResult) {
+            await new Promise((r) => setTimeout(r, 300));
+            replyText = academicResult.text;
+            followups = academicResult.followups;
+          }
+        }
+
+        // Tier 3A: Safe Math Evaluator for arithmetic queries
+        if (!replyText) {
+          const mathResult = trySafeMathEval(text);
+          if (mathResult) {
+            replyText = mathResult.text;
+            followups = mathResult.followups;
+          }
+        }
+
+        // Tier 3B: Free CORS-Enabled Wikipedia API for general knowledge
+        if (!replyText) {
+          const wikiResult = await queryWikipediaGeneral(text);
+          if (wikiResult) {
+            replyText = wikiResult.text;
+            followups = wikiResult.followups;
+          }
+        }
+
+        // Friendly Fallback if nothing matched
+        if (!replyText) {
+          replyText =
+            "I couldn't find an exact summary for that query right now. Try rephrasing with a specific topic (e.g., *\"What is an echelle spectrograph?\"*, *\"25 * 48\"*), or ask me anything about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, or **publications**!";
+          followups = DEFAULT_FOLLOWUPS.slice(0, 3);
+        }
+
+        messages.push({ role: "model", text: replyText, followups });
+      } catch (_) {
+        messages.push({
+          role: "model",
+          text: "I'm ready to help! Ask me about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, or any general astronomy, math, or science topic.",
+          followups: DEFAULT_FOLLOWUPS.slice(0, 3)
+        });
+      } finally {
+        setBusy(false);
+        renderDrawer(false);
+      }
+    }
+
+    function resetChat() {
+      messages = [{ role: "model", text: WELCOME_TEXT, followups: DEFAULT_FOLLOWUPS }];
+      renderDrawer(false);
+    }
+
+    function toggleDrawer(forceOpen) {
+      if (!aiDrawer) return;
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !aiDrawer.classList.contains("open");
+      aiDrawer.classList.toggle("open", shouldOpen);
+      if (shouldOpen && drawerInput) {
+        setTimeout(() => drawerInput.focus(), 180);
+      }
+    }
+
+    // Bind Drawer Form & Controls
+    if (drawerForm) {
+      drawerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendUserMessage(drawerInput.value);
+      });
+    }
+
+    if (drawerResetBtn) drawerResetBtn.addEventListener("click", resetChat);
+    if (aiFab) aiFab.addEventListener("click", () => toggleDrawer());
+    if (openAiCta) openAiCta.addEventListener("click", () => toggleDrawer(true));
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => toggleDrawer(false));
+
+    // Close drawer with Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && aiDrawer && aiDrawer.classList.contains("open")) {
+        toggleDrawer(false);
+      }
     });
 
-    /* =====================================================
-       6. INTEGRATED GEMINI AI CHAT ASSISTANT
-    ===================================================== */
-    (function initAIChat() {
-      const chatFab = document.getElementById('chat-fab');
-      const fabIconChat = document.getElementById('fab-icon-chat');
-      const fabIconClose = document.getElementById('fab-icon-close');
-      const chatDrawer = document.getElementById('chat-drawer');
-      const chatCloseBtn = document.getElementById('chat-close-btn');
-      const chatResetBtn = document.getElementById('chat-reset-btn');
-      const chatMessages = document.getElementById('chat-messages');
-      const chatForm = document.getElementById('chat-form');
-      const chatInput = document.getElementById('chat-input');
-      const chatSendBtn = document.getElementById('chat-send-btn');
-      const openChatCta = document.getElementById('open-chat-cta');
-      const starterChips = document.querySelectorAll('.starter-chip');
-
-      let isOpen = false;
-      let isSending = false;
-      let chatHistory = [];
-
-      const SYSTEM_INSTRUCTION = `You are a knowledgeable, warm, concise, and scientifically accurate academic assistant representing Manjunath Bestha on his personal portfolio website.
-
-Here is Manjunath Bestha's verified academic profile:
-- Current Role & Education: Astronomer and astronomical instrumentation researcher completing his Integrated M.Tech–PhD in Astronomical Instrumentation at the Indian Institute of Astrophysics (IIA), Bengaluru. He has submitted his PhD thesis to the University of Calcutta and is awaiting his thesis defense in 2026. He also holds a B.Tech in Mechanical Engineering.
-- Research Area 1 (Exoplanet Atmospheres): Ground-based low- and high-resolution transmission spectroscopy of transiting exoplanets, especially ultra-hot Jupiters such as KELT-9 b (e.g., Fe II detection/analysis) and systems like WASP-49 b, WASP-121 b, and HD 209458 b. Uses facilities including the 2 m Himalayan Chandra Telescope (HCT — HESP, HFOSC) at IAO Hanle and Gemini South (GHOST), plus Multi-Object High-Resolution Transmission Spectroscopy (MO-HRTS) simulations.
-- Research Area 2 (Astronomical Instrumentation): Optical design and ray-tracing (Zemax/OpticStudio) of broadband Atmospheric Dispersion Correctors (ADCs) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS-TMT) — with a manuscript submitted to RAS Techniques and Instruments (RASTI). Also works on echelle spectrograph optical modeling, and mechanical concept design & finite element analysis (FreeCAD, OpenSCAD, CalculiX) of multi-functional fiber positioning systems for Extremely Large Telescopes (ELTs).
-- Research Area 3 (Observational Systematics): Studies elevation-dependent systematics, instrumental flexure, and atmospheric dispersion/refraction (including at IAO Hanle) to improve ground-based exoplanet transmission spectroscopy precision.
-- Technical Stack: Zemax/OpticStudio, FreeCAD, OpenSCAD, CalculiX, Python (Astropy, astroplan, ccdproc, Gemini DRAGONS, petitRADTRANS, PyEchelle, NumPy, SciPy, Matplotlib), and LaTeX.
-
-Guidelines:
-- Keep answers clear, well-structured, and concise (typically 2–4 short paragraphs or bullet points).
-- Speak in third person about Manjunath (e.g., "Manjunath's PhD research focuses on...") or warmly represent his work.
-- If asked for private contact details, personal information not listed above, or anything outside his known academic profile, politely direct the visitor to his Contact page (contact.html) or his Full CV (cv/cv.pdf).`;
-
-      function toggleChat(forceState) {
-        isOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
-        if (isOpen) {
-          chatDrawer.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-          chatDrawer.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
-          fabIconChat.classList.add('hidden');
-          fabIconClose.classList.remove('hidden');
-          setTimeout(() => chatInput.focus(), 200);
-        } else {
-          chatDrawer.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-          chatDrawer.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
-          fabIconChat.classList.remove('hidden');
-          fabIconClose.classList.add('hidden');
-        }
-      }
-
-      // Lightweight safe Markdown formatter (bold, inline code, bullet lists, paragraphs)
-      function formatMarkdown(text) {
-        const escaped = text
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-
-        const lines = escaped.split('\n');
-        let html = '';
-        let inList = false;
-
-        for (let rawLine of lines) {
-          const line = rawLine.trim();
-          const bulletMatch = line.match(/^[-*•]\s+(.*)/);
-          if (bulletMatch) {
-            if (!inList) {
-              html += '<ul>';
-              inList = true;
-            }
-            html += `<li>${inlineFormat(bulletMatch[1])}</li>`;
-          } else {
-            if (inList) {
-              html += '</ul>';
-              inList = false;
-            }
-            if (line.length > 0) {
-              html += `<p>${inlineFormat(line)}</p>`;
-            }
-          }
-        }
-        if (inList) html += '</ul>';
-        return html;
-      }
-
-      function inlineFormat(str) {
-        return str
-          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/`([^`]+)`/g, '<code>$1</code>')
-          .replace(/contact\.html/g, '<a href="contact.html">contact.html</a>')
-          .replace(/cv\/cv\.pdf/g, '<a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">cv/cv.pdf</a>');
-      }
-
-      function appendMessage(role, content) {
-        const wrapper = document.createElement('div');
-        wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
-
-        const bubble = document.createElement('div');
-        if (role === 'user') {
-          bubble.className = 'max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 bg-sky-400 text-slate-950 font-medium leading-relaxed';
-          bubble.textContent = content;
-        } else {
-          bubble.className = 'ai-prose max-w-[90%] rounded-2xl rounded-bl-md px-4 py-3 bg-white/[0.07] border border-slate-700/60 text-slate-200 leading-relaxed';
-          bubble.innerHTML = formatMarkdown(content);
-        }
-
-        wrapper.appendChild(bubble);
-        chatMessages.appendChild(wrapper);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      function showTypingIndicator() {
-        const el = document.createElement('div');
-        el.id = 'typing-indicator';
-        el.className = 'flex justify-start';
-        el.innerHTML = `
-          <div class="rounded-2xl rounded-bl-md px-4 py-3 bg-white/[0.07] border border-slate-700/60 flex items-center gap-1.5">
-            <span class="typing-dot w-2 h-2 rounded-full bg-sky-300"></span>
-            <span class="typing-dot w-2 h-2 rounded-full bg-sky-300"></span>
-            <span class="typing-dot w-2 h-2 rounded-full bg-sky-300"></span>
-          </div>
-        `;
-        chatMessages.appendChild(el);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-      }
-
-      function removeTypingIndicator() {
-        const el = document.getElementById('typing-indicator');
-        if (el) el.remove();
-      }
-
-      function resetConversation() {
-        chatHistory = [];
-        chatMessages.innerHTML = '';
-        appendMessage(
-          'model',
-          "Hello! I'm Manjunath's AI academic assistant. Ask me anything about his **PhD thesis**, **HROS-TMT optical designs**, **KELT-9 b spectroscopy**, or **technical stack**."
-        );
-      }
-
-      // Exponential backoff fetch to Gemini API
-      async function callGeminiAPI(historyPayload) {
-        const apiKey = "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const payload = {
-          contents: historyPayload,
-          systemInstruction: {
-            parts: [{ text: SYSTEM_INSTRUCTION }]
-          }
-        };
-
-        const delays = [1000, 2000, 4000, 8000, 16000];
-        for (let attempt = 0; attempt <= delays.length; attempt++) {
-          try {
-            const response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-              if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
-                await new Promise(r => setTimeout(r, delays[attempt]));
-                continue;
-              }
-              throw new Error(`API error: ${response.status}`);
-            }
-
-            const result = await response.json();
-            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (text) return text;
-            throw new Error('Empty response from model');
-          } catch (err) {
-            if (attempt < delays.length) {
-              await new Promise(r => setTimeout(r, delays[attempt]));
-              continue;
-            }
-            throw err;
-          }
-        }
-      }
-
-      async function handleSend(questionText) {
-        const text = questionText.trim();
-        if (!text || isSending) return;
-
-        isSending = true;
-        chatSendBtn.disabled = true;
-        chatInput.value = '';
-
-        appendMessage('user', text);
-        chatHistory.push({ role: 'user', parts: [{ text }] });
-        showTypingIndicator();
-
-        try {
-          const reply = await callGeminiAPI(chatHistory);
-          removeTypingIndicator();
-          appendMessage('model', reply);
-          chatHistory.push({ role: 'model', parts: [{ text: reply }] });
-        } catch (error) {
-          removeTypingIndicator();
-          appendMessage(
-            'model',
-            "I'm having trouble connecting right now. Please try again in a moment, or explore Manjunath's work via his **Research** page or **cv/cv.pdf**."
-          );
-        } finally {
-          isSending = false;
-          chatSendBtn.disabled = false;
-          chatInput.focus();
-        }
-      }
-
-      // Event Listeners
-      chatFab.addEventListener('click', () => toggleChat());
-      chatCloseBtn.addEventListener('click', () => toggleChat(false));
-      chatResetBtn.addEventListener('click', resetConversation);
-      openChatCta.addEventListener('click', () => toggleChat(true));
-
-      chatForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleSend(chatInput.value);
+    // Bind Launcher Prompt Pills: open drawer & send immediately
+    launcherChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.getAttribute("data-prompt");
+        toggleDrawer(true);
+        if (prompt) sendUserMessage(prompt);
       });
+    });
 
-      starterChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          const q = chip.getAttribute('data-question');
-          toggleChat(true);
-          handleSend(q);
-        });
-      });
-
-      // Initialize welcome message
-      resetConversation();
-    })();
-  </script>
+    // Initialize with welcome message
+    resetChat();
+  })();
+</script>
 
 </body>
 </html>
