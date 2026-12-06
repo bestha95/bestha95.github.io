@@ -1353,6 +1353,18 @@ textarea:focus {
       transform: scale(1);
     }
 
+    /* FIX: align slide width with the carousel's 100% translate steps.
+       The inherited .center-text max-width and auto margins were making
+       each slide narrower than the viewport and causing text to be clipped. */
+    .research-slider-track > .tab-content {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
     .carousel-progress-track {
       width: 100%;
       height: 3px;
