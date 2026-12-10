@@ -7,680 +7,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 
-  <style id="existing-style-css">
-/* EXISTING style.css — Included here for standalone preview only. Remove this <style> block when deploying alongside your external style.css file. */
-
-/* =========================================================
-   PERSONAL RESEARCH WEBSITE
-   Obsidian, Steel Silver & Crisp White Observatory Theme
-========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
-:root {
-    --background: #060608;
-    --background-soft: #0b0b10;
-
-    --panel: rgba(14, 14, 20, 0.88);
-    --panel-light: rgba(20, 20, 28, 0.94);
-    --panel-solid: #09090e;
-
-    --border: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(203, 213, 225, 0.4);
-
-    --text: #cbd5e1;
-    --text-muted: #94a3b8;
-    --heading: #ffffff;
-
-    --accent: #94a3b8;
-    --accent-hover: #ffffff;
-    --accent-royal: #334155;
-    --accent-glow: rgba(255, 255, 255, 0.08);
-
-    --radius: 12px;
-    --radius-sm: 6px;
-    --content-width: 1040px;
-
-    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.75);
-    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 255, 255, 0.08);
-    --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    line-height: 1.8;
-    font-weight: 400;
-    -webkit-font-smoothing: antialiased;
-    color: var(--text);
-    background-color: var(--background);
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-image:
-        linear-gradient(
-            to bottom,
-            rgba(6, 6, 8, 0.4) 0%,
-            rgba(10, 10, 15, 0.8) 45%,
-            rgba(6, 6, 8, 0.98) 90%
-        ),
-        url("images/hct.png");
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-    transform: scale(1.03);
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse 90% 45% at 50% 0%,
-            rgba(255, 255, 255, 0.04),
-            transparent 70%
-        );
-}
-
-h1, h2, h3, h4, h5 {
-    font-family: 'Space Grotesk', sans-serif;
-    color: var(--heading);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-}
-
-h1 {
-    font-size: clamp(2.4rem, 5vw, 3.8rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
-}
-
-h2 {
-    font-size: clamp(1.5rem, 2.5vw, 1.85rem);
-    margin-top: 0;
-    margin-bottom: 24px;
-    letter-spacing: 0.02em;
-}
-
-h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-p {
-    margin: 0 0 18px;
-}
-
-small {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-}
-
-a {
-    color: var(--heading);
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-a:hover {
-    color: var(--text-muted);
-}
-
-header {
-    text-align: center;
-    padding: 95px 20px 35px;
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-header img {
-    width: 175px;
-    height: 175px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto 28px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    padding: 4px;
-    background: rgba(14, 14, 20, 0.8);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
-    transition: var(--transition);
-}
-
-header img:hover {
-    transform: scale(1.03);
-    border-color: #ffffff;
-}
-
-header h1 {
-    margin: 0 0 12px;
-}
-
-header p {
-    font-family: 'Playfair Display', Georgia, serif;
-    color: var(--text);
-    font-size: clamp(1rem, 1.8vw, 1.2rem);
-    margin: 6px 0;
-    letter-spacing: 0.01em;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    width: fit-content;
-    max-width: 96%;
-    margin: 20px auto 50px;
-    padding: 8px 14px;
-    background: rgba(10, 10, 15, 0.92);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border);
-    border-radius: 50px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
-    position: sticky;
-    top: 16px;
-    z-index: 9999;
-}
-
-nav > a,
-.nav-group > a,
-.nav-dropdown > span,
-.nav-dropdown > a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 18px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--text);
-    text-decoration: none;
-    border-radius: 30px;
-    cursor: pointer;
-    user-select: none;
-    transition: var(--transition);
-}
-
-.nav-dropdown > span::after,
-.nav-dropdown > a::after,
-.nav-group > a::after {
-    content: "▾";
-    font-size: 11px;
-    color: var(--text-muted);
-    transition: transform 0.25s ease;
-}
-
-.nav-dropdown:hover > span::after,
-.nav-dropdown:hover > a::after,
-.nav-group:hover > a::after {
-    transform: rotate(180deg);
-    color: var(--heading);
-}
-
-nav > a:hover,
-nav > a.active,
-.nav-group:hover > a,
-.nav-dropdown:hover > span,
-.nav-dropdown:hover > a,
-.nav-dropdown.active > span,
-.nav-dropdown.active > a {
-    color: var(--heading);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-}
-
-.nav-dropdown,
-.nav-group {
-    position: relative;
-}
-
-.dropdown-content,
-.nav-menu {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(8px);
-    min-width: 240px;
-    padding: 8px;
-    background: rgba(12, 12, 18, 0.98);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid var(--border-hover);
-    border-radius: var(--radius);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
-    z-index: 10000;
-}
-
-.nav-dropdown.more-menu .dropdown-content,
-.nav-dropdown:last-child .dropdown-content {
-    left: auto;
-    right: 0;
-    transform: translateY(8px);
-}
-
-.dropdown-content::before,
-.nav-menu::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    left: 0;
-    right: 0;
-    height: 14px;
-}
-
-.nav-dropdown:hover .dropdown-content,
-.nav-dropdown:focus-within .dropdown-content,
-.nav-group:hover .nav-menu,
-.nav-group:focus-within .nav-menu {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-}
-
-.nav-dropdown.more-menu:hover .dropdown-content,
-.nav-dropdown.more-menu:focus-within .dropdown-content,
-.nav-dropdown:last-child:hover .dropdown-content,
-.nav-dropdown:last-child:focus-within .dropdown-content {
-    transform: translateY(0);
-}
-
-.dropdown-label {
-    display: block;
-    padding: 6px 14px 4px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: var(--text-muted);
-}
-
-.dropdown-divider {
-    height: 1px;
-    margin: 6px 8px;
-    background: var(--border);
-}
-
-.dropdown-content a,
-.nav-menu a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-    transition: var(--transition);
-}
-
-.dropdown-content a:hover,
-.nav-menu a:hover,
-.dropdown-content a.active-sub {
-    color: var(--heading);
-    background: rgba(255, 255, 255, 0.1);
-    padding-left: 18px;
-}
-
-.dropdown-content a::after {
-    content: "→";
-    opacity: 0;
-    font-size: 12px;
-    color: var(--heading);
-    transform: translateX(-6px);
-    transition: var(--transition);
-}
-
-.dropdown-content a:hover::after,
-.dropdown-content a.active-sub::after {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-.section-header-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding-bottom: 14px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-}
-
-.section-header-bar h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.subsection-switcher {
-    position: relative;
-    display: inline-block;
-}
-
-.subsection-switcher-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 14px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.subsection-switcher-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: var(--heading);
-    border-color: var(--border-hover);
-}
-
-.subsection-switcher .dropdown-content {
-    left: auto;
-    right: 0;
-    transform: translateY(8px);
-    min-width: 220px;
-}
-
-.subsection-switcher:hover .dropdown-content,
-.subsection-switcher:focus-within .dropdown-content {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-}
-
-section {
-    width: min(92%, var(--content-width));
-    margin: 38px auto;
-    padding: 45px 50px;
-    background: var(--panel);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-soft);
-    transition: border-color 0.3s ease;
-}
-
-section h2 {
-    position: relative;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 1.45rem;
-}
-
-section h2::after {
-    content: "";
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 65px;
-    height: 2px;
-    background: linear-gradient(90deg, #ffffff, transparent);
-}
-
-.center-text {
-    max-width: 760px;
-    margin: auto;
-    text-align: center;
-}
-
-.center-text p {
-    color: var(--text);
-}
-
-button,
-.button {
-    display: inline-block;
-    padding: 12px 26px;
-    color: var(--heading);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 4px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.8px;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    transition: var(--transition);
-}
-
-button:hover,
-.button:hover {
-    color: var(--background);
-    background: #ffffff;
-    border-color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
-}
-
-footer {
-    text-align: center;
-    padding: 45px 20px 60px;
-    color: var(--text-muted);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-}
-
-footer a {
-    color: var(--text-muted);
-}
-
-footer a:hover {
-    color: var(--heading);
-}
-
-.bg-credit {
-    position: fixed;
-    bottom: 12px;
-    right: 18px;
-    z-index: 999;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.45);
-    background: rgba(6, 6, 8, 0.65);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    padding: 5px 10px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: color 0.2s ease, background 0.2s ease;
-}
-
-.bg-credit:hover {
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(10, 10, 15, 0.85);
-}
-
-@media (max-width: 768px) {
-    header {
-        padding-top: 55px;
-    }
-
-    header img {
-        width: 135px;
-        height: 135px;
-    }
-
-    header h1 {
-        font-size: 2.2rem;
-    }
-
-    nav {
-        width: 94%;
-        margin: 20px auto 35px;
-        border-radius: 16px;
-        padding: 6px;
-        top: 10px;
-    }
-
-    nav > a,
-    .nav-group > a,
-    .nav-dropdown > span,
-    .nav-dropdown > a {
-        padding: 9px 12px;
-        font-size: 10.5px;
-        letter-spacing: 0.8px;
-    }
-
-    section h2 {
-        font-size: 1.35rem;
-    }
-
-    body {
-        font-size: 15px;
-    }
-
-    .dropdown-content,
-    .nav-menu {
-        min-width: 210px;
-        left: 0;
-        transform: translateY(8px);
-    }
-
-    .nav-dropdown:hover .dropdown-content,
-    .nav-dropdown:focus-within .dropdown-content,
-    .nav-group:hover .nav-menu,
-    .nav-group:focus-within .nav-menu {
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 420px) {
-    header img {
-        width: 115px;
-        height: 115px;
-    }
-
-    nav {
-        padding: 5px;
-    }
-
-    nav > a,
-    .nav-group > a,
-    .nav-dropdown > span,
-    .nav-dropdown > a {
-        padding: 8px 9px;
-        font-size: 10px;
-    }
-
-    h1 {
-        font-size: 1.9rem;
-    }
-
-    h2 {
-        font-size: 1.25rem;
-    }
-}
-
-input[type="text"]:focus,
-textarea:focus {
-    outline: none;
-    border-color: #ffffff;
-    background: rgba(22, 22, 32, 0.85);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
-}
-  </style>
-
   <style id="index-page-styles">
     /* =====================================================
-       SIMPLIFIED FULL-WIDTH LAYOUT (index.html)
+       HOME PAGE ONLY (index.html):
+       1. Section-to-section scroll snapping (desktop)
+       2. Sticky nav buttons visible on every scroll
+       3. Dynamic PhD thesis features + Static Research tabs
     ===================================================== */
 
-    /* Full-width edge-to-edge sections matching screen width */
-    section {
-      width: 100%;
-      max-width: none;
-      margin: 28px 0;
-      padding: 48px clamp(24px, 6vw, 96px);
-      border-radius: 0;
-      border-left: none;
-      border-right: none;
+    @media (min-width: 769px) {
+      html {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: 0;
+      }
+
+      header {
+        width: calc(100% - 32px);
+        max-width: none;
+        min-height: calc(100vh - 96px);
+        margin: 12px auto 0;
+        padding: 36px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      section {
+        width: calc(100% - 32px);
+        max-width: none;
+        min-height: calc(100vh - 24px);
+        margin: 12px auto;
+        padding: 92px clamp(32px, 6vw, 96px) 48px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+
+      footer {
+        scroll-snap-align: end;
+      }
     }
 
-    /* Let text and carousel expand naturally across the full-width section */
-    section .center-text,
-    .intro-text,
-    .carousel-shell {
+    /* Sticky nav placed directly under <body> so buttons stay visible on every scroll */
+    nav {
+      position: sticky;
+      top: 16px;
+      margin: 0 auto 24px;
+      z-index: 9999;
+    }
+
+    section .center-text {
       max-width: 100%;
       width: 100%;
+      margin: 0;
+      text-align: left;
     }
 
-    /* Subtle, clean status line without flashy animations */
-    .status-line {
+    /* Dynamic Thesis Status Ticker in Header */
+    .thesis-ticker {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      margin: 12px auto 22px;
-      padding: 6px 16px;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      margin: 14px auto 0;
+      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 30px;
       font-size: 0.86rem;
-      color: var(--text);
+      color: var(--heading);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    .thesis-ticker:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       background-color: #ffffff;
       border-radius: 50%;
+      box-shadow: 0 0 10px #ffffff;
+      animation: pulseDot 2.4s infinite;
       flex-shrink: 0;
-      opacity: 0.85;
     }
 
-    /* Introduction */
-    .intro-text {
-      margin: 0;
-      text-align: left;
-      line-height: 1.9;
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    #thesis-ticker-text {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #thesis-ticker-text.fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* About Me & Scroll-Triggered Reveal */
+    .greeting-heading {
+      font-size: 1.55rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--heading);
+      margin-bottom: 18px;
     }
 
     .intro-lead {
@@ -690,14 +133,6 @@ textarea:focus {
       line-height: 1.85;
     }
 
-    .greeting-heading {
-      font-size: 1.55rem;
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--heading);
-      text-align: left;
-      margin-bottom: 18px;
-    }
-
     .para-wrapper {
       display: grid;
       grid-template-rows: 0fr;
@@ -705,21 +140,17 @@ textarea:focus {
       transform: translateY(10px);
       margin-bottom: 0;
       transition:
-        grid-template-rows 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        margin-bottom 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        grid-template-rows 1s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-bottom 1s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .para-wrapper.visible {
       grid-template-rows: 1fr;
       opacity: 1;
       transform: translateY(0);
-      margin-bottom: 18px;
-    }
-
-    .para-wrapper.visible:last-child {
-      margin-bottom: 0;
+      margin-bottom: 16px;
     }
 
     .para-inner {
@@ -730,135 +161,80 @@ textarea:focus {
       margin: 0;
     }
 
-    /* =====================================================
-       RESEARCH INTERESTS (FLAT & CLEAN — NO NESTED BOXES)
-    ===================================================== */
+    /* Dynamic PhD Thesis Drawer */
+    .thesis-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .thesis-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s ease,
+        margin-top 0.5s ease;
+    }
+
+    .thesis-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 20px;
+    }
+
+    .thesis-drawer-inner {
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .thesis-drawer-content {
+      padding: 20px 24px;
+    }
+
+    .thesis-pillar-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .thesis-pillar-text {
+      color: var(--text);
+      font-size: 0.98rem;
+      margin: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .thesis-pillar-text.fading {
+      opacity: 0;
+    }
+
+    /* Static Research Interests Tabs */
     .research-tabs {
       display: flex;
       justify-content: flex-start;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    button.tab-btn {
-      padding: 9px 20px;
-      background: transparent;
+    .tab-panel {
+      display: none;
+      padding: 26px 28px;
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text-muted);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0.01em;
-      box-shadow: none;
-      cursor: pointer;
-      transition: var(--transition);
+      border-radius: 12px;
     }
 
-    button.tab-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--heading);
-      background: rgba(255, 255, 255, 0.05);
-      transform: none;
-      box-shadow: none;
-    }
-
-    button.tab-btn.active-tab {
-      background: var(--heading);
-      color: var(--background);
-      border-color: var(--heading);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .carousel-shell {
-      position: relative;
-      margin: 0;
-    }
-
-    .research-slider-viewport {
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: transparent;
-    }
-
-    .research-slider-track {
-      display: flex;
-      width: 100%;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .research-slider-track > .tab-content {
-      flex: 0 0 100%;
-      width: 100%;
-      max-width: none;
-      min-width: 0;
-      margin: 0;
-      padding: 28px 0;
-      text-align: left;
-      opacity: 0.4;
-      transition: opacity 0.65s ease;
-    }
-
-    .tab-content.active-slide {
-      opacity: 1;
-    }
-
-    .carousel-progress-track {
-      width: 100%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-
-    .carousel-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: rgba(255, 255, 255, 0.75);
-      transition: width 0.08s linear;
-    }
-
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-    }
-
-    button.carousel-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 50%;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-transform: none;
-      letter-spacing: 0;
-      box-shadow: none;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.carousel-arrow:hover {
-      background: var(--heading);
-      color: var(--background);
-      border-color: var(--heading);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .carousel-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
+    .tab-panel.active-panel {
+      display: block;
     }
 
     /* =====================================================
@@ -874,7 +250,7 @@ textarea:focus {
       gap: 7px;
       padding: 10px 16px;
       border-radius: 999px;
-      background: rgba(14, 14, 22, 0.92);
+      background: rgba(14, 15, 22, 0.85);
       color: var(--heading);
       border: 1px solid var(--border-hover);
       backdrop-filter: blur(14px);
@@ -884,7 +260,7 @@ textarea:focus {
       font-weight: 600;
       text-transform: none;
       letter-spacing: 0.02em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
       cursor: pointer;
       transition: var(--transition);
     }
@@ -905,12 +281,12 @@ textarea:focus {
       height: min(520px, calc(100vh - 110px));
       display: flex;
       flex-direction: column;
-      background: rgba(12, 12, 18, 0.96);
+      background: rgba(14, 15, 22, 0.94);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border-hover);
       border-radius: var(--radius);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
@@ -931,7 +307,7 @@ textarea:focus {
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid var(--border);
     }
 
@@ -975,7 +351,7 @@ textarea:focus {
       height: 30px;
       padding: 0;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text);
       box-shadow: none;
@@ -986,7 +362,7 @@ textarea:focus {
     }
 
     button.ai-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: var(--heading);
       border-color: var(--border-hover);
       transform: none;
@@ -1022,41 +398,18 @@ textarea:focus {
 
     .ai-msg.model {
       align-self: flex-start;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text);
       border-bottom-left-radius: 4px;
     }
 
-    .ai-msg.model p {
-      margin: 0 0 8px;
-    }
-
-    .ai-msg.model p:last-child {
-      margin-bottom: 0;
-    }
-
-    .ai-msg.model ul {
-      margin: 6px 0 8px;
-      padding-left: 18px;
-    }
-
-    .ai-msg.model li {
-      margin-bottom: 4px;
-    }
-
-    .ai-msg.model a {
-      color: #38bdf8;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .ai-msg.model code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 0.82em;
-    }
+    .ai-msg.model p { margin: 0 0 8px; }
+    .ai-msg.model p:last-child { margin-bottom: 0; }
+    .ai-msg.model ul { margin: 6px 0 8px; padding-left: 18px; }
+    .ai-msg.model li { margin-bottom: 4px; }
+    .ai-msg.model a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .ai-msg.model code { background: rgba(255, 255, 255, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
 
     .ai-followups {
       display: flex;
@@ -1068,7 +421,7 @@ textarea:focus {
     button.ai-followup-chip {
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: 'Inter', sans-serif;
@@ -1122,7 +475,7 @@ textarea:focus {
       gap: 8px;
       padding: 10px 12px;
       border-top: 1px solid var(--border);
-      background: rgba(10, 10, 16, 0.9);
+      background: rgba(10, 10, 16, 0.85);
     }
 
     .ai-input {
@@ -1130,7 +483,7 @@ textarea:focus {
       padding: 9px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--heading);
       font-family: 'Inter', sans-serif;
       font-size: 0.84rem;
@@ -1172,12 +525,6 @@ textarea:focus {
       transform: none;
     }
 
-    .bg-credit {
-      right: auto;
-      left: 18px;
-      transition: opacity 1.4s ease, background 0.2s ease, color 0.2s ease;
-    }
-
     .bg-credit.fade-out {
       opacity: 0;
       pointer-events: none;
@@ -1189,19 +536,6 @@ textarea:focus {
     }
 
     @media (max-width: 600px) {
-      section {
-        padding: 30px 20px;
-      }
-
-      .intro-lead {
-        font-size: 1.05rem;
-      }
-
-      button.tab-btn {
-        padding: 8px 14px;
-        font-size: 0.8rem;
-      }
-
       button.ai-fab {
         bottom: 16px;
         right: 14px;
@@ -1224,6 +558,7 @@ textarea:focus {
 
 <body>
 
+<!-- SCREEN 1: HERO HEADER -->
 <header>
   <img
     src="images/profile.jpg"
@@ -1234,67 +569,67 @@ textarea:focus {
   <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
   <p>Indian Institute of Astrophysics, Bengaluru</p>
 
-  <!-- Thesis Status -->
+  <!-- Dynamic Thesis Milestone Ticker -->
   <div>
-    <div class="status-line">
+    <div class="thesis-ticker" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
       <span class="pulse-dot"></span>
-      <span>PhD Thesis Submitted — Awaiting Defense (2026)</span>
+      <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
+    </div>
+  </div>
+</header>
+
+<!-- PERSISTENT STICKY NAVIGATION (VISIBLE ON EVERY SCROLL) -->
+<nav>
+  <div class="nav-dropdown active" tabindex="0">
+    <span class="active-sub">About</span>
+    <div class="dropdown-content">
+      <span class="dropdown-label">On This Page</span>
+      <a href="#about" class="active-sub">About Me</a>
+      <a href="#research-interests">Research Interests</a>
     </div>
   </div>
 
-  <!-- Universal Navigation -->
-  <nav>
-    <div class="nav-dropdown active" tabindex="0">
-      <span class="active-sub">About</span>
-      <div class="dropdown-content">
-        <span class="dropdown-label">On This Page</span>
-        <a href="#about" class="active-sub">About Me</a>
-        <a href="#research-interests">Research Interests</a>
-      </div>
+  <div class="nav-dropdown" tabindex="0">
+    <a href="research.html">Research</a>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Research Highlights</span>
+      <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
+      <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+      <a href="research.html#mots-systematics">Transmission Systematics</a>
+      <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
+      <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
+      <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
     </div>
+  </div>
 
-    <div class="nav-dropdown" tabindex="0">
-      <a href="research.html">Research</a>
-      <div class="dropdown-content">
-        <span class="dropdown-label">Research Highlights</span>
-        <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
-        <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
-        <a href="research.html#mots-systematics">Transmission Systematics</a>
-        <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
-        <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
-        <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
-      </div>
+  <div class="nav-dropdown" tabindex="0">
+    <a href="publications.html">Publications</a>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Publications</span>
+      <a href="publications.html#journals">Journal Articles</a>
+      <a href="publications.html#proceedings">Conference Proceedings</a>
+      <a href="publications.html#manuscripts">Manuscripts in Prep</a>
     </div>
+  </div>
 
-    <div class="nav-dropdown" tabindex="0">
-      <a href="publications.html">Publications</a>
-      <div class="dropdown-content">
-        <span class="dropdown-label">Publications</span>
-        <a href="publications.html#journals">Journal Articles</a>
-        <a href="publications.html#proceedings">Conference Proceedings</a>
-        <a href="publications.html#manuscripts">Manuscripts in Prep</a>
-      </div>
+  <div class="nav-dropdown more-menu" tabindex="0">
+    <span>More</span>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Explore More</span>
+      <a href="thoughts.html">Thoughts</a>
+      <a href="achievements.html">Honors &amp; Recognitions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ul.html">Useful Links</a>
+      <div class="dropdown-divider"></div>
+      <span class="dropdown-label">Quick Navigation</span>
+      <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
+      <a href="contact.html">Get in Touch</a>
     </div>
-
-    <div class="nav-dropdown more-menu" tabindex="0">
-      <span>More</span>
-      <div class="dropdown-content">
-        <span class="dropdown-label">Explore More</span>
-        <a href="thoughts.html">Thoughts</a>
-        <a href="achievements.html">Honors &amp; Recognitions</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="ul.html">Useful Links</a>
-        <div class="dropdown-divider"></div>
-        <span class="dropdown-label">Quick Navigation</span>
-        <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
-        <a href="contact.html">Get in Touch</a>
-      </div>
-    </div>
-  </nav>
-</header>
+  </div>
+</nav>
 
 
-<!-- SECTION 1: ABOUT ME -->
+<!-- SCREEN 2: ABOUT ME & DYNAMIC PHD THESIS -->
 <section id="about">
 
   <div class="section-header-bar">
@@ -1324,135 +659,118 @@ textarea:focus {
       Hi there! 👋
     </p>
 
-    <div class="intro-text">
-
-      <!-- Paragraph 1 -->
-      <div class="para-wrapper">
-        <div class="para-inner">
-          <p class="intro-lead">
-            I am an astronomer working at the intersection of astronomical
-            instrumentation and exoplanet science, with a particular interest
-            in understanding planetary atmospheres through ground-based
-            spectroscopy.
-          </p>
-        </div>
+    <div class="para-wrapper">
+      <div class="para-inner">
+        <p class="intro-lead">
+          I am an astronomer working at the intersection of astronomical
+          instrumentation and exoplanet science, with a particular interest
+          in understanding planetary atmospheres through ground-based
+          spectroscopy.
+        </p>
       </div>
-
-      <!-- Paragraph 2 -->
-      <div class="para-wrapper">
-        <div class="para-inner">
-          <p>
-            My research explores how observations from ground-based telescopes
-            can reveal the physical and chemical properties of distant
-            exoplanets. Alongside observational astronomy, I work on the design
-            and simulation of astronomical instruments, bringing together
-            optical engineering, mechanical design, and data analysis.
-          </p>
-        </div>
-      </div>
-
-      <!-- Paragraph 3 -->
-      <div class="para-wrapper">
-        <div class="para-inner">
-          <p>
-            I completed the Integrated M.Tech–PhD program in Astronomical
-            Instrumentation at the Indian Institute of Astrophysics (IIA),
-            Bengaluru, and have submitted my PhD thesis to the University of
-            Calcutta. I am currently awaiting my thesis defense.
-          </p>
-        </div>
-      </div>
-
     </div>
+
+    <div class="para-wrapper">
+      <div class="para-inner">
+        <p>
+          My research explores how observations from ground-based telescopes
+          can reveal the physical and chemical properties of distant
+          exoplanets. Alongside observational astronomy, I work on the design
+          and simulation of astronomical instruments, bringing together
+          optical engineering, mechanical design, and data analysis.
+        </p>
+      </div>
+    </div>
+
+    <div class="para-wrapper">
+      <div class="para-inner">
+        <p>
+          I completed the Integrated M.Tech–PhD program in Astronomical
+          Instrumentation at the Indian Institute of Astrophysics (IIA),
+          Bengaluru, and have submitted my PhD thesis to the University of
+          Calcutta. I am currently awaiting my thesis defense.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dynamic Thesis Explorer Trigger -->
+    <div class="thesis-actions">
+      <button type="button" id="toggle-thesis-btn" aria-expanded="false">
+        About My PhD Thesis ▾
+      </button>
+      <a href="research.html" class="button">Explore Full Research →</a>
+    </div>
+
+    <!-- Expandable Dynamic Thesis Chapters -->
+    <div class="thesis-drawer" id="thesis-drawer">
+      <div class="thesis-drawer-inner">
+        <div class="thesis-drawer-content">
+          <div class="thesis-pillar-nav" role="tablist">
+            <button type="button" class="tab-btn active-tab" onclick="selectThesisPillar(0)">HROS–TMT ADC</button>
+            <button type="button" class="tab-btn" onclick="selectThesisPillar(1)">Exoplanets &amp; Systematics</button>
+            <button type="button" class="tab-btn" onclick="selectThesisPillar(2)">ELT Fiber Positioning</button>
+          </div>
+          <p class="thesis-pillar-text" id="thesis-pillar-text">
+            Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across wide optical wavelengths.
+          </p>
+        </div>
+      </div>
+    </div>
+
   </div>
 
 </section>
 
 
-<!-- SECTION 2: RESEARCH INTERESTS -->
+<!-- SCREEN 3: RESEARCH INTERESTS (STATIC) -->
 <section id="research-interests">
 
   <h2>Research Interests</h2>
 
-  <div id="research-carousel-zone" tabindex="0" aria-label="Research Interests Carousel">
+  <div class="research-tabs" role="tablist">
+    <button type="button" class="tab-btn active-tab" role="tab" aria-selected="true" onclick="selectTab(0)">
+      Exoplanet Atmospheres
+    </button>
 
-    <!-- Tab Buttons -->
-    <div class="research-tabs" role="tablist">
-      <button type="button" class="tab-btn active-tab" role="tab" aria-selected="true" onclick="selectTab(0)">
-        Exoplanet Atmospheres
-      </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(1)">
+      Instrumentation
+    </button>
 
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(1)">
-        Instrumentation
-      </button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(2)">
+      Observational Systematics
+    </button>
+  </div>
 
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(2)">
-        Observational Systematics
-      </button>
-    </div>
+  <div class="tab-panel active-panel" role="tabpanel">
+    <p>
+      My research focuses on ground-based low- and high-resolution transmission spectroscopy of exoplanet atmospheres, particularly ultra-hot Jupiters such as KELT-9 b and other transiting systems. I use observations from ground-based facilities, including the 2 m Himalayan Chandra Telescope (HCT), to investigate planetary atmospheric properties and to develop observational techniques for precise atmospheric characterization.
+    </p>
+    <a href="research.html" class="button" style="margin-top: 12px;">
+      View Research Highlights →
+    </a>
+  </div>
 
-    <!-- Flat Sideways Sliding Viewport -->
-    <div class="carousel-shell">
-      <div class="research-slider-viewport" id="research-viewport">
-        <div class="research-slider-track" id="research-track">
+  <div class="tab-panel" role="tabpanel">
+    <p>
+      I specialize in the design and simulation of astronomical instruments.
+      This includes optical design of broadband Atmospheric Dispersion
+      Correctors (ADCs) for the High-Resolution Optical Spectrograph on
+      the Thirty Meter Telescope (HROS-TMT) and mechanical design of
+      multi-functional fiber positioning systems for extremely large
+      telescopes.
+    </p>
+    <a href="research.html#adc-tmt" class="button" style="margin-top: 12px;">
+      Explore TMT &amp; Fiber Designs →
+    </a>
+  </div>
 
-          <!-- Tab 1: Exoplanets -->
-          <div id="tab-exoplanets" class="tab-content active-slide" role="tabpanel">
-            <p>
-              My research focuses on ground-based low- and high-resolution transmission spectroscopy of exoplanet atmospheres, particularly ultra-hot Jupiters such as KELT-9 b and other transiting systems. I use observations from ground-based facilities, including the 2 m Himalayan Chandra Telescope (HCT), to investigate planetary atmospheric properties and to develop observational techniques for precise atmospheric characterization.
-            </p>
-
-            <a href="research.html" class="button" style="margin-top: 12px;">
-              View Research Highlights →
-            </a>
-          </div>
-
-          <!-- Tab 2: Instrumentation -->
-          <div id="tab-instrumentation" class="tab-content" role="tabpanel">
-            <p>
-              I specialize in the design and simulation of astronomical instruments.
-              This includes optical design of broadband Atmospheric Dispersion
-              Correctors (ADCs) for the High-Resolution Optical Spectrograph on
-              the Thirty Meter Telescope (HROS-TMT) and mechanical design of
-              multi-functional fiber positioning systems for extremely large
-              telescopes.
-            </p>
-
-            <a href="research.html#adc-tmt" class="button" style="margin-top: 12px;">
-              Explore TMT &amp; Fiber Designs →
-            </a>
-          </div>
-
-          <!-- Tab 3: Systematics -->
-          <div id="tab-systematics" class="tab-content" role="tabpanel">
-            <p>
-              I study the observational systematics that affect ground-based exoplanet transmission spectroscopy, focusing on elevation-dependent effects, instrumental flexure, and atmospheric refraction. By characterizing and correcting these sources of variability, I aim to improve the precision and reliability of planetary atmospheric measurements.
-            </p>
-
-            <a href="publications.html" class="button" style="margin-top: 12px;">
-              Read Related Papers →
-            </a>
-          </div>
-
-        </div>
-
-        <div class="carousel-progress-track">
-          <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
-        </div>
-      </div>
-
-      <!-- Prev / Next Controls -->
-      <div class="carousel-controls">
-        <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous research area">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <span class="carousel-meta" id="carousel-meta">01 / 03 · Auto-advancing (hover to pause)</span>
-        <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next research area">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-
+  <div class="tab-panel" role="tabpanel">
+    <p>
+      I study the observational systematics that affect ground-based exoplanet transmission spectroscopy, focusing on elevation-dependent effects, instrumental flexure, and atmospheric refraction. By characterizing and correcting these sources of variability, I aim to improve the precision and reliability of planetary atmospheric measurements.
+    </p>
+    <a href="publications.html" class="button" style="margin-top: 12px;">
+      Read Related Papers →
+    </a>
   </div>
 
 </section>
@@ -1518,131 +836,132 @@ textarea:focus {
 <!-- Interactive Scripts -->
 <script>
   /* =====================================================
-     1. RESEARCH INTERESTS CAROUSEL
+     1. DYNAMIC THESIS STATUS TICKER (HEADER)
   ===================================================== */
-  let currentTabIndex = 0;
-  const totalTabs = 3;
-  const slideIntervalMs = 7500;
-  let carouselElapsed = 0;
-  let carouselLastTick = performance.now();
-  let carouselPaused = false;
+  (function initThesisTicker() {
+    const milestones = [
+      "PhD Thesis Submitted — Awaiting Defense (2026)",
+      "PhD Thesis · Broadband ADC Design for HROS–TMT",
+      "PhD Thesis · Exoplanet Spectroscopy (KELT-9 b) & Hanle Systematics",
+      "PhD Thesis · Multi-Functional Fiber Positioning for ELTs"
+    ];
+    let idx = 0;
+    const tickerEl = document.getElementById("thesis-ticker");
+    const textEl = document.getElementById("thesis-ticker-text");
+    if (!tickerEl || !textEl) return;
 
-  function selectTab(index) {
-    currentTabIndex = (index + totalTabs) % totalTabs;
-    const track = document.getElementById("research-track");
-    const buttons = document.getElementsByClassName("tab-btn");
-    const slides = document.getElementsByClassName("tab-content");
-    const progressBar = document.getElementById("carousel-progress-bar");
-    const meta = document.getElementById("carousel-meta");
-
-    if (track) {
-      track.style.transform = `translateX(-${currentTabIndex * 100}%)`;
+    function advanceTicker() {
+      textEl.classList.add("fading");
+      setTimeout(() => {
+        idx = (idx + 1) % milestones.length;
+        textEl.textContent = milestones[idx];
+        textEl.classList.remove("fading");
+      }, 320);
     }
 
-    for (let j = 0; j < totalTabs; j++) {
-      const isActive = j === currentTabIndex;
-      if (buttons[j]) {
-        buttons[j].classList.toggle("active-tab", isActive);
-        buttons[j].setAttribute("aria-selected", String(isActive));
-      }
-      if (slides[j]) {
-        slides[j].classList.toggle("active-slide", isActive);
-      }
-    }
-
-    carouselElapsed = 0;
-    if (progressBar) progressBar.style.width = "0%";
-    if (meta) {
-      meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${carouselPaused ? "Paused" : "Auto-advancing (hover to pause)"}`;
-    }
-  }
-
-  function tickCarousel(now) {
-    const dt = now - carouselLastTick;
-    carouselLastTick = now;
-
-    if (!carouselPaused) {
-      carouselElapsed += dt;
-      const pct = Math.min(100, (carouselElapsed / slideIntervalMs) * 100);
-      const progressBar = document.getElementById("carousel-progress-bar");
-      if (progressBar) progressBar.style.width = `${pct}%`;
-
-      if (carouselElapsed >= slideIntervalMs) {
-        selectTab(currentTabIndex + 1);
-      }
-    }
-    requestAnimationFrame(tickCarousel);
-  }
+    let timer = setInterval(advanceTicker, 4800);
+    tickerEl.addEventListener("click", () => {
+      clearInterval(timer);
+      advanceTicker();
+      timer = setInterval(advanceTicker, 4800);
+    });
+  })();
 
   /* =====================================================
-     2. BIO REVEAL & CAROUSEL BINDINGS
+     2. SCROLL-TRIGGERED ABOUT & THESIS REVEAL
   ===================================================== */
   document.addEventListener("DOMContentLoaded", function () {
-    const wrappers = document.querySelectorAll(".para-wrapper");
-    const initialDelay = 400;
-    const delayBetweenParas = 4500;
+    const aboutSection = document.getElementById("about");
+    const wrappers = document.querySelectorAll("#about .para-wrapper");
 
-    wrappers.forEach((wrapper, index) => {
-      setTimeout(() => {
-        wrapper.classList.add("visible");
-      }, initialDelay + index * delayBetweenParas);
-    });
-
-    const carouselZone = document.getElementById("research-carousel-zone");
-    const viewport = document.getElementById("research-viewport");
-    const prevBtn = document.getElementById("carousel-prev");
-    const nextBtn = document.getElementById("carousel-next");
-    const meta = document.getElementById("carousel-meta");
-
-    const setPaused = (paused) => {
-      carouselPaused = paused;
-      if (!paused) carouselLastTick = performance.now();
-      if (meta) {
-        meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${paused ? "Paused" : "Auto-advancing (hover to pause)"}`;
-      }
-    };
-
-    if (prevBtn) prevBtn.addEventListener("click", () => selectTab(currentTabIndex - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => selectTab(currentTabIndex + 1));
-
-    if (carouselZone) {
-      carouselZone.addEventListener("mouseenter", () => setPaused(true));
-      carouselZone.addEventListener("mouseleave", () => setPaused(false));
-      carouselZone.addEventListener("focusin", () => setPaused(true));
-      carouselZone.addEventListener("focusout", () => setPaused(false));
-      carouselZone.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          selectTab(currentTabIndex - 1);
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault();
-          selectTab(currentTabIndex + 1);
-        }
+    function revealParagraphs() {
+      wrappers.forEach((w, i) => {
+        setTimeout(() => w.classList.add("visible"), i * 420);
       });
     }
 
-    if (viewport) {
-      let touchStartX = 0;
-      viewport.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        setPaused(true);
-      }, { passive: true });
-
-      viewport.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 45) {
-          selectTab(diff < 0 ? currentTabIndex + 1 : currentTabIndex - 1);
-        }
-        setPaused(false);
-      }, { passive: true });
+    if ("IntersectionObserver" in window && aboutSection) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealParagraphs();
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      observer.observe(aboutSection);
+    } else {
+      revealParagraphs();
     }
-
-    selectTab(0);
-    requestAnimationFrame(tickCarousel);
   });
 
   /* =====================================================
-     3. BACKGROUND CREDIT FADE-OUT
+     3. DYNAMIC PHD THESIS DRAWER & CHAPTER SWITCHER
+  ===================================================== */
+  const THESIS_PILLARS = [
+    "Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across wide optical wavelengths.",
+    "Conducted ground-based transmission spectroscopy of ultra-hot Jupiters (including KELT-9 b) with the 2 m Himalayan Chandra Telescope (HCT), while calibrating elevation-dependent atmospheric dispersion and instrumental flexure at IAO Hanle.",
+    "Developed mechanical concept designs and collision-avoidance target-assignment workflows for multi-functional fiber positioning systems tailored to next-generation Extremely Large Telescopes (ELTs)."
+  ];
+
+  let activePillar = 0;
+  let thesisCycleTimer = null;
+
+  function selectThesisPillar(index, userTriggered = true) {
+    activePillar = index % THESIS_PILLARS.length;
+    const btns = document.querySelectorAll(".thesis-pillar-nav .tab-btn");
+    const textEl = document.getElementById("thesis-pillar-text");
+
+    btns.forEach((btn, i) => btn.classList.toggle("active-tab", i === activePillar));
+    if (textEl) {
+      textEl.classList.add("fading");
+      setTimeout(() => {
+        textEl.textContent = THESIS_PILLARS[activePillar];
+        textEl.classList.remove("fading");
+      }, 220);
+    }
+
+    if (userTriggered && thesisCycleTimer) {
+      clearInterval(thesisCycleTimer);
+      thesisCycleTimer = setInterval(() => selectThesisPillar(activePillar + 1, false), 6000);
+    }
+  }
+
+  (function initThesisDrawer() {
+    const toggleBtn = document.getElementById("toggle-thesis-btn");
+    const drawer = document.getElementById("thesis-drawer");
+    if (!toggleBtn || !drawer) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = drawer.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.textContent = isOpen ? "Hide Thesis Overview ▴" : "About My PhD Thesis ▾";
+
+      if (isOpen) {
+        thesisCycleTimer = setInterval(() => selectThesisPillar(activePillar + 1, false), 6000);
+      } else if (thesisCycleTimer) {
+        clearInterval(thesisCycleTimer);
+        thesisCycleTimer = null;
+      }
+    });
+  })();
+
+  /* =====================================================
+     4. STATIC RESEARCH INTERESTS TABS
+  ===================================================== */
+  function selectTab(index) {
+    const buttons = document.querySelectorAll("#research-interests .tab-btn");
+    const panels = document.querySelectorAll("#research-interests .tab-panel");
+    buttons.forEach((btn, i) => {
+      const isActive = i === index;
+      btn.classList.toggle("active-tab", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+    panels.forEach((panel, i) => panel.classList.toggle("active-panel", i === index));
+  }
+
+  /* =====================================================
+     5. BACKGROUND CREDIT FADE-OUT
   ===================================================== */
   window.addEventListener("load", function () {
     const credit = document.querySelector(".bg-credit");
@@ -1656,7 +975,7 @@ textarea:focus {
   });
 
   /* =====================================================
-     4. 3-TIER HYBRID AI ASSISTANT
+     6. 3-TIER HYBRID AI ASSISTANT
   ===================================================== */
   (function initAIAssistant() {
     const GEMINI_PROXY_URL = "";
