@@ -7,21 +7,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
 
-  <style id="index-page-styles">
+  <style id="index-dynamics">
     /* =====================================================
-       HOME PAGE ONLY (index.html):
-       1. Section-to-section scroll snapping (desktop)
-       2. Sticky nav buttons visible on every scroll
-       3. Dynamic PhD thesis features + Static Research tabs
+       HOME PAGE DYNAMICS ONLY (All base styles live in style.css)
     ===================================================== */
 
+    /* 1. Desktop Section-to-Section Scroll Snap + Sticky Nav */
     @media (min-width: 769px) {
-      html {
+      html:has(body.home-page) {
         scroll-snap-type: y mandatory;
         scroll-padding-top: 0;
       }
 
-      header {
+      body.home-page header {
         width: calc(100% - 32px);
         max-width: none;
         min-height: calc(100vh - 96px);
@@ -35,13 +33,10 @@
         scroll-snap-stop: always;
       }
 
-      section {
-        width: calc(100% - 32px);
-        max-width: none;
+      body.home-page section {
         min-height: calc(100vh - 24px);
         margin: 12px auto;
-        padding: 92px clamp(32px, 6vw, 96px) 48px;
-        border-radius: 14px;
+        padding-top: 92px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -49,28 +44,24 @@
         scroll-snap-stop: always;
       }
 
-      footer {
+      body.home-page footer {
         scroll-snap-align: end;
       }
     }
 
-    /* Sticky nav placed directly under <body> so buttons stay visible on every scroll */
-    nav {
-      position: sticky;
-      top: 16px;
+    body.home-page nav {
       margin: 0 auto 24px;
-      z-index: 9999;
     }
 
-    section .center-text {
+    body.home-page section .center-text {
       max-width: 100%;
       width: 100%;
       margin: 0;
       text-align: left;
     }
 
-    /* Dynamic Thesis Status Ticker in Header */
-    .thesis-ticker {
+    /* 2. Current Status Pill with Silver Shining Shimmer Sweep */
+    .live-banner {
       position: relative;
       overflow: hidden;
       display: inline-flex;
@@ -78,20 +69,46 @@
       gap: 10px;
       margin: 14px auto 0;
       padding: 8px 18px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 30px;
       font-size: 0.86rem;
-      color: var(--heading);
-      cursor: pointer;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.07);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
       transition: var(--transition);
     }
 
-    .thesis-ticker:hover {
-      border-color: var(--border-hover);
+    .live-banner:hover {
+      border-color: rgba(255, 255, 255, 0.45);
       background: rgba(255, 255, 255, 0.14);
+    }
+
+    .live-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(226, 232, 240, 0.16),
+        rgba(255, 255, 255, 0.28),
+        rgba(226, 232, 240, 0.16),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: shimmerSweep 6s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
     }
 
     .pulse-dot {
@@ -100,13 +117,13 @@
       background-color: #ffffff;
       border-radius: 50%;
       box-shadow: 0 0 10px #ffffff;
-      animation: pulseDot 2.4s infinite;
+      animation: pulse 2.5s infinite;
       flex-shrink: 0;
     }
 
-    @keyframes pulseDot {
+    @keyframes pulse {
       0%, 100% { transform: scale(0.95); opacity: 0.75; }
-      50% { transform: scale(1.3); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 1; box-shadow: 0 0 16px #ffffff, 0 0 6px #ffffff; }
     }
 
     #thesis-ticker-text {
@@ -118,18 +135,18 @@
       transform: translateY(4px);
     }
 
-    /* About Me & Scroll-Triggered Reveal */
+    /* 3. Dynamic About & PhD Thesis Reveal */
     .greeting-heading {
       font-size: 1.55rem;
       font-family: 'Space Grotesk', sans-serif;
-      color: var(--heading);
+      color: #ffffff;
       margin-bottom: 18px;
     }
 
     .intro-lead {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.15rem;
-      color: var(--heading);
+      color: #ffffff;
       line-height: 1.85;
     }
 
@@ -153,15 +170,9 @@
       margin-bottom: 16px;
     }
 
-    .para-inner {
-      overflow: hidden;
-    }
+    .para-inner { overflow: hidden; }
+    .para-inner p { margin: 0; }
 
-    .para-inner p {
-      margin: 0;
-    }
-
-    /* Dynamic PhD Thesis Drawer */
     .thesis-actions {
       display: flex;
       align-items: center;
@@ -189,14 +200,12 @@
 
     .thesis-drawer-inner {
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
     }
 
-    .thesis-drawer-content {
-      padding: 20px 24px;
-    }
+    .thesis-drawer-content { padding: 20px 24px; }
 
     .thesis-pillar-nav {
       display: flex;
@@ -206,17 +215,14 @@
     }
 
     .thesis-pillar-text {
-      color: var(--text);
-      font-size: 0.98rem;
       margin: 0;
+      font-size: 0.98rem;
       transition: opacity 0.25s ease;
     }
 
-    .thesis-pillar-text.fading {
-      opacity: 0;
-    }
+    .thesis-pillar-text.fading { opacity: 0; }
 
-    /* Static Research Interests Tabs */
+    /* 4. Research Interests Tabs */
     .research-tabs {
       display: flex;
       justify-content: flex-start;
@@ -228,335 +234,16 @@
     .tab-panel {
       display: none;
       padding: 26px 28px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .tab-panel.active-panel {
-      display: block;
-    }
-
-    /* =====================================================
-       COMPACT RIGHT-SIDE "Ask AI" TAB & FLOATING CHAT DRAWER
-    ===================================================== */
-    button.ai-fab {
-      position: fixed;
-      bottom: 22px;
-      right: 20px;
-      z-index: 9998;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(14, 15, 22, 0.85);
-      color: var(--heading);
-      border: 1px solid var(--border-hover);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: 0.02em;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-fab:hover {
-      background: var(--heading);
-      color: var(--background);
-      border-color: var(--heading);
-      transform: translateY(-2px);
-    }
-
-    .ai-drawer {
-      position: fixed;
-      bottom: 74px;
-      right: 20px;
-      z-index: 9999;
-      width: min(390px, calc(100vw - 28px));
-      height: min(520px, calc(100vh - 110px));
-      display: flex;
-      flex-direction: column;
-      background: rgba(14, 15, 22, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
-      overflow: hidden;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(14px) scale(0.97);
-      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
-    }
-
-    .ai-drawer.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    .ai-chat-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ai-status-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ai-status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #38bdf8;
-      flex-shrink: 0;
-    }
-
-    .ai-status-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .ai-status-meta > span:first-child {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--heading);
-    }
-
-    .ai-status-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    button.ai-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border-radius: 8px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      box-shadow: none;
-      letter-spacing: 0;
-      text-transform: none;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--heading);
-      border-color: var(--border-hover);
-      transform: none;
-      box-shadow: none;
-    }
-
-    .ai-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      scroll-behavior: smooth;
-    }
-
-    .ai-msg {
-      max-width: 88%;
-      padding: 10px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
-      font-size: 0.86rem;
-      line-height: 1.6;
-      word-wrap: break-word;
     }
 
-    .ai-msg.user {
-      align-self: flex-end;
-      background: var(--heading);
-      color: var(--background);
-      font-weight: 500;
-      border-bottom-right-radius: 4px;
-    }
-
-    .ai-msg.model {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
-
-    .ai-msg.model p { margin: 0 0 8px; }
-    .ai-msg.model p:last-child { margin-bottom: 0; }
-    .ai-msg.model ul { margin: 6px 0 8px; padding-left: 18px; }
-    .ai-msg.model li { margin-bottom: 4px; }
-    .ai-msg.model a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
-    .ai-msg.model code { background: rgba(255, 255, 255, 0.08); padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
-
-    .ai-followups {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    button.ai-followup-chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      box-shadow: none;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-followup-chip:hover {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--heading);
-      transform: translateY(-1px);
-      box-shadow: none;
-    }
-
-    .ai-typing {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-    }
-
-    .ai-typing span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #94a3b8;
-      animation: typingBounce 1.2s infinite ease-in-out;
-    }
-
-    .ai-typing span:nth-child(2) { animation-delay: 0.16s; }
-    .ai-typing span:nth-child(3) { animation-delay: 0.32s; }
-
-    @keyframes typingBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
-      40% { transform: translateY(-4px); opacity: 1; }
-    }
-
-    .ai-input-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-top: 1px solid var(--border);
-      background: rgba(10, 10, 16, 0.85);
-    }
-
-    .ai-input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--heading);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
-    }
-
-    .ai-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    button.ai-send-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border-radius: 50%;
-      background: var(--heading);
-      color: var(--background);
-      border: 1px solid var(--heading);
-      box-shadow: none;
-      letter-spacing: 0;
-      text-transform: none;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    button.ai-send-btn:hover {
-      background: #e2e8f0;
-      border-color: #e2e8f0;
-      color: var(--background);
-      transform: scale(1.05);
-    }
-
-    button.ai-send-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .bg-credit.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .bg-credit:hover {
-      opacity: 1 !important;
-      pointer-events: auto;
-    }
-
-    @media (max-width: 600px) {
-      button.ai-fab {
-        bottom: 16px;
-        right: 14px;
-        padding: 9px 14px;
-      }
-
-      .ai-drawer {
-        right: 14px;
-        bottom: 66px;
-      }
-
-      .bg-credit {
-        left: 12px;
-        bottom: 10px;
-        max-width: 58vw;
-      }
-    }
+    .tab-panel.active-panel { display: block; }
   </style>
 </head>
 
-<body>
+<body class="home-page">
 
 <!-- SCREEN 1: HERO HEADER -->
 <header>
@@ -569,9 +256,9 @@
   <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
   <p>Indian Institute of Astrophysics, Bengaluru</p>
 
-  <!-- Dynamic Thesis Milestone Ticker -->
+  <!-- Current Status with Silver Shining Shimmer -->
   <div>
-    <div class="thesis-ticker" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
+    <div class="live-banner" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
       <span class="pulse-dot"></span>
       <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
     </div>
