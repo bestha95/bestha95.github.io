@@ -1,6 +1,6 @@
 /* =========================================================
    PERSONAL RESEARCH WEBSITE
-   Obsidian, Steel Silver & Crisp White Observatory Theme
+   Obsidian, Steel Silver & Frosted White Observatory Theme
 ========================================================= */
 
 /* -------------------------
@@ -18,34 +18,35 @@
     --background: #060608;
     --background-soft: #0b0b10;
 
-    --panel: rgba(14, 14, 20, 0.88);
-    --panel-light: rgba(20, 20, 28, 0.94);
-    --panel-solid: #09090e;
+    /* Translucent frosted panels with subtle white shade */
+    --panel: rgba(20, 22, 29, 0.52);
+    --panel-light: rgba(28, 30, 38, 0.65);
+    --panel-solid: #0c0d12;
 
-    --border: rgba(255, 255, 255, 0.09);
-    --border-hover: rgba(203, 213, 225, 0.4);
+    --border: rgba(255, 255, 255, 0.14);
+    --border-hover: rgba(255, 255, 255, 0.35);
 
-    --text: #cbd5e1;
-    --text-muted: #94a3b8;
+    --text: #e2e8f0;
+    --text-muted: #cbd5e1;
     --heading: #ffffff;
 
     --accent: #94a3b8;
     --accent-hover: #ffffff;
     --accent-royal: #334155;
-    --accent-glow: rgba(255, 255, 255, 0.08);
+    --accent-glow: rgba(255, 255, 255, 0.1);
 
     --radius: 12px;
     --radius-sm: 4px;
     --content-width: 100%;
 
-    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.75);
-    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 255, 255, 0.08);
+    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 255, 255, 0.1);
     --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 
 /* -------------------------
-3. GLOBAL RESET & SECTION SCROLL SNAP
+3. GLOBAL RESET & SMOOTH SCROLLING (OTHER PAGES)
 ------------------------- */
 
 *, *::before, *::after {
@@ -54,8 +55,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
-    scroll-padding-top: 0;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -89,9 +89,9 @@ body::before {
     background-image:
         linear-gradient(
             to bottom,
-            rgba(6, 6, 8, 0.4) 0%,
-            rgba(10, 10, 15, 0.8) 45%,
-            rgba(6, 6, 8, 0.98) 90%
+            rgba(6, 6, 8, 0.30) 0%,
+            rgba(10, 11, 16, 0.50) 50%,
+            rgba(8, 9, 14, 0.65) 100%
         ),
         url("images/hct.png");
 
@@ -111,7 +111,7 @@ body::after {
     background:
         radial-gradient(
             ellipse 90% 45% at 50% 0%,
-            rgba(255, 255, 255, 0.04),
+            rgba(255, 255, 255, 0.06),
             transparent 70%
         );
 }
@@ -133,7 +133,7 @@ h1 {
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
 }
 
 h2 {
@@ -174,23 +174,14 @@ a:hover {
 
 
 /* -------------------------
-7. FULL-SCREEN HERO HEADER
+7. HERO HEADER
 ------------------------- */
 
 header {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 48px 24px 35px;
     text-align: center;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    padding: 85px 24px 35px;
+    max-width: 850px;
+    margin: 0 auto;
 }
 
 header img {
@@ -201,10 +192,10 @@ header img {
     display: block;
     margin: 0 auto 28px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     padding: 4px;
-    background: rgba(14, 14, 20, 0.8);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    background: rgba(20, 22, 30, 0.6);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
     transition: var(--transition);
 }
 
@@ -218,11 +209,11 @@ header h1 {
 
 header p {
     font-family: 'Playfair Display', Georgia, serif;
-    color: var(--text);
+    color: var(--heading);
     font-size: clamp(1rem, 1.8vw, 1.2rem);
     margin: 6px 0;
     letter-spacing: 0.01em;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
 }
 
 
@@ -238,14 +229,14 @@ nav {
     gap: 6px;
     width: fit-content;
     max-width: 96%;
-    margin: 24px auto 0;
+    margin: 20px auto 40px;
     padding: 8px 14px;
-    background: rgba(10, 10, 15, 0.92);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)), rgba(14, 15, 22, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border);
     border-radius: 50px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
     position: sticky;
     top: 16px;
     z-index: 9999;
@@ -296,8 +287,8 @@ nav > a.active,
 .nav-dropdown.active > span,
 .nav-dropdown.active > a {
     color: var(--heading);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 
@@ -321,12 +312,12 @@ nav > a.active,
     transform: translateX(-50%) translateY(8px);
     min-width: 240px;
     padding: 8px;
-    background: rgba(12, 12, 18, 0.98);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)), rgba(14, 15, 22, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-hover);
     border-radius: var(--radius);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
     transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
     z-index: 10000;
 }
@@ -399,7 +390,7 @@ nav > a.active,
 .nav-menu a:hover,
 .dropdown-content a.active-sub {
     color: var(--heading);
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     padding-left: 18px;
 }
 
@@ -457,9 +448,9 @@ nav > a.active,
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--heading);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 20px;
     cursor: pointer;
     transition: var(--transition);
@@ -488,29 +479,29 @@ nav > a.active,
 
 
 /* -------------------------
-11. FULL-SCREEN CONTENT SECTIONS
+11. FULL-WIDTH TRANSLUCENT CONTENT SECTIONS (CONTINUOUS SCROLL ON OTHER PAGES)
 ------------------------- */
 
 section {
     width: 100%;
-    min-height: 100vh;
     margin: 0;
-    padding: 64px clamp(32px, 8vw, 120px);
-    background: var(--panel);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    padding: 56px clamp(32px, 8vw, 120px);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.055) 0%,
+            rgba(255, 255, 255, 0.025) 100%
+        ),
+        var(--panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
     border-top: 1px solid var(--border);
     border-bottom: none;
     border-left: none;
     border-right: none;
     border-radius: 0;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
 }
 
 section:last-of-type {
@@ -602,7 +593,7 @@ section h2::after {
 .portal-grid .card,
 .grid-3 .research-card,
 .grid-3 .link-card {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.045);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 24px;
@@ -616,7 +607,7 @@ section h2::after {
 .grid-3 .research-card:hover,
 .grid-3 .link-card:hover {
     border-color: var(--border-hover);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .card h3,
@@ -645,7 +636,7 @@ section h2::after {
     margin: 0 0 16px;
     border-radius: 50%;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -718,7 +709,7 @@ blockquote {
     margin: 28px 0;
     padding: 20px 26px;
     border-left: 3px solid #ffffff;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-size: 1.08rem;
@@ -734,7 +725,7 @@ table {
     width: 100%;
     border-collapse: collapse;
     margin: 24px 0;
-    background: rgba(12, 12, 18, 0.75);
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
 }
 
@@ -746,7 +737,7 @@ th, td {
 
 th {
     color: var(--heading);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.08);
     font-family: 'Space Grotesk', sans-serif;
     font-size: 0.85rem;
     text-transform: uppercase;
@@ -759,7 +750,7 @@ td {
 }
 
 tr:hover td {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.04);
     color: var(--text);
 }
 
@@ -783,8 +774,8 @@ input[type="button"],
     align-self: flex-start;
     padding: 12px 26px;
     color: var(--heading);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 4px;
     font-family: 'Inter', sans-serif;
     font-size: 11.5px;
@@ -793,7 +784,7 @@ input[type="button"],
     letter-spacing: 1.8px;
     cursor: pointer;
     text-decoration: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
     transition: var(--transition);
 }
 
@@ -820,11 +811,13 @@ input[type="button"]:hover,
 
 footer {
     text-align: center;
-    padding: 28px 20px;
+    padding: 36px 20px 52px;
     color: var(--text-muted);
     font-size: 13px;
     letter-spacing: 0.04em;
-    scroll-snap-align: end;
+    background: rgba(14, 15, 22, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 footer a {
@@ -843,14 +836,14 @@ footer a:hover {
 hr {
     border: none;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
     margin: 35px 0;
 }
 
 pre {
     overflow-x: auto;
     padding: 22px;
-    background: #08080c;
+    background: rgba(10, 11, 16, 0.72);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
 }
@@ -874,19 +867,19 @@ code {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.45);
-    background: rgba(6, 6, 8, 0.65);
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(14, 15, 22, 0.55);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     padding: 5px 10px;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     transition: color 0.2s ease, background 0.2s ease;
 }
 
 .bg-credit:hover {
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(10, 10, 15, 0.85);
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(14, 15, 22, 0.85);
 }
 
 
@@ -895,14 +888,8 @@ code {
 ------------------------- */
 
 @media (max-width: 768px) {
-    html {
-        scroll-snap-type: none;
-    }
-
-    header,
-    section {
-        min-height: auto;
-        padding: 36px 20px;
+    header {
+        padding-top: 55px;
     }
 
     header img {
@@ -916,7 +903,7 @@ code {
 
     nav {
         width: 94%;
-        margin: 20px auto 0;
+        margin: 20px auto 30px;
         border-radius: 16px;
         padding: 6px;
         top: 10px;
@@ -929,6 +916,10 @@ code {
         padding: 9px 12px;
         font-size: 10.5px;
         letter-spacing: 0.8px;
+    }
+
+    section {
+        padding: 36px 20px;
     }
 
     .about-split {
@@ -1011,6 +1002,6 @@ input[type="email"]:focus,
 textarea:focus {
     outline: none;
     border-color: #ffffff;
-    background: rgba(22, 22, 32, 0.85);
+    background: rgba(255, 255, 255, 0.08);
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
 }
