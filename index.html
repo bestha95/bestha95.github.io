@@ -337,7 +337,7 @@
       function syncLayout() {
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
-        const targetStart = vh + (window.innerWidth > 768 ? 72 : 48);
+        const targetStart = vh + (window.innerWidth > 768 ? 110 : 72);
         const naturalBodyTop = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
 
         if (naturalBodyTop < targetStart) {
