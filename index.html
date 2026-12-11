@@ -39,9 +39,10 @@
   <script src="theme.js"></script>
   <!-- <script src="ai-chat.js" defer></script> -->
 
-  <style>
+      <style>
     .academic-body {
       padding-top: 20px !important;
+      margin-top: 0 !important;
     }
 
     @media (min-width: 769px) {
@@ -54,16 +55,11 @@
 
       .hero-top {
         padding-top: clamp(48px, 8vh, 84px) !important;
+        padding-bottom: 28px !important;
       }
 
       .hero-avatar {
         margin-bottom: 16px !important;
-      }
-
-      .hero-scroll-zone {
-        min-height: auto;
-        padding-top: 20px !important;
-        padding-bottom: 24px !important;
       }
     }
 
@@ -72,16 +68,35 @@
         background-size: cover !important;
         background-position: center 45% !important;
         background-repeat: no-repeat !important;
+        background-color: #060608;
       }
 
       .hero-top {
-        padding-top: 38px !important;
+        padding-top: 32px !important;
+        padding-bottom: 12px !important;
       }
 
-      .hero-scroll-zone {
-        min-height: auto;
-        padding-top: 16px !important;
-        padding-bottom: 20px !important;
+      .hero-avatar {
+        width: 112px !important;
+        height: 112px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .hero-top h1 {
+        font-size: clamp(1.85rem, 7vw, 2.4rem) !important;
+      }
+
+      .hero-top .hero-sub {
+        font-size: 0.92rem !important;
+      }
+
+      .live-banner {
+        margin-top: 12px !important;
+      }
+
+      nav.main-nav {
+        margin-top: 16px !important;
+        margin-bottom: 18px !important;
       }
     }
 
@@ -189,19 +204,6 @@
       title="Switch to Dark Theme"
     ></button>
   </nav>
-
-  <!-- CIRCULAR SCROLL-DOWN ARROW -->
-  <div class="hero-scroll-zone" id="hero-scroll-zone">
-    <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
-      <span class="scroll-down-circle" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <polyline points="19 12 12 19 5 12"></polyline>
-        </svg>
-      </span>
-      <span class="scroll-down-label">Scroll</span>
-    </a>
-  </div>
 
   <!-- CRISP WHITE / DARK ACADEMIC BODY (UP TO RESEARCH INTERESTS) -->
   <main class="academic-body">
@@ -320,7 +322,7 @@
   </footer>
 
   <script>
-    /* 0. Keep First Screen Clean (Zero White Box on Front Page) & Start Content on Next Screen */
+                /* 0. Match Hanle Backdrop Height to Hero Stack Without Extra White Space */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
@@ -329,16 +331,15 @@
       function syncLayout() {
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
+        const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
 
         if (window.innerWidth > 768) {
-          const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
           if (naturalBodyTop < vh) {
             mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
           }
           backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
         } else {
-          const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
-          backdrop.style.height = `${heroBottom}px`;
+          backdrop.style.height = `${naturalBodyTop}px`;
         }
       }
 
