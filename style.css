@@ -2140,3 +2140,100 @@ html body form textarea:focus {
         padding: 22px 16px;
     }
 }
+/* =========================================================
+15. UPGRADED AI CHATBOT — CODE BLOCKS, MATH CARDS & EXPANDABLE DRAWER
+========================================================= */
+.ai-drawer.expanded {
+    width: min(720px, calc(100vw - 28px));
+    height: min(760px, calc(100vh - 96px));
+}
+
+.ai-msg.model pre.ai-code-wrap {
+    position: relative;
+    margin: 10px 0;
+    padding: 34px 14px 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--border-hover);
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.ai-code-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.ai-copy-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.ai-copy-btn:hover {
+    background: var(--accent-soft);
+}
+
+.ai-msg.model pre.ai-code-wrap code {
+    display: block;
+    background: transparent;
+    padding: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--code-text);
+    white-space: pre;
+}
+
+.ai-math-box {
+    margin: 8px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.86rem;
+    color: var(--heading);
+}
+
+.ai-msg.model a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.ai-icon-btn:hover {
+    background: var(--bg-soft);
+    color: var(--heading);
+    border-color: var(--border-hover);
+}
+@media (max-width: 768px) {
+    .hero-backdrop {
+        background-size: auto 100%;
+        background-position: center bottom;
+    }
+    body:not(.home-page) header {
+        background-size: auto 100%;
+        background-position: center bottom;
+    }
+}
