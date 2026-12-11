@@ -96,15 +96,6 @@
       opacity: 1 !important;
       pointer-events: auto;
     }
-
-    /* Position scroll arrow right at the border between the hero screen and the content section */
-    .hero-scroll-zone {
-      position: relative;
-      z-index: 3;
-      padding-top: 12px !important;
-      padding-bottom: 12px !important;
-      margin-bottom: 0 !important;
-    }
   </style>
 </head>
 
@@ -329,7 +320,7 @@
   </footer>
 
   <script>
-            /* 0. Keep First Screen Clean & Place Scroll Arrow Right at the Content Border */
+            /* 0. Push Scroll Arrow Down to the Bottom Edge of the First Screen */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const scrollZone = document.getElementById("hero-scroll-zone");
@@ -337,16 +328,14 @@
       if (!backdrop || !scrollZone || !mainBody) return;
 
       function syncLayout() {
-        scrollZone.style.marginTop = "";
+        scrollZone.style.paddingTop = "20px";
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
 
         if (window.innerWidth > 768) {
           const currentTop = mainBody.getBoundingClientRect().top + window.scrollY;
           if (currentTop < vh) {
-            const extra = Math.ceil(vh - currentTop);
-            const zoneHeight = scrollZone.getBoundingClientRect().height || 76;
-            scrollZone.style.marginTop = `${Math.max(20, extra - zoneHeight)}px`;
+            scrollZone.style.paddingTop = `${20 + Math.ceil(vh - currentTop)}px`;
           }
           const finalTop = mainBody.getBoundingClientRect().top + window.scrollY;
           backdrop.style.height = `${Math.max(vh, finalTop)}px`;
