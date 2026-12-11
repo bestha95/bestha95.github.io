@@ -3,534 +3,1463 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Publications | Manjunath Bestha</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 
-  <style>
-    /* Additional inline adjustments specific to publications layout */
-    .publications-container {
-      width: min(92%, var(--content-width));
-      margin: 0 auto;
-      padding: 10px 0 60px;
-    }
+  <style id="index-dynamics">
+    /* =====================================================
+       HOME PAGE LAYOUT & CONTROLS (Base theme & responsive widths live in style.css)
+    ===================================================== */
 
-    .publications-intro {
-      max-width: 780px;
-      margin: 0 auto 40px;
-      text-align: center;
-    }
+    /* 1. Desktop Section Spacing + Balanced Nav Position */
+    @media (min-width: 769px) {
+      html:has(body.home-page) {
+        scroll-snap-type: none;
+        scroll-padding-top: 96px;
+      }
 
-    .publications-intro p {
-      font-size: 1.05rem;
-      color: var(--text);
-      line-height: 1.8;
-    }
+      /* Balanced hero height: keeps nav comfortable while dropdowns stay inside viewport */
+      body.home-page header {
+        min-height: auto;
+        margin: 0 auto;
+        padding: clamp(44px, 8.5vh, 84px) var(--side-margin) 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
 
-    .publication-section {
-      margin-top: 50px;
-    }
+      body.home-page header img {
+        width: clamp(132px, 18vh, 162px);
+        height: clamp(132px, 18vh, 162px);
+        margin-bottom: 18px;
+      }
 
-    .publication-section h2 {
-      position: relative;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 1.45rem;
-      margin-bottom: 25px;
-    }
+      body.home-page header h1 {
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+        margin-bottom: 8px;
+      }
 
-    .publication-section h2::after {
-      content: "";
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 65px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
+      body.home-page header p {
+        margin: 4px 0;
+        line-height: 1.5;
+      }
 
-    .publication-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
+      /* Compact dropdown items so all links fit comfortably inside the viewport */
+      body.home-page nav .dropdown-content {
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+      }
 
-    .publication-card {
-      position: relative;
-      padding: 26px 30px;
-      margin-bottom: 20px;
-      background: rgba(12, 22, 42, 0.65);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-      transition: var(--transition);
-    }
+      body.home-page nav .dropdown-content a {
+        padding: 7px 13px;
+        line-height: 1.4;
+      }
 
-    .publication-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-hover);
-      background: rgba(16, 30, 56, 0.88);
-      box-shadow: var(--shadow-hover);
-    }
+      /* Uses responsive --section-width from style.css with balanced padding */
+      body.home-page section {
+        min-height: 0;
+        height: auto;
+        display: block;
+        padding: clamp(32px, 4.5vw, 52px) clamp(24px, 5vw, 64px);
+        margin: 12vh auto;
+        scroll-margin-top: 96px;
+      }
 
-    .publication-title {
-      display: block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-style: normal;
-      font-size: 1.2rem;
-      font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 12px;
-      color: var(--heading);
-    }
+      body.home-page section#about {
+        margin-top: 10vh;
+        margin-bottom: 16vh;
+      }
 
-    .publication-authors {
-      display: block;
-      line-height: 1.7;
-      margin-bottom: 12px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* AUTHOR HIGHLIGHT */
-    .my-name {
-      color: #93c5fd;
-      font-weight: 600;
-      padding: 0.1rem 0.4rem;
-      border-radius: 4px;
-      background: rgba(96, 165, 250, 0.12);
-      white-space: nowrap;
-      border: 1px solid rgba(96, 165, 250, 0.25);
-    }
-
-    .publication-journal {
-      display: block;
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--text);
-    }
-
-    .publication-journal strong {
-      color: var(--accent-hover);
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: 0.02em;
-    }
-
-    .publication-link {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 8px 16px;
-      background: rgba(37, 99, 235, 0.15);
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      transition: var(--transition);
-    }
-
-    .publication-link:hover {
-      background: var(--accent-royal);
-      color: #ffffff;
-      border-color: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-
-    .publication-status {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.1);
-      color: #fcd34d;
-    }
-
-    .ads-box {
-      text-align: center;
-      margin-top: 50px;
-      padding: 35px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .ads-box p {
-      color: var(--text-muted);
-      margin-bottom: 15px;
+      body.home-page section#research-interests {
+        margin-top: 16vh;
+        margin-bottom: 12vh;
+      }
     }
 
     @media (max-width: 768px) {
-      .publication-card {
-        padding: 20px;
-      }
-      .publication-title {
-        font-size: 1.1rem;
+      body.home-page section {
+        min-height: 0;
+        height: auto;
+        display: block;
+        padding: 28px 20px;
+        margin: 72px auto;
       }
     }
+
+    body.home-page nav {
+      position: sticky;
+      top: 16px;
+      margin: 8px auto 0;
+      z-index: 9999;
+    }
+
+    body.home-page section > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* 2. Clearance Space Below Nav + Circular Scroll-Down Arrow */
+    .hero-scroll-zone {
+      min-height: clamp(205px, 32vh, 300px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: clamp(10px, 2vh, 20px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .scroll-down-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-down-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 255, 255, 0.06);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-down-circle svg {
+      animation: scrollArrowFloat 4.8s ease-in-out infinite;
+    }
+
+    .scroll-down-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.72;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .scroll-down-link:hover .scroll-down-circle {
+      background: #ffffff;
+      color: #060608;
+      border-color: #ffffff;
+      transform: translateY(3px);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.25);
+    }
+
+    .scroll-down-link:hover .scroll-down-label {
+      opacity: 1;
+      color: #ffffff;
+    }
+
+    @keyframes scrollArrowFloat {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-scroll-zone {
+        min-height: 110px;
+        padding-bottom: 18px;
+      }
+    }
+
+    /* 3. Current Status Pill — MATCHED TO NAV WIDTH + Slower Silver Shining Shimmer */
+    .live-banner {
+      cursor: pointer;
+    }
+
+    .live-banner:hover {
+      border-color: var(--border-hover);
+    }
+
+    .live-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(226, 232, 240, 0.16),
+        rgba(255, 255, 255, 0.30),
+        rgba(226, 232, 240, 0.16),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: shimmerSweep 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 58% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--heading);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      animation: pulse 5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.32); opacity: 1; }
+    }
+
+    #thesis-ticker-text {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    #thesis-ticker-text.fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* 4. Centered, Reader-Friendly Text Window in About Me */
+    body.home-page section#about .readable-copy {
+      width: 100%;
+      max-width: 68ch;
+      margin: 6px auto 0;
+      padding: 4px clamp(4px, 1.5vw, 16px);
+      text-align: left;
+    }
+
+    .greeting-heading {
+      font-size: clamp(1.45rem, 2.2vw, 1.7rem);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 0 0 18px;
+    }
+
+    .intro-lead {
+      font-size: 1.08rem;
+      color: var(--heading);
+      line-height: 1.85;
+      font-weight: 400;
+    }
+
+    .readable-copy p,
+    .thesis-pillar-text {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin: 0 0 18px;
+    }
+
+    .readable-copy strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .section-tagline {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+      max-width: 68ch;
+    }
+
+    /* 5. Expandable PhD Thesis Drawer — FIXED TAB & CONTENT SIZES */
+    .thesis-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    #toggle-thesis-btn {
+      min-width: 248px;
+      justify-content: center;
+    }
+
+    .thesis-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.8s ease,
+        margin-top 0.9s ease;
+    }
+
+    .thesis-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 22px;
+    }
+
+    .thesis-drawer-inner {
+      overflow: hidden;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .thesis-drawer-content {
+      padding: 22px 24px;
+    }
+
+    /* Fixed, equal-width thesis tabs */
+    .thesis-pillar-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .thesis-pillar-nav .tab-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 10px;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fixed minimum height so box does not shrink/grow across chapters */
+    .thesis-pillar-text {
+      margin: 0;
+      min-height: 5.8em;
+      transition: opacity 0.38s ease;
+    }
+
+    .thesis-pillar-text.fading { opacity: 0; }
+
+    @media (max-width: 720px) {
+      .thesis-pillar-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .thesis-pillar-text {
+        min-height: 7.5em;
+      }
+
+      .live-banner {
+        min-height: 48px;
+        font-size: 0.78rem;
+        padding: 8px 14px;
+      }
+    }
+
+    /* 6. Transparent Outer Wrapper for Research Interests (Aligned with About Me Width) */
+    body.home-page section#research-interests {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      padding: 12px 0 24px;
+    }
+
+    body.home-page section#research-interests:hover {
+      border-color: transparent;
+    }
+
+    html[data-theme="observatory"] body.home-page section#research-interests h2,
+    html[data-theme="observatory"] body.home-page section#research-interests .section-tagline {
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    html[data-theme="observatory"] body.home-page section#research-interests .section-tagline {
+      color: var(--text);
+    }
+
+    .research-interest-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .research-interest-card {
+      min-width: 0;
+      padding: 28px 26px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        linear-gradient(
+          180deg,
+          var(--panel-sheen-top) 0%,
+          var(--panel-sheen-bottom) 100%
+        ),
+        var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .research-interest-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .research-interest-card h3 {
+      margin: 0 0 16px;
+      color: var(--heading);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+    }
+
+    .research-interest-card p {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .research-interest-card .button {
+      display: inline-flex;
+      margin-top: auto;
+      padding-top: 12px;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .research-interest-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body.home-page section#research-interests {
+        padding: 8px 0 20px;
+      }
+
+      .research-interest-card {
+        padding: 22px 20px;
+      }
+    }
+
+
+    /* Keep research-card text consistently left-aligned for easier reading */
+    body.home-page section#research-interests .research-interest-grid {
+      align-items: stretch;
+    }
+
+    body.home-page section#research-interests .research-interest-card {
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    body.home-page section#research-interests .research-interest-card h3,
+    body.home-page section#research-interests .research-interest-card p {
+      width: 100%;
+      text-align: left;
+    }
+
+    body.home-page section#research-interests .research-interest-card .button {
+      align-self: flex-start;
+    }
+
   </style>
 </head>
 
-<body>
+<body class="home-page">
 
-<header>
-  <h1>Publications</h1>
-  <p>Peer-Reviewed Journals • Conference Proceedings • Manuscripts</p>
+<!-- SCREEN 1: HERO HEADER -->
+<header id="top">
+  <img
+    src="images/profile.jpg"
+    alt="Manjunath Bestha"
+    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><radialGradient id=&quot;g&quot; cx=&quot;50%&quot; cy=&quot;40%&quot; r=&quot;65%&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#1e293b&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/></radialGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;88&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.22)&quot; stroke-width=&quot;1.5&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;>MB</text></svg>');"
+  >
+  <h1>Manjunath Bestha</h1>
+  <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
+  <p>Indian Institute of Astrophysics, Bengaluru</p>
 
-  <!-- UNIVERSAL STICKY NAVIGATION WITH SUBSECTION & "MORE" DROPDOWNS -->
-  <nav>
-    <a href="index.html">About</a>
-
-    <!-- Research Dropdown -->
-    <div class="nav-dropdown" tabindex="0">
-      <a href="research.html">Research</a>
-      <div class="dropdown-content">
-        <span class="dropdown-label">Research Highlights</span>
-        <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
-        <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
-        <a href="research.html#mots-systematics">Transmission Systematics</a>
-        <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
-        <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
-        <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
-      </div>
+  <!-- Fixed-Size Current Status Pill Matched to Nav Bar Width -->
+  <div>
+    <div class="live-banner" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
+      <span class="pulse-dot"></span>
+      <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
     </div>
-
-    <!-- Publications Dropdown (Active Page) -->
-    <div class="nav-dropdown active" tabindex="0">
-      <span class="active-sub">Publications</span>
-      <div class="dropdown-content">
-        <span class="dropdown-label">On This Page</span>
-        <a href="#journals" class="active-sub">Journal Articles</a>
-        <a href="#proceedings">Conference Proceedings</a>
-        <a href="#manuscripts">Manuscripts in Prep</a>
-      </div>
-    </div>
-
-    <!-- "More" Dropdown matching site structure -->
-    <div class="nav-dropdown more-menu" tabindex="0">
-      <span>More</span>
-      <div class="dropdown-content">
-        <span class="dropdown-label">Explore More</span>
-        <a href="thoughts.html">Thoughts</a>
-        <a href="achievements.html">Honors & Recognitions</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="ul.html">Useful Links</a>
-        <div class="dropdown-divider"></div>
-        <span class="dropdown-label">Quick Navigation</span>
-        <a href="contact.html">Get in Touch</a>
-      </div>
-    </div>
-  </nav>
+  </div>
 </header>
 
+<!-- PERSISTENT STICKY NAVIGATION -->
+<nav>
+  <div class="nav-dropdown active" tabindex="0">
+    <span class="active-sub">About</span>
+    <div class="dropdown-content">
+      <span class="dropdown-label">On This Page</span>
+      <a href="#about" class="active-sub">About Me</a>
+      <a href="#research-interests">Research Interests</a>
+    </div>
+  </div>
 
-<main class="publications-container">
+  <div class="nav-dropdown" tabindex="0">
+    <a href="research.html">Research</a>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Research Highlights</span>
+      <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
+      <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+      <a href="research.html#mots-systematics">Transmission Systematics</a>
+      <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
+      <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
+      <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
+    </div>
+  </div>
 
-  <!-- In-Section Header Bar with Quick Subsection Switcher -->
-  <div class="section-header-bar" style="margin-bottom: 35px;">
-    <h2>Overview</h2>
+  <div class="nav-dropdown" tabindex="0">
+    <a href="publications.html">Publications</a>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Publications</span>
+      <a href="publications.html#journals">Journal Articles</a>
+      <a href="publications.html#proceedings">Conference Proceedings</a>
+      <a href="publications.html#manuscripts">Manuscripts in Prep</a>
+    </div>
+  </div>
+
+  <div class="nav-dropdown more-menu" tabindex="0">
+    <span>More</span>
+    <div class="dropdown-content">
+      <span class="dropdown-label">Explore More</span>
+      <a href="thoughts.html">Thoughts</a>
+      <a href="achievements.html">Honors &amp; Recognitions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ul.html">Useful Links</a>
+      <div class="dropdown-divider"></div>
+      <span class="dropdown-label">Quick Navigation</span>
+      <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
+      <a href="contact.html">Get in Touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- OPEN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
+<div class="hero-scroll-zone">
+  <a href="#about" class="scroll-down-link" aria-label="Scroll down to About Me">
+    <span class="scroll-down-circle" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <polyline points="19 12 12 19 5 12"/>
+      </svg>
+    </span>
+    <span class="scroll-down-label">Scroll</span>
+  </a>
+</div>
+
+
+<!-- SECTION 1: CENTERED READER-FRIENDLY ABOUT ME & PHD THESIS OVERVIEW -->
+<section id="about">
+
+  <div class="section-header-bar">
+    <h2>About Me</h2>
 
     <div class="subsection-switcher" tabindex="0">
       <span class="subsection-switcher-btn">Jump to Section ▾</span>
+
       <div class="dropdown-content">
-        <span class="dropdown-label">Publication Sections</span>
-        <a href="#journals">Journal Articles</a>
-        <a href="#proceedings">Conference Proceedings</a>
-        <a href="#manuscripts">Manuscripts in Prep</a>
+        <span class="dropdown-label">Home Page</span>
+        <a href="#about">About Me</a>
+        <a href="#research-interests">Research Interests</a>
+
         <div class="dropdown-divider"></div>
+
         <span class="dropdown-label">Other Pages</span>
-        <a href="index.html">About (Home)</a>
         <a href="research.html">Research Highlights</a>
-        <a href="thoughts.html">Thoughts</a>
-        <a href="achievements.html">Honors & Recognitions</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="ul.html">Useful Links</a>
+        <a href="publications.html">Publications</a>
         <a href="contact.html">Get in Touch</a>
       </div>
     </div>
   </div>
 
-  <div class="publications-intro">
-    <p>
-      My research publications span exoplanet atmospheric characterization,
-      high- and low-resolution transmission spectroscopy, astronomical
-      instrumentation, atmospheric dispersion correction, and future
-      spectroscopic facilities.
+  <div class="center-text readable-copy">
+
+    <p class="greeting-heading">
+      Hi there! 👋
     </p>
+
+    <p class="intro-lead">
+      I'm an astronomer working at the intersection of
+      <strong>astronomical instrumentation</strong> and
+      <strong>exoplanet science</strong>, with a particular interest in
+      studying planetary atmospheres through ground-based spectroscopy.
+    </p>
+
+    <p>
+      In my observational work, I use ground-based telescopes to measure
+      the physical and chemical properties of distant exoplanets. Alongside
+      observations, I design and simulate astronomical instruments—bringing
+      together optical engineering, mechanical design, and data analysis.
+    </p>
+
+    <p>
+      I completed the Integrated M.Tech–PhD program in Astronomical
+      Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
+      Bengaluru, and have submitted my PhD thesis to the
+      <strong>University of Calcutta</strong>. I am currently awaiting my
+      thesis defense.
+    </p>
+
+
   </div>
 
+</section>
 
-  <!-- =========================
-     JOURNAL ARTICLES
-  ========================= -->
-  <div class="publication-section" id="journals">
-    <h2>Journal Articles</h2>
 
-    <ul class="publication-list">
+<!-- SECTION 2: RESEARCH INTERESTS (TRANSPARENT WRAPPER + FROSTED CARDS) -->
+<section id="research-interests">
 
-      <li class="publication-card">
-        <em class="publication-title">A New Broadband Atmospheric Dispersion Corrector for HROS–TMT</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>, Sivarani, T., Wehbe, B.,
-          Hasan, A., Chandra, B. P., Divakar, D. K., Unni, A.,
-          Menon, P., Surya, A., Saraf, P., et al. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>RAS Techniques and Instruments (RASTI)</strong>
-        </span>
-        <a class="publication-link" href="https://academic.oup.com/rasti/article/doi/10.1093/rasti/rzaf057/8327618" target="_blank">
-          Read Journal Article →
-        </a>
-      </li>
+  <h2>Research Interests</h2>
 
-      <li class="publication-card">
-        <em class="publication-title">A Quiet Host in an Active Planet-Forming Disk: Optical Spectroscopy of WISPIT 2</em>
-        <span class="publication-authors">
-          Swastik, C., <span class="my-name">Bestha, M.</span>,
-          Sonith, L. S., Facchini, S., Sivarani, T.,
-          Banyal, R. K., Wahhaj, Z., et al. (2026)
-        </span>
-        <span class="publication-journal">
-          <strong>A&amp;A Letters</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1051/0004-6361/202661622" target="_blank">
-          Read Journal Article →
-        </a>
-      </li>
+  <p class="section-tagline">
+    My work brings together exoplanet atmosphere studies, astronomical instrumentation,
+    and the careful treatment of observational systematics.
+  </p>
 
-      <li class="publication-card">
-        <em class="publication-title">Doppler Shifted Transient Sodium Detection by KECK/HIRES</em>
-        <span class="publication-authors">
-          Unni, A., Oza, A. V., Hoeijmakers, H. J.,
-          Seidel, J. V., Sivarani, T., Schmidt, C. A.,
-          Kesseli, A. Y., et al.,
-          <span class="my-name">Bestha, M.</span> (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>arXiv</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.48550/arXiv.2504.03974" target="_blank">
-          View on arXiv →
-        </a>
-      </li>
+  <div class="research-interest-grid">
+    <article class="research-interest-card">
+      <h3>Exoplanet Atmospheres</h3>
+      <p>
+        I study exoplanet atmospheres using ground-based low- and
+        high-resolution transmission spectroscopy, with a focus on
+        ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
+        other transiting systems.
+      </p>
+      <p>
+        Using observations from ground-based facilities—including the
+        2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
+        characterize planetary atmospheric composition and develop
+        practical techniques for more precise atmospheric measurements.
+      </p>
+      <a href="research.html" class="button">View Research Highlights →</a>
+    </article>
 
-    </ul>
+    <article class="research-interest-card">
+      <h3>Instrumentation</h3>
+      <p>
+        I design and simulate astronomical instruments for current
+        and next-generation telescopes, bridging optical ray-tracing
+        with mechanical concept design.
+      </p>
+      <p>
+        My work includes the optical design of a broadband
+        <strong>Atmospheric Dispersion Corrector (ADC)</strong> for
+        <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the
+        mechanical concept design of multi-functional
+        <strong>fiber positioning systems</strong> for extremely
+        large telescopes.
+      </p>
+      <a href="research.html#adc-tmt" class="button">Explore TMT &amp; Fiber Designs →</a>
+    </article>
+
+    <article class="research-interest-card">
+      <h3>Observational Systematics</h3>
+      <p>
+        Ground-based transmission spectroscopy is sensitive to subtle
+        instrumental and atmospheric effects that can mimic or mask
+        real planetary signals.
+      </p>
+      <p>
+        I investigate <strong>elevation-dependent effects</strong>,
+        <strong>instrumental flexure</strong>, and
+        <strong>atmospheric refraction</strong>—characterizing and
+        correcting these sources of variability to improve the
+        reliability of atmospheric measurements.
+      </p>
+      <a href="publications.html" class="button">Read Related Papers →</a>
+    </article>
   </div>
-
-
-  <!-- =========================
-     CONFERENCE PROCEEDINGS
-  ========================= -->
-  <div class="publication-section" id="proceedings">
-    <h2>Conference Proceedings &amp; Other Publications</h2>
-
-    <ul class="publication-list">
-
-      <li class="publication-card">
-        <em class="publication-title">An Observational Study of Systematics Affecting Low-Resolution Multi-Object Transmission Spectroscopy</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>, Unni, A.,
-          Sivarani, T., Surya, A., Parvathy, M.,
-          Divakar, D., et al. (2026)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE</strong>
-        </span>
-        <a class="publication-link" href="https://arxiv.org/abs/2608.06749" target="_blank">
-          View on arXiv →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">An Initial Assessment of the Hanle Echelle Spectrograph for Exoplanet Atmosphere Studies</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>, Unni, A.,
-          Sivarani, T., Menon, S., Parvathy, M.,
-          Surya, A., Saraf, P., Divakar, D.,
-          Manickavasaham, L. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1117/12.3064331" target="_blank">
-          Read Publication →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">A Multi-Object Approach for Studying Exoplanet Atmospheres Using High-Resolution Spectrographs</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>, Unni, A.,
-          Sivarani, T., Dhanush, S. R.,
-          Manickavasaham, L., Parvathy, M.,
-          Divakar, D. K., Surya, A. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1117/12.3064406" target="_blank">
-          Read Publication →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">Atmospheric Dispersion Measurement at Hanle Site</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>, Sivarani, T.,
-          Unni, A., Parvathy, M., Divakar, D. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>Springer / arXiv</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.48550/arXiv.2509.17300" target="_blank">
-          View on arXiv →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">Addressing Wavelength-Correlated Systematics in Exoplanet Transmission Spectroscopy: A 2D Gaussian Process Approach</em>
-        <span class="publication-authors">
-          Manickavasaham, L.,
-          <span class="my-name">Bestha, M.</span>,
-          Sivarani, T., Surya, A., Unni, A. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>arXiv</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20423" target="_blank">
-          View on arXiv →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">High-Resolution Echelle Spectroscopy for Solar System Planets: A Planet-as-Point-Source Analogy</em>
-        <span class="publication-authors">
-          Menon, P., Sivarani, T., Sriram, S.,
-          <span class="my-name">Bestha, M.</span>,
-          Divakar, D. K., Rajaguru, S. P.,
-          Surya, A. (2025)
-        </span>
-        <span class="publication-journal">
-          <strong>arXiv</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20559" target="_blank">
-          View on arXiv →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">A Multi-Functional Fiber Positioning System for Extremely Large Telescopes</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>,
-          Sivarani, T., Surya, A., Yadav, S.,
-          Unni, A., Parvathy, M., Divakar, D.,
-          Sriram, S., Prakash, A., Hasan, A. (2024)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1117/12.3019098" target="_blank">
-          Read Publication →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">Slitless Spectroscopy Simulations of Milky Way Dwarf Satellite Galaxies Using TMT-WFOS</em>
-        <span class="publication-authors">
-          Divakar, D. K., Sivarani, T., Sethuram, R.,
-          Fucik, J., Steidel, C.,
-          <span class="my-name">Bestha, M.</span>,
-          Deshmukh, P. (2024)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE 13099</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1117/12.3019070" target="_blank">
-          Read Publication →
-        </a>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">Atmospheric Dispersion Corrector for a Multi-Object Spectroscopic Mode of HROS–TMT</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>,
-          Hasan, A., Divakar, D., Surya, A.,
-          Sivarani, T., Sriram, S., Prakash, A.,
-          Parvathy, M., Yadav, S. (2023)
-        </span>
-        <span class="publication-journal">
-          <strong>Proc. SPIE</strong>
-        </span>
-        <a class="publication-link" href="https://doi.org/10.1117/12.2677192" target="_blank">
-          Read Publication →
-        </a>
-      </li>
-
-    </ul>
-  </div>
-
-
-  <!-- =========================
-     MANUSCRIPTS
-  ========================= -->
-  <div class="publication-section" id="manuscripts">
-    <h2>Manuscripts in Preparation</h2>
-
-    <ul class="publication-list">
-
-      <li class="publication-card">
-        <em class="publication-title">On-Sky Atmospheric Dispersion and Its Impact on Spectrophotometric Systematics with HFOSC-HCT</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>,
-          Unni, A., Sivarani, T.,
-          Parvathy, M., Divakar, D.
-        </span>
-        <span class="publication-status">
-          Manuscript in Preparation
-        </span>
-      </li>
-
-      <li class="publication-card">
-        <em class="publication-title">Probing the Atmosphere of KELT-9 b with High-Resolution Spectroscopy from a 2-m Himalayan Chandra Telescope</em>
-        <span class="publication-authors">
-          <span class="my-name">Bestha, M.</span>,
-          Unni, A., Sivarani, T.,
-          Surya, A., Parvathy, M.,
-          Divakar, D.
-        </span>
-        <span class="publication-status">
-          Manuscript in Preparation
-        </span>
-      </li>
-
-    </ul>
-  </div>
-
-
-  <!-- NASA ADS -->
-  <div class="ads-box">
-    <p>For a complete and up-to-date list of publications:</p>
-    <a class="button" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20author%3A%22Bestha%2CManjunath%22&sort=date%20desc%2C%20bibcode%20desc&p_=0" target="_blank">
-      NASA ADS Publication List →
-    </a>
-  </div>
-
-</main>
+</section>
 
 
 <footer>
   <p>© Manjunath Bestha</p>
 </footer>
+
+
+<!-- Background Image Credit (Bottom-Left) -->
+<div class="bg-credit">
+  Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
+  <a href="https://x.com/dorje_angchuk" target="_blank" rel="noopener noreferrer">
+    Dorje Angchuk
+  </a>
+</div>
+
+
+<!-- Compact Floating Right-Side "Ask AI" Tab -->
+<button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Assistant">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
+  <span>Ask AI</span>
+</button>
+
+<!-- Floating Glassmorphic AI Chat Drawer -->
+<aside class="ai-drawer" id="ai-drawer" aria-label="Ask Manjunath's AI">
+  <div class="ai-chat-topbar">
+    <div class="ai-status-group">
+      <span class="ai-status-dot"></span>
+      <div class="ai-status-meta">
+        <span>Ask Manjunath's AI</span>
+        <span class="ai-status-sub">Research Profile &amp; General Q&amp;A</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button type="button" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" aria-label="Reset conversation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button type="button" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" aria-label="Close chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ai-messages" id="drawer-messages" aria-live="polite"></div>
+
+  <form class="ai-input-bar" id="drawer-chat-form">
+    <input
+      type="text"
+      class="ai-input"
+      id="drawer-chat-input"
+      placeholder="Ask about Manjunath or any general question..."
+      autocomplete="off"
+    >
+    <button type="submit" class="ai-send-btn" id="drawer-send-btn" aria-label="Send message">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</aside>
+
+
+<!-- Interactive Scripts -->
+<script>
+  /* =====================================================
+     1. SLOWER DYNAMIC THESIS STATUS TICKER (MATCHED TO NAV WIDTH)
+  ===================================================== */
+  (function initThesisTicker() {
+    const milestones = [
+      "PhD Thesis Submitted — Awaiting Defense (2026)",
+      "PhD Thesis · Broadband ADC Design for HROS–TMT",
+      "PhD Thesis · Exoplanet Spectroscopy (KELT-9 b) & Hanle Systematics",
+      "PhD Thesis · Multi-Functional Fiber Positioning for ELTs"
+    ];
+    let idx = 0;
+    const tickerEl = document.getElementById("thesis-ticker");
+    const textEl = document.getElementById("thesis-ticker-text");
+    const navEl = document.querySelector("nav");
+    if (!tickerEl || !textEl) return;
+
+    function syncStatusWidth() {
+      if (!navEl) return;
+      const navWidth = Math.round(navEl.getBoundingClientRect().width);
+      if (navWidth > 0) {
+        tickerEl.style.width = `${navWidth}px`;
+      }
+    }
+
+    syncStatusWidth();
+    window.addEventListener("resize", syncStatusWidth);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncStatusWidth);
+    }
+    if ("ResizeObserver" in window && navEl) {
+      new ResizeObserver(syncStatusWidth).observe(navEl);
+    }
+
+    function advanceTicker() {
+      textEl.classList.add("fading");
+      setTimeout(() => {
+        idx = (idx + 1) % milestones.length;
+        textEl.textContent = milestones[idx];
+        textEl.classList.remove("fading");
+      }, 550);
+    }
+
+    let timer = setInterval(advanceTicker, 11000);
+    tickerEl.addEventListener("click", () => {
+      clearInterval(timer);
+      advanceTicker();
+      timer = setInterval(advanceTicker, 11000);
+    });
+  })();
+
+  /* =====================================================
+     2. SLOWER PAGE-TO-PAGE SCROLL TRANSITION (DESKTOP ONLY)
+        Moves smoothly one section at a time (~1.1s ease)
+        and prevents skipping directly to the bottom page.
+  ===================================================== */
+  (function initSmoothSectionScroll() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    const DURATION_MS = 1100;
+    const COOLDOWN_MS = 280;
+    let isScrolling = false;
+    let lockUntil = 0;
+    let rafId = null;
+
+    function getMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function getSectionTargetY(el) {
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      const absTop = rect.top + window.scrollY;
+      const navClearance = 92;
+      const availH = window.innerHeight - navClearance;
+      let target;
+
+      if (rect.height < availH) {
+        target = absTop - navClearance - (availH - rect.height) / 2;
+      } else {
+        target = absTop - navClearance;
+      }
+      return Math.round(Math.max(0, Math.min(getMaxScroll(), target)));
+    }
+
+    function getScrollStops() {
+      const aboutEl = document.getElementById("about");
+      const researchEl = document.getElementById("research-interests");
+      const maxY = getMaxScroll();
+      const raw = [0];
+
+      if (aboutEl) raw.push(getSectionTargetY(aboutEl));
+      if (researchEl) raw.push(getSectionTargetY(researchEl));
+      if (maxY - raw[raw.length - 1] > 80) {
+        raw.push(Math.round(maxY));
+      }
+
+      return raw.filter((y, i) => i === 0 || Math.abs(y - raw[i - 1]) > 40);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animateScrollTo(targetY) {
+      const startY = window.scrollY;
+      const clampedTarget = Math.max(0, Math.min(getMaxScroll(), targetY));
+      const distance = clampedTarget - startY;
+
+      if (Math.abs(distance) < 3) return;
+      if (rafId) cancelAnimationFrame(rafId);
+
+      isScrolling = true;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / DURATION_MS);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo({
+          top: startY + distance * eased,
+          behavior: "instant"
+        });
+
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+          isScrolling = false;
+          lockUntil = performance.now() + COOLDOWN_MS;
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function stepSection(direction) {
+      const stops = getScrollStops();
+      if (stops.length < 2) return;
+
+      const currentY = window.scrollY;
+      let nearestIdx = 0;
+      let minDist = Infinity;
+
+      stops.forEach((y, i) => {
+        const d = Math.abs(y - currentY);
+        if (d < minDist) {
+          minDist = d;
+          nearestIdx = i;
+        }
+      });
+
+      const nextIdx = Math.max(0, Math.min(stops.length - 1, nearestIdx + direction));
+      if (nextIdx !== nearestIdx) {
+        animateScrollTo(stops[nextIdx]);
+      }
+    }
+
+    window.addEventListener("wheel", (e) => {
+      if (window.innerWidth <= 768) return;
+      if (e.ctrlKey || e.metaKey) return;
+      if (e.target.closest(".ai-drawer, .dropdown-content")) return;
+      if (Math.abs(e.deltaY) < 6) return;
+
+      e.preventDefault();
+
+      if (isScrolling || performance.now() < lockUntil) {
+        return;
+      }
+
+      stepSection(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (window.innerWidth <= 768) return;
+      if (e.target.closest("input, textarea, .ai-drawer")) return;
+
+      if (e.key === "PageDown" || e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!isScrolling && performance.now() >= lockUntil) stepSection(1);
+      } else if (e.key === "PageUp" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!isScrolling && performance.now() >= lockUntil) stepSection(-1);
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const hash = link.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        animateScrollTo(hash === "#top" ? 0 : getSectionTargetY(target));
+      });
+    });
+  })();
+
+  /* =====================================================
+     4. BACKGROUND CREDIT FADE-OUT
+  ===================================================== */
+  window.addEventListener("load", function () {
+    const credit = document.querySelector(".bg-credit");
+    if (!credit) return;
+
+    setTimeout(() => {
+      if (!credit.matches(":hover")) {
+        credit.classList.add("fade-out");
+      }
+    }, 4500);
+  });
+
+  /* =====================================================
+     5. 3-TIER HYBRID AI ASSISTANT
+  ===================================================== */
+  (function initAIAssistant() {
+    const GEMINI_PROXY_URL = "";
+    const RUNTIME_GEMINI_API_KEY = "";
+
+    const drawerMessages = document.getElementById("drawer-messages");
+    const drawerForm = document.getElementById("drawer-chat-form");
+    const drawerInput = document.getElementById("drawer-chat-input");
+    const drawerSendBtn = document.getElementById("drawer-send-btn");
+    const drawerResetBtn = document.getElementById("drawer-reset-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
+    const aiFab = document.getElementById("ai-fab");
+    const aiDrawer = document.getElementById("ai-drawer");
+
+    const WELCOME_TEXT =
+      "Hi! Ask me about **Manjunath's research** (PhD thesis, HROS–TMT ADC, KELT-9 b) or **any general question** (astronomy, science, math, or everyday topics).";
+
+    const DEFAULT_FOLLOWUPS = [
+      "What is your PhD thesis about?",
+      "Tell me about the HROS-TMT ADC design",
+      "How do you study KELT-9 b?",
+      "What are exoplanets?"
+    ];
+
+    const SYSTEM_INSTRUCTION = `You are a helpful, concise, and scientifically accurate AI assistant on Manjunath Bestha's personal academic website.
+You have two roles:
+1. Represent Manjunath Bestha's academic profile accurately (Integrated M.Tech–PhD in Astronomical Instrumentation at IIA Bengaluru; PhD thesis submitted to University of Calcutta, awaiting defense 2026; B.Tech Mechanical Engineering; broadband ADC for HROS–TMT submitted to RASTI; exoplanet transmission spectroscopy of ultra-hot Jupiters like KELT-9 b, WASP-49 b, WASP-121 b, HD 209458 b using HCT HESP/HFOSC and Gemini South GHOST; MO-HRTS simulations; IAO Hanle systematics; ELT fiber positioning; R4 Littrow echelle spectrograph design; Zemax, FreeCAD, OpenSCAD, CalculiX, Python, Astropy, DRAGONS, petitRADTRANS, PyEchelle; 1 published paper, 6 conference proceedings; contact bestha95@gmail.com, research.html, publications.html, cv/cv.pdf).
+2. Freely and accurately answer ANY general question (astronomy, physics, math, coding, or everyday topics) concisely and helpfully.`;
+
+    const KNOWLEDGE_TOPICS = [
+      {
+        id: "adc",
+        keywords: [
+          ["hros", 5], ["tmt", 5], ["adc", 6], ["dispersion corrector", 6], ["broadband", 3],
+          ["rasti", 5], ["prism", 4], ["thirty meter", 5], ["apex", 3], ["refraction", 2],
+          ["optical design", 3], ["lens", 2]
+        ],
+        answer:
+          "Manjunath designed a **broadband Atmospheric Dispersion Corrector (ADC)** for the **High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT)**.\n\n- **Optical Modeling:** Performed sequential ray-tracing and optimization in `Zemax OpticStudio`, tuning lens geometries and prism apex angles to minimize residual atmospheric dispersion across a wide optical bandpass.\n- **Publication:** Manuscript *\"A new broad-band atmospheric dispersion corrector for HROS-TMT\"* submitted to **RAS Techniques and Instruments (RASTI)**.\n\nExplore the full optical design details on research.html#adc-tmt.",
+        followups: ["How do you study KELT-9 b?", "What is your ELT fiber positioning work?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "exoplanets",
+        keywords: [
+          ["kelt-9", 6], ["kelt 9", 6], ["kelt", 5], ["exoplanet", 5], ["ultra-hot", 5],
+          ["jupiter", 4], ["atmosphere", 4], ["transmission spectroscopy", 5], ["fe ii", 5],
+          ["wasp-49", 5], ["wasp-121", 5], ["hd 209458", 5], ["ghost", 4], ["gemini", 3],
+          ["hesp", 4], ["hfosc", 4], ["hct", 4], ["mo-hrts", 5], ["transit", 3]
+        ],
+        answer:
+          "Manjunath studies the atmospheres of transiting exoplanets—particularly **ultra-hot Jupiters** such as **KELT-9 b** (including Fe II atmospheric signatures), **WASP-49 b**, **WASP-121 b**, and **HD 209458 b**—using ground-based low- and high-resolution transmission spectroscopy.\n\n- **Observational Facilities:** Uses the 2 m **Himalayan Chandra Telescope (HCT: HESP & HFOSC)** at IAO Hanle and **Gemini South (GHOST)**.\n- **Simulations:** Develops **Multi-Object High-Resolution Transmission Spectroscopy (MO-HRTS)** simulations to evaluate atmospheric recovery precision.\n\nSee research.html for project highlights.",
+        followups: ["Tell me about observational systematics", "Tell me about the HROS-TMT ADC design", "What are your publications?"]
+      },
+      {
+        id: "systematics",
+        keywords: [
+          ["systematic", 6], ["flexure", 5], ["elevation", 4], ["hanle", 5], ["iao", 4],
+          ["refraction", 4], ["dispersion", 3], ["ground-based", 3], ["variability", 3], ["mots", 5]
+        ],
+        answer:
+          "A core part of Manjunath's observational work focuses on characterizing and mitigating **ground-based transmission spectroscopy systematics**—especially at high-altitude sites like **IAO Hanle**.\n\n- **Key Effects Studied:** Atmospheric dispersion, elevation-dependent effects, instrumental flexure, and atmospheric refraction.\n- **Goal:** Accurately modeling and correcting these sources of variability to improve the precision and reliability of exoplanet atmospheric measurements.\n\nRead more on research.html and publications.html.",
+        followups: ["How do you study KELT-9 b?", "What is your PhD thesis about?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "elt_optomechanics",
+        keywords: [
+          ["elt", 5], ["fiber", 5], ["positioning", 5], ["optomechanic", 5], ["mechanical", 4],
+          ["cad", 4], ["fea", 5], ["calculix", 5], ["freecad", 5], ["openscad", 5],
+          ["techdraw", 4], ["tolerance", 4], ["stress", 3], ["thermal", 3], ["mount", 3]
+        ],
+        answer:
+          "Alongside optical engineering, Manjunath works on **optomechanical design and finite element analysis (FEA)** for next-generation telescopes:\n\n- **ELT Fiber Positioning:** Mechanical concept design of multi-functional fiber positioning systems for **Extremely Large Telescopes (ELTs)**.\n- **CAD & FEA Workflow:** Optomechanical lens cell tolerancing, 3D CAD modeling and TechDraw engineering drawings in `FreeCAD` and `OpenSCAD`, and structural/thermal FEA using `CalculiX`.\n\nView the ELT fiber concept on research.html#elt-fiber.",
+        followups: ["Tell me about echelle spectrograph design", "Tell me about the HROS-TMT ADC design", "What technical tools & software do you use?"]
+      },
+      {
+        id: "echelle",
+        keywords: [
+          ["echelle", 6], ["littrow", 6], ["r4", 5], ["grating", 5], ["collimator", 5],
+          ["triple-pass", 5], ["white-pupil", 5], ["spectrograph", 4], ["pyechelle", 4]
+        ],
+        answer:
+          "Manjunath has extensive experience in **high-resolution echelle spectrograph optical modeling**:\n\n- **Optical Design:** Sequential modeling in `Zemax OpticStudio`, including **R4 echelle gratings in Littrow configuration**, triple-pass collimators, and white-pupil alignment.\n- **End-to-End Simulations:** Uses `PyEchelle` to simulate 2D echelle spectral orders and evaluate instrument performance for exoplanet spectroscopy.\n\nExplore more on research.html.",
+        followups: ["Tell me about the HROS-TMT ADC design", "What technical tools & software do you use?", "What is your PhD thesis about?"]
+      },
+      {
+        id: "tools",
+        keywords: [
+          ["tool", 5], ["software", 5], ["stack", 5], ["python", 5], ["zemax", 4],
+          ["astropy", 5], ["dragons", 5], ["petitradtrans", 5], ["pyechelle", 4],
+          ["latex", 4], ["tikz", 4], ["linux", 4], ["miniforge", 4], ["code", 3], ["program", 3]
+        ],
+        answer:
+          "Manjunath's technical stack bridges optical engineering, mechanical CAD/FEA, and astrophysical data analysis:\n\n- **Optical & Optomechanical:** `Zemax OpticStudio`, `FreeCAD`, `OpenSCAD`, `CalculiX` (FEA)\n- **Scientific Python & Astronomy:** `Astropy`, `Astroplan`, `Astroquery`, `ccdproc`, `astroscrappy`, `NumPy`, `SciPy`, `Matplotlib`, `h5py`, Gemini `DRAGONS`, `petitRADTRANS`, and `PyEchelle`\n- **Documentation & Systems:** `LaTeX`, `TikZ`, Linux (`miniforge3`), and Windows.",
+        followups: ["What is your PhD thesis about?", "Tell me about the HROS-TMT ADC design", "How can I contact Manjunath?"]
+      },
+      {
+        id: "publications",
+        keywords: [
+          ["paper", 5], ["publication", 6], ["journal", 5], ["conference", 5], ["proceeding", 5],
+          ["hors3s", 6], ["owl", 5], ["uc santa cruz", 5], ["icpeh", 5], ["manuscript", 4], ["talk", 3]
+        ],
+        answer:
+          "Manjunath's academic output includes **1 published peer-reviewed journal paper**, **6 conference proceedings**, and **manuscripts in preparation/review** (including the HROS–TMT broadband ADC paper submitted to *RASTI*).\n\n- **Selected Programs & Conferences:** Presented at **HoRS3S** (Spain, 2026), the **OWL Summer Program at UC Santa Cruz** (2025), and **ICPEH** (2024).\n\nBrowse the complete bibliography on publications.html.",
+        followups: ["What is your PhD thesis about?", "How can I contact Manjunath?", "Tell me about the HROS-TMT ADC design"]
+      },
+      {
+        id: "contact",
+        keywords: [
+          ["contact", 6], ["email", 6], ["mail", 5], ["cv", 6], ["resume", 5], ["postdoc", 6],
+          ["collaborat", 5], ["hire", 5], ["position", 4], ["opportunity", 4], ["reach", 4], ["fellowship", 5]
+        ],
+        answer:
+          "Manjunath has submitted his PhD thesis (2026) and is currently awaiting his defense. He is actively open to **postdoctoral fellowships** and **research collaborations** in astronomical instrumentation and exoplanet spectroscopy.\n\n- **Email:** bestha95@gmail.com\n- **Contact Page:** contact.html\n- **Full CV:** cv/cv.pdf",
+        followups: ["What is your PhD thesis about?", "What are your publications?", "What technical tools & software do you use?"]
+      },
+      {
+        id: "thesis",
+        keywords: [
+          ["phd", 5], ["thesis", 6], ["background", 4], ["education", 5], ["about", 3],
+          ["iia", 5], ["calcutta", 5], ["m.tech", 5], ["b.tech", 4], ["who is", 5],
+          ["summary", 4], ["research", 3], ["defense", 4], ["bengaluru", 4]
+        ],
+        answer:
+          "Manjunath Bestha completed the **Integrated M.Tech–PhD program in Astronomical Instrumentation** at the **Indian Institute of Astrophysics (IIA), Bengaluru** (following a B.Tech in Mechanical Engineering) and has submitted his PhD thesis to the **University of Calcutta** (awaiting defense, 2026).\n\nHis thesis bridges **astronomical instrumentation** and **observational exoplanet science**:\n- **Optical & Mechanical Design:** Broadband ADC for HROS–TMT and ELT fiber positioning concepts.\n- **Exoplanet Spectroscopy:** Ground-based transmission spectroscopy of ultra-hot Jupiters like KELT-9 b.\n- **Systematics:** Atmospheric dispersion and flexure studies at IAO Hanle (HCT).\n\nExplore research.html or download cv/cv.pdf for full details.",
+        followups: ["Tell me about the HROS-TMT ADC design", "How do you study KELT-9 b?", "What are your publications?"]
+      }
+    ];
+
+    let messages = [];
+    let isBusy = false;
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function inlineFormat(str) {
+      return str
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\b(bestha95@gmail\.com)\b/g, '<a href="mailto:$1">$1</a>')
+        .replace(/\b(research\.html(?:#[a-z0-9-]+)?)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(publications\.html(?:#[a-z0-9-]+)?)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(contact\.html)\b/gi, '<a href="$1">$1</a>')
+        .replace(/\b(cv\/cv\.pdf)\b/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function formatMarkdown(text) {
+      const safe = escapeHTML(text);
+      const lines = safe.split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${inlineFormat(line.replace(/^[-*]\s+/, ""))}</li>`;
+        } else {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<p>${inlineFormat(line)}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+      if (drawerSendBtn) drawerSendBtn.disabled = busy;
+      if (drawerInput) drawerInput.disabled = busy;
+    }
+
+    function renderDrawer(showTyping) {
+      if (!drawerMessages) return;
+      drawerMessages.innerHTML = "";
+
+      messages.forEach((msg, idx) => {
+        const bubble = document.createElement("div");
+        bubble.className = `ai-msg ${msg.role}`;
+        bubble.innerHTML = msg.role === "user" ? escapeHTML(msg.text) : formatMarkdown(msg.text);
+        drawerMessages.appendChild(bubble);
+
+        const isLastModelMsg = msg.role === "model" && idx === messages.length - 1 && !showTyping;
+        if (isLastModelMsg && Array.isArray(msg.followups) && msg.followups.length > 0) {
+          const followWrap = document.createElement("div");
+          followWrap.className = "ai-followups";
+          msg.followups.forEach((qText) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "ai-followup-chip";
+            chip.textContent = qText;
+            chip.addEventListener("click", () => sendUserMessage(qText));
+            followWrap.appendChild(chip);
+          });
+          drawerMessages.appendChild(followWrap);
+        }
+      });
+
+      if (showTyping) {
+        const typing = document.createElement("div");
+        typing.className = "ai-typing";
+        typing.innerHTML = "<span></span><span></span><span></span>";
+        drawerMessages.appendChild(typing);
+      }
+
+      drawerMessages.scrollTop = drawerMessages.scrollHeight;
+    }
+
+    function isPersonalProfileQuery(query) {
+      const q = query.toLowerCase().trim();
+      const personalTriggers = [
+        /\b(manjunath|bestha|you|your|yours|his|him|he|author|this site|this page)\b/,
+        /\b(hros|tmt|kelt[\s-]?9|hanle|iao|iia|calcutta|bengaluru|mo-hrts|mots|rasti|hors3s|icpeh|hfosc|hesp|wasp[\s-]?49|wasp[\s-]?121|hd\s?209458|petitradtrans|pyechelle)\b/,
+        /\b(phd|thesis|defense|postdoc|fellowship|cv|resume|contact|email|publication|publications|papers|proceedings|software stack|technical stack)\b/
+      ];
+      return personalTriggers.some((rx) => rx.test(q));
+    }
+
+    function queryAcademicKnowledgeEngine(query) {
+      const q = query.toLowerCase().trim();
+
+      if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)\b/.test(q) && q.length < 30) {
+        return {
+          text: "Hello! Ask me about **Manjunath's work** (PhD thesis, HROS–TMT ADC, KELT-9 b) or **any general question** in astronomy, physics, math, or everyday topics.",
+          followups: DEFAULT_FOLLOWUPS.slice(0, 3)
+        };
+      }
+
+      if (/^(what is the (date|time)|what day is it|current (date|time))\b/.test(q)) {
+        const now = new Date();
+        return {
+          text: `It is currently **${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}** on **${now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}**.`,
+          followups: DEFAULT_FOLLOWUPS.slice(0, 2)
+        };
+      }
+
+      if (!isPersonalProfileQuery(q)) {
+        return null;
+      }
+
+      let bestTopic = null;
+      let bestScore = 0;
+
+      for (const topic of KNOWLEDGE_TOPICS) {
+        let score = 0;
+        for (const [kw, weight] of topic.keywords) {
+          if (q.includes(kw)) {
+            score += weight;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestTopic = topic;
+        }
+      }
+
+      if (bestTopic && bestScore >= 4) {
+        return {
+          text: bestTopic.answer,
+          followups: bestTopic.followups
+        };
+      }
+
+      return null;
+    }
+
+    function trySafeMathEval(query) {
+      const cleaned = query
+        .toLowerCase()
+        .replace(/^(what is|calculate|compute|solve|eval|evaluate)\s+/i, "")
+        .replace(/[?=,]/g, "")
+        .replace(/\btimes\b|\bmultiplied by\b/g, "*")
+        .replace(/\bdivided by\b/g, "/")
+        .replace(/\bplus\b/g, "+")
+        .replace(/\bminus\b/g, "-")
+        .replace(/\^/g, "**")
+        .trim();
+
+      if (!/[0-9]/.test(cleaned) || !/[+\-*/()^]|\bsqrt\b/.test(cleaned)) return null;
+      const safeExpr = cleaned
+        .replace(/\bsqrt\(/g, "Math.sqrt(")
+        .replace(/\bpi\b/g, "Math.PI");
+
+      if (!/^[0-9+\-*/().\sMathsqrtPI]+$/.test(safeExpr)) return null;
+
+      try {
+        const result = Function(`"use strict"; return (${safeExpr});`)();
+        if (typeof result === "number" && Number.isFinite(result)) {
+          const formatted = Number.isInteger(result) ? result : Number(result.toFixed(6));
+          return {
+            text: `**Result:** \`${cleaned}\` = **${formatted}**`,
+            followups: ["What is your PhD thesis about?", "How do you study KELT-9 b?"]
+          };
+        }
+      } catch (_) {
+        return null;
+      }
+      return null;
+    }
+
+    async function queryWikipediaGeneral(query) {
+      const cleaned = query
+        .replace(/^(can you |could you |please )?(tell me |explain |define |describe )?(what all are|what all is|what are all|what are the types of|what are|what is|who is|who was|where is|when was|how does|how do|why does|why do|types of|list of)\s+/i, "")
+        .replace(/^(a |an |the )/i, "")
+        .replace(/[?!.]+$/g, "")
+        .trim();
+
+      const searchTerm = cleaned.length >= 2 ? cleaned : query.replace(/[?!.]+$/g, "").trim();
+      if (!searchTerm || searchTerm.length < 2) return null;
+
+      try {
+        const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=3&format=json&origin=*`;
+        const searchRes = await fetch(searchUrl);
+        if (!searchRes.ok) return null;
+        const searchData = await searchRes.json();
+        const hits = searchData?.query?.search || [];
+        if (hits.length === 0) return null;
+
+        const topTitle = hits[0].title;
+        const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle)}`;
+        const summaryRes = await fetch(summaryUrl);
+        if (!summaryRes.ok) return null;
+        const summary = await summaryRes.json();
+        if (!summary.extract) return null;
+
+        const pageLink = summary.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topTitle)}`;
+        const related = hits
+          .slice(1, 3)
+          .map((h) => `What is ${h.title}?`);
+
+        return {
+          text: `**${summary.title}**\n\n${summary.extract}\n\n[Read more on Wikipedia](${pageLink})`,
+          followups: [...related, "What is your PhD thesis about?"].slice(0, 3)
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function callLiveGemini(apiHistory) {
+      if (!GEMINI_PROXY_URL && !RUNTIME_GEMINI_API_KEY) {
+        return null;
+      }
+
+      const endpoint = GEMINI_PROXY_URL
+        ? GEMINI_PROXY_URL
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${RUNTIME_GEMINI_API_KEY}`;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: apiHistory,
+            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) return null;
+        const data = await response.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.reply || null;
+      } catch (_) {
+        clearTimeout(timeoutId);
+        return null;
+      }
+    }
+
+    async function sendUserMessage(rawText) {
+      const text = rawText.trim();
+      if (!text || isBusy) return;
+
+      setBusy(true);
+      if (drawerInput) drawerInput.value = "";
+
+      messages.push({ role: "user", text });
+      renderDrawer(true);
+
+      const apiHistory = messages
+        .slice(1)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+
+      try {
+        let replyText = await callLiveGemini(apiHistory);
+        let followups = DEFAULT_FOLLOWUPS.slice(0, 3);
+
+        if (!replyText) {
+          const academicResult = queryAcademicKnowledgeEngine(text);
+          if (academicResult) {
+            await new Promise((r) => setTimeout(r, 300));
+            replyText = academicResult.text;
+            followups = academicResult.followups;
+          }
+        }
+
+        if (!replyText) {
+          const mathResult = trySafeMathEval(text);
+          if (mathResult) {
+            replyText = mathResult.text;
+            followups = mathResult.followups;
+          }
+        }
+
+        if (!replyText) {
+          const wikiResult = await queryWikipediaGeneral(text);
+          if (wikiResult) {
+            replyText = wikiResult.text;
+            followups = wikiResult.followups;
+          }
+        }
+
+        if (!replyText) {
+          replyText =
+            "I couldn't find an exact summary for that query right now. Try rephrasing with a specific topic (e.g., *\"What is an echelle spectrograph?\"*, *\"25 * 48\"*), or ask me anything about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, or **publications**!";
+          followups = DEFAULT_FOLLOWUPS.slice(0, 3);
+        }
+
+        messages.push({ role: "model", text: replyText, followups });
+      } catch (_) {
+        messages.push({
+          role: "model",
+          text: "I'm ready to help! Ask me about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, or any general astronomy, math, or science topic.",
+          followups: DEFAULT_FOLLOWUPS.slice(0, 3)
+        });
+      } finally {
+        setBusy(false);
+        renderDrawer(false);
+      }
+    }
+
+    function resetChat() {
+      messages = [{ role: "model", text: WELCOME_TEXT, followups: DEFAULT_FOLLOWUPS }];
+      renderDrawer(false);
+    }
+
+    function toggleDrawer(forceOpen) {
+      if (!aiDrawer) return;
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !aiDrawer.classList.contains("open");
+      aiDrawer.classList.toggle("open", shouldOpen);
+      if (shouldOpen && drawerInput) {
+        setTimeout(() => drawerInput.focus(), 180);
+      }
+    }
+
+    if (drawerForm) {
+      drawerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendUserMessage(drawerInput.value);
+      });
+    }
+
+    if (drawerResetBtn) drawerResetBtn.addEventListener("click", resetChat);
+    if (aiFab) aiFab.addEventListener("click", () => toggleDrawer());
+    if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", () => toggleDrawer(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && aiDrawer && aiDrawer.classList.contains("open")) {
+        toggleDrawer(false);
+      }
+    });
+
+    resetChat();
+  })();
+</script>
 
 </body>
 </html>
