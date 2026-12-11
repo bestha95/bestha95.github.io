@@ -549,45 +549,45 @@
       }
     })();
 
-    /* 0B. Moon / No-Moon Theme Toggle (White <-> Dark) */
-    (function initThemeToggle() {
-      const STORAGE_KEY = "manjunath-theme-mode";
-      const btn = document.getElementById("theme-toggle-btn");
+    // /* 0B. Moon / No-Moon Theme Toggle (White <-> Dark) */
+    // (function initThemeToggle() {
+    //   const STORAGE_KEY = "manjunath-theme-mode";
+    //   const btn = document.getElementById("theme-toggle-btn");
 
-      const MOON_ICON =
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    //   const MOON_ICON =
+    //     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
 
-      const NO_MOON_ICON =
-        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><line x1="3" y1="3" x2="21" y2="21"></line></svg>';
+    //   const NO_MOON_ICON =
+    //     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><line x1="3" y1="3" x2="21" y2="21"></line></svg>';
 
-      function applyTheme(mode) {
-        const isDark = mode === "dark";
-        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-        try {
-          localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
-        } catch (_) {}
+    //   function applyTheme(mode) {
+    //     const isDark = mode === "dark";
+    //     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    //     try {
+    //       localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
+    //     } catch (_) {}
 
-        if (btn) {
-          btn.innerHTML = isDark ? NO_MOON_ICON : MOON_ICON;
-          btn.title = isDark ? "Switch to White Theme" : "Switch to Dark Theme";
-          btn.setAttribute("aria-pressed", String(isDark));
-        }
-      }
+    //     if (btn) {
+    //       btn.innerHTML = isDark ? NO_MOON_ICON : MOON_ICON;
+    //       btn.title = isDark ? "Switch to White Theme" : "Switch to Dark Theme";
+    //       btn.setAttribute("aria-pressed", String(isDark));
+    //     }
+    //   }
 
-      let saved = "light";
-      try {
-        saved = localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
-      } catch (_) {}
+    //   let saved = "light";
+    //   try {
+    //     saved = localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+    //   } catch (_) {}
 
-      applyTheme(saved);
+    //   applyTheme(saved);
 
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const current = document.documentElement.getAttribute("data-theme");
-          applyTheme(current === "dark" ? "light" : "dark");
-        });
-      }
-    })();
+    //   if (btn) {
+    //     btn.addEventListener("click", () => {
+    //       const current = document.documentElement.getAttribute("data-theme");
+    //       applyTheme(current === "dark" ? "light" : "dark");
+    //     });
+    //   }
+    // })();
 
     /* 1. Dynamic Thesis Status Ticker (Matched to Nav Width) */
     (function initThesisTicker() {
