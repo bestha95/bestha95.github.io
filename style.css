@@ -1492,3 +1492,64 @@ textarea:focus {
     background: rgba(22, 22, 32, 0.90);
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
 }
+
+/* =========================================================
+   READER-FRIENDLY BACKGROUNDS — ABOUT ME & RESEARCH INTERESTS
+   Scoped to these two homepage sections; all other styling remains unchanged.
+========================================================= */
+body.home-page section#about,
+body.home-page section#research-interests {
+    background:
+        linear-gradient(180deg, rgba(24, 29, 41, 0.98) 0%, rgba(13, 17, 27, 0.98) 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(203, 213, 225, 0.22);
+}
+
+body.home-page section#about .readable-copy,
+body.home-page section#research-interests .section-tagline {
+    color: #e8edf5;
+}
+
+body.home-page section#research-interests .research-interest-card {
+    background: linear-gradient(180deg, #202838 0%, #171e2b 100%);
+    border-color: rgba(203, 213, 225, 0.20);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body.home-page section#research-interests .research-interest-card p {
+    color: #e1e8f0;
+}
+
+/* =========================================================
+   DROPDOWN HOVER STABILITY
+   Adds a small hover grace period and closes the pointer gap.
+   Applies to the homepage navigation and section jump menu.
+========================================================= */
+body.home-page .dropdown-content,
+body.home-page .nav-menu {
+    top: calc(100% + 4px);
+    transition:
+        opacity 0.18s ease 0.10s,
+        transform 0.18s ease 0.10s,
+        visibility 0s linear 0.28s;
+}
+
+body.home-page .dropdown-content::before,
+body.home-page .nav-menu::before {
+    top: -12px;
+    height: 16px;
+}
+
+body.home-page .nav-dropdown:hover > .dropdown-content,
+body.home-page .nav-dropdown:focus-within > .dropdown-content,
+body.home-page .nav-group:hover > .nav-menu,
+body.home-page .nav-group:focus-within > .nav-menu,
+body.home-page .subsection-switcher:hover > .dropdown-content,
+body.home-page .subsection-switcher:focus-within > .dropdown-content {
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s;
+}
