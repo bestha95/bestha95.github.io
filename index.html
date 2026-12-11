@@ -40,55 +40,18 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
-    /*
-      HOME HERO REFINEMENT
-      Keep the existing style.css design, but give the hero enough
-      vertical room to show more of the Hanle photograph.
-    */
-
-    @media (min-width: 769px) {
-      .hero-backdrop {
-        background-size: 100% auto !important;
-        background-position: center top !important;
-        background-repeat: no-repeat !important;
-        background-color: #060608;
-      }
-
-      .hero-top {
-        padding-top: clamp(64px, 9vh, 100px) !important;
-      }
-
-      .hero-avatar {
-        margin-bottom: 22px !important;
-      }
-
-      /*
-        The scroll zone fills the space needed below the navigation.
-        This moves the white content section down and gives the
-        background image more room without stretching it.
-      */
-      .hero-scroll-zone {
-        min-height: auto;
-        padding-top: 24px !important;
-        padding-bottom: 28px !important;
-      }
-    }
-
     @media (max-width: 768px) {
       .hero-backdrop {
+        height: min(76vh, 620px) !important;
         background-size: cover !important;
         background-position: center 45% !important;
-        background-repeat: no-repeat !important;
       }
-
       .hero-top {
-        padding-top: 42px !important;
+        padding-top: 32px !important;
       }
-
       .hero-scroll-zone {
-        min-height: auto;
-        padding-top: 18px !important;
-        padding-bottom: 22px !important;
+        padding-top: 0 !important;
+        padding-bottom: 24px !important;
       }
     }
 
@@ -98,7 +61,6 @@
       transition: opacity 2.6s ease-in-out;
       pointer-events: none;
     }
-
     .bg-credit:hover {
       opacity: 1 !important;
       pointer-events: auto;
@@ -334,17 +296,12 @@
       if (!backdrop || !mainBody) return;
 
       function syncHeroBackdrop() {
-        /*
-          The hero backdrop follows the complete hero stack. The
-          desktop scroll-zone spacing above provides the extra height;
-          the image itself is not enlarged or distorted.
-        */
-        const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
-        const minimumHeight = window.innerWidth <= 768
-          ? Math.round(window.innerHeight * 0.9)
-          : window.innerHeight;
-
-        backdrop.style.height = `${Math.max(heroBottom, minimumHeight)}px`;
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+          backdrop.style.height = `${Math.min(window.innerHeight * 0.76, 620)}px`;
+        } else {
+          backdrop.style.height = `${Math.max(window.innerHeight, mainBody.offsetTop)}px`;
+        }
       }
 
       syncHeroBackdrop();
