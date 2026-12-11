@@ -6,10 +6,11 @@
   <title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 
   <style id="index-dynamics">
     /* =====================================================
-       HOME PAGE LAYOUT & CONTROLS (Base theme lives in style.css)
+       HOME PAGE LAYOUT & CONTROLS (Base theme & responsive widths live in style.css)
     ===================================================== */
 
     /* 1. Desktop Section Spacing + Balanced Nav Position */
@@ -19,13 +20,11 @@
         scroll-padding-top: 96px;
       }
 
-      /* Balanced hero height: brings nav slightly lower while keeping dropdowns inside screen */
+      /* Balanced hero height: keeps nav comfortable while dropdowns stay inside viewport */
       body.home-page header {
-        width: calc(100% - 32px);
-        max-width: none;
         min-height: auto;
         margin: 0 auto;
-        padding: clamp(44px, 8.5vh, 84px) 24px 18px;
+        padding: clamp(44px, 8.5vh, 84px) var(--side-margin) 18px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -59,21 +58,13 @@
         line-height: 1.4;
       }
 
+      /* Uses responsive --section-width from style.css with balanced padding */
       body.home-page section {
-        width: calc(100% - 32px);
-        max-width: none;
         min-height: 0;
         height: auto;
         display: block;
-        padding: 40px clamp(32px, 6vw, 96px);
+        padding: clamp(32px, 4.5vw, 52px) clamp(24px, 5vw, 64px);
         margin: 12vh auto;
-        background:
-          linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.075) 0%,
-            rgba(255, 255, 255, 0.025) 100%
-          ),
-          rgba(14, 16, 24, 0.62);
         scroll-margin-top: 96px;
       }
 
@@ -105,13 +96,6 @@
       z-index: 9999;
     }
 
-    body.home-page section .center-text {
-      max-width: 100%;
-      width: 100%;
-      margin: 0;
-      text-align: left;
-    }
-
     body.home-page section > :last-child {
       margin-bottom: 0;
     }
@@ -134,7 +118,7 @@
       align-items: center;
       gap: 9px;
       text-decoration: none;
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted);
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -195,34 +179,11 @@
 
     /* 3. Current Status Pill — MATCHED TO NAV WIDTH + Slower Silver Shining Shimmer */
     .live-banner {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: var(--nav-width, min(520px, 94vw));
-      max-width: 100%;
-      min-height: 42px;
-      margin: 14px auto 0;
-      padding: 8px 16px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 50px;
-      font-size: 0.81rem;
-      line-height: 1.4;
-      color: #ffffff;
-      text-align: center;
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       cursor: pointer;
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .live-banner:hover {
-      border-color: rgba(255, 255, 255, 0.48);
-      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--border-hover);
     }
 
     .live-banner::after {
@@ -253,20 +214,19 @@
     .pulse-dot {
       width: 8px;
       height: 8px;
-      background-color: #ffffff;
+      background-color: var(--heading);
       border-radius: 50%;
-      box-shadow: 0 0 10px #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
       animation: pulse 5s ease-in-out infinite;
       flex-shrink: 0;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(0.95); opacity: 0.72; }
-      50% { transform: scale(1.32); opacity: 1; box-shadow: 0 0 16px #ffffff, 0 0 6px #ffffff; }
+      50% { transform: scale(1.32); opacity: 1; }
     }
 
     #thesis-ticker-text {
-      color: #ffffff;
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
@@ -275,22 +235,26 @@
       transform: translateY(4px);
     }
 
-    /* 4. Static, Reader-Friendly Typography */
-    .readable-copy {
-      max-width: 74ch;
+    /* 4. Centered, Reader-Friendly Text Window in About Me */
+    body.home-page section#about .readable-copy {
+      width: 100%;
+      max-width: 68ch;
+      margin: 6px auto 0;
+      padding: 4px clamp(4px, 1.5vw, 16px);
+      text-align: left;
     }
 
     .greeting-heading {
       font-size: clamp(1.45rem, 2.2vw, 1.7rem);
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--heading);
       margin: 0 0 18px;
     }
 
     .intro-lead {
       font-size: 1.08rem;
-      color: #f8fafc;
+      color: var(--heading);
       line-height: 1.85;
       font-weight: 400;
     }
@@ -299,21 +263,20 @@
     .thesis-pillar-text {
       font-size: 1.02rem;
       line-height: 1.85;
-      color: #e6edf5;
-      max-width: 74ch;
-      margin: 0 0 16px;
+      color: var(--text);
+      margin: 0 0 18px;
     }
 
     .readable-copy strong {
-      color: #ffffff;
+      color: var(--heading);
       font-weight: 600;
     }
 
     .section-tagline {
       font-size: 1rem;
-      color: #cbd5e1;
-      margin: 0 0 20px;
-      max-width: 70ch;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+      max-width: 68ch;
     }
 
     /* 5. Expandable PhD Thesis Drawer — FIXED TAB & CONTENT SIZES */
@@ -322,7 +285,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     #toggle-thesis-btn {
@@ -344,18 +307,18 @@
     .thesis-drawer.open {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .thesis-drawer-inner {
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
       border-radius: 12px;
     }
 
     .thesis-drawer-content {
-      padding: 22px 26px;
+      padding: 22px 24px;
     }
 
     /* Fixed, equal-width thesis tabs */
@@ -370,7 +333,9 @@
     .thesis-pillar-nav .tab-btn {
       width: 100%;
       min-height: 44px;
-      padding: 10px 14px;
+      padding: 10px 10px;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -380,7 +345,7 @@
     /* Fixed minimum height so box does not shrink/grow across chapters */
     .thesis-pillar-text {
       margin: 0;
-      min-height: 5.6em;
+      min-height: 5.8em;
       transition: opacity 0.38s ease;
     }
 
@@ -396,14 +361,13 @@
       }
 
       .live-banner {
-        width: var(--nav-width, 94vw);
         min-height: 48px;
         font-size: 0.78rem;
         padding: 8px 14px;
       }
     }
 
-    /* 6. Transparent Outer Box for Research Interests + Frosted Floating Cards */
+    /* 6. Transparent Outer Wrapper for Research Interests (Aligned with About Me Width) */
     body.home-page section#research-interests {
       background: transparent;
       border: none;
@@ -411,20 +375,20 @@
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border-radius: 0;
-      padding: 16px clamp(16px, 4vw, 64px) 24px;
+      padding: 12px 0 24px;
     }
 
     body.home-page section#research-interests:hover {
       border-color: transparent;
     }
 
-    body.home-page section#research-interests h2,
-    body.home-page section#research-interests .section-tagline {
+    html[data-theme="observatory"] body.home-page section#research-interests h2,
+    html[data-theme="observatory"] body.home-page section#research-interests .section-tagline {
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
     }
 
-    body.home-page section#research-interests .section-tagline {
-      color: var(--text, #e2e8f0);
+    html[data-theme="observatory"] body.home-page section#research-interests .section-tagline {
+      color: var(--text);
     }
 
     .research-interest-grid {
@@ -437,18 +401,18 @@
     .research-interest-card {
       min-width: 0;
       padding: 28px 26px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border);
       border-radius: 16px;
       background:
         linear-gradient(
           180deg,
-          rgba(255, 255, 255, 0.075) 0%,
-          rgba(255, 255, 255, 0.025) 100%
+          var(--panel-sheen-top) 0%,
+          var(--panel-sheen-bottom) 100%
         ),
-        rgba(14, 16, 24, 0.68);
+        var(--panel);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft);
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -456,23 +420,23 @@
     }
 
     .research-interest-card:hover {
-      border-color: rgba(255, 255, 255, 0.32);
+      border-color: var(--border-hover);
       transform: translateY(-4px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow-hover);
     }
 
     .research-interest-card h3 {
       margin: 0 0 16px;
-      color: #ffffff;
+      color: var(--heading);
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.08rem;
     }
 
     .research-interest-card p {
       margin: 0 0 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.8;
-      color: #e6edf5;
+      color: var(--text);
     }
 
     .research-interest-card .button {
@@ -482,20 +446,20 @@
       align-self: flex-start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .research-interest-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
       }
     }
 
     @media (max-width: 600px) {
       body.home-page section#research-interests {
-        padding: 12px 12px 20px;
+        padding: 8px 0 20px;
       }
 
       .research-interest-card {
-        padding: 22px 18px;
+        padding: 22px 20px;
       }
     }
   </style>
@@ -523,7 +487,7 @@
   </div>
 </header>
 
-<!-- PERSISTENT STICKY NAVIGATION (BALANCED HEIGHT — DROPDOWNS STAY IN VIEWPORT) -->
+<!-- PERSISTENT STICKY NAVIGATION -->
 <nav>
   <div class="nav-dropdown active" tabindex="0">
     <span class="active-sub">About</span>
@@ -587,7 +551,7 @@
 </div>
 
 
-<!-- SECTION 1: STATIC ABOUT ME & PHD THESIS OVERVIEW -->
+<!-- SECTION 1: CENTERED READER-FRIENDLY ABOUT ME & PHD THESIS OVERVIEW -->
 <section id="about">
 
   <div class="section-header-bar">
