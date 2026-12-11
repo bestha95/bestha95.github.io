@@ -1,8 +1,8 @@
 /* =========================================================
    PERSONAL RESEARCH WEBSITE — MANJUNATH BESTHA
    Hanle Observatory Hero + Crisp White / Dark Academic Theme
-   Includes Smooth Image Fade, Moon/No-Moon Theme Support,
-   Responsive Side Margins, and All Subpage Utilities
+   Clean Crisp Hero Edge in White Theme · Smooth Fade in Dark Theme
+   Moon/No-Moon Theme Support, Responsive Side Margins & Subpage Utilities
 ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -148,14 +148,15 @@ img {
 }
 
 /* -------------------------
-3. INDIVIDUAL SUBPAGES: SMOOTH-FADED HANLE HEADER
+3. INDIVIDUAL SUBPAGES: HANLE HEADER
+   Clean crisp edge in White theme; smooth bottom fade in Dark theme
 ------------------------- */
 body:not(.home-page) header {
     position: relative;
     width: 100%;
     max-width: none;
     margin: 0 0 28px;
-    padding: 116px var(--side-margin) 88px;
+    padding: 116px var(--side-margin) 76px;
     text-align: center;
     color: #ffffff;
     background-image:
@@ -171,19 +172,6 @@ body:not(.home-page) header {
     background-repeat: no-repeat;
     border-bottom: none;
     overflow: hidden;
-}
-
-/* Smooth feathered fade into the selected page background (White or Dark) */
-body:not(.home-page) header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 100px;
-    background: linear-gradient(to bottom, transparent 0%, var(--bg-white) 100%);
-    pointer-events: none;
-    z-index: 1;
 }
 
 body:not(.home-page) header h1,
@@ -210,7 +198,7 @@ body:not(.home-page) header p {
 }
 
 /* -------------------------
-4. HOME PAGE: FULL-BLEED 100VH HANLE HERO WITH SMOOTH BOTTOM FADE
+4. HOME PAGE: FULL-BLEED 100VH HANLE HERO
 ------------------------- */
 .hero-backdrop {
     position: absolute;
@@ -232,15 +220,30 @@ body:not(.home-page) header p {
     background-repeat: no-repeat;
 }
 
+/* Crisp clean edge in White theme; smooth feathered fade in Dark theme only */
+body:not(.home-page) header::after,
 .hero-backdrop::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 110px;
-    background: linear-gradient(to bottom, transparent 0%, var(--bg-white) 100%);
+    height: 100px;
+    background: transparent;
     pointer-events: none;
+    z-index: 1;
+}
+
+html[data-theme="dark"] body:not(.home-page) header::after,
+html[data-theme="dark"] .hero-backdrop::after {
+    background: linear-gradient(to bottom, transparent 0%, var(--bg-white) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) body:not(.home-page) header::after,
+    html:not([data-theme="light"]) .hero-backdrop::after {
+        background: linear-gradient(to bottom, transparent 0%, var(--bg-white) 100%);
+    }
 }
 
 .hero-top {
