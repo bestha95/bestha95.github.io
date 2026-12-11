@@ -41,8 +41,7 @@
 
       <style>
     .academic-body {
-      padding-top: 20px !important;
-      margin-top: 0 !important;
+      padding-top: 24px !important;
     }
 
     @media (min-width: 769px) {
@@ -324,16 +323,21 @@
   </footer>
 
   <script>
-                /* 0. Keep About Me Border Fixed & Match Hanle Backdrop Height Seamlessly */
+                /* 0. Move About Me Top Margin to the End of the Window (100vh) */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !mainBody) return;
 
       function syncLayout() {
-        const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
-        const minHeight = window.innerWidth > 768 ? window.innerHeight : 0;
-        backdrop.style.height = `${Math.max(heroBottom, minHeight)}px`;
+        mainBody.style.marginTop = "0px";
+        const vh = window.innerHeight;
+        const naturalBodyTop = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
+
+        if (naturalBodyTop < vh) {
+          mainBody.style.marginTop = `${vh - naturalBodyTop}px`;
+        }
+        backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
       }
 
       syncLayout();
