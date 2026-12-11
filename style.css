@@ -11,16 +11,16 @@
 
 
 /* -------------------------
-2. ROOT VARIABLES (CURRENT OBSERVATORY THEME)
+2. ROOT VARIABLES (OBSERVATORY THEME — SLIGHTLY MORE OPAQUE)
 ------------------------- */
 
 :root {
     --background: #060608;
     --background-soft: #0b0b10;
 
-    /* Translucent glass panels */
-    --panel: rgba(14, 15, 22, 0.68);
-    --panel-light: rgba(22, 24, 34, 0.84);
+    /* Slightly more opaque frosted glass panels */
+    --panel: rgba(14, 15, 22, 0.80);
+    --panel-light: rgba(22, 24, 34, 0.90);
     --panel-solid: #0c0d13;
     --panel-sheen-top: rgba(255, 255, 255, 0.065);
     --panel-sheen-bottom: rgba(255, 255, 255, 0.02);
@@ -49,17 +49,9 @@
     --radius: 14px;
     --radius-sm: 6px;
 
-    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.65);
-    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.85), 0 0 25px rgba(255, 255, 255, 0.08);
+    --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.68);
+    --shadow-hover: 0 24px 48px rgba(0, 0, 0, 0.88), 0 0 25px rgba(255, 255, 255, 0.08);
     --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Hide any legacy multi-theme switcher controls */
-.theme-switcher,
-.nav-theme-sep,
-.nav-theme-group,
-.dropdown-theme-row {
-    display: none !important;
 }
 
 
@@ -94,7 +86,7 @@ body {
 
 
 /* -------------------------
-4. CINEMATIC OBSERVATORY BACKGROUND (FIRST SCROLL)
+4. CINEMATIC BACKGROUND
 ------------------------- */
 
 body::before {
@@ -216,7 +208,7 @@ header img {
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.28);
     padding: 4px;
-    background: rgba(14, 14, 20, 0.72);
+    background: rgba(14, 14, 20, 0.78);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.08);
     transition: var(--transition);
 }
@@ -252,7 +244,7 @@ header p {
     min-height: 42px;
     margin: 14px auto 0;
     padding: 8px 18px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)), rgba(14, 15, 22, 0.80);
     border: 1px solid rgba(255, 255, 255, 0.26);
     border-radius: 50px;
     font-size: 0.82rem;
@@ -280,7 +272,7 @@ nav {
     max-width: 96%;
     margin: 20px auto 42px;
     padding: 8px 14px;
-    background: linear-gradient(180deg, var(--panel-sheen-top), var(--panel-sheen-bottom)), rgba(10, 11, 16, 0.86);
+    background: linear-gradient(180deg, var(--panel-sheen-top), var(--panel-sheen-bottom)), rgba(10, 11, 16, 0.88);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
@@ -515,7 +507,7 @@ nav > a.active,
 
 .subsection-switcher-btn:hover {
     background: #ffffff;
-    color: #000000;
+    color: var(--background);
     border-color: #ffffff;
 }
 
@@ -536,7 +528,7 @@ nav > a.active,
 
 
 /* -------------------------
-11. CENTERED, RESPONSIVE CONTENT SECTIONS
+11. CENTERED, RESPONSIVE CONTENT SECTIONS (SLIGHTLY MORE OPAQUE GLASS)
 ------------------------- */
 
 section {
@@ -601,81 +593,8 @@ section h2::after {
 
 
 /* -------------------------
-11B. SECOND SCROLL (#about): BLACK BACKGROUND WITH WHITE TEXT
+11B. RESEARCH INTERESTS ROWS
 ------------------------- */
-
-html body.home-page section#about {
-    background: #000000 !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-html body.home-page section#about .section-header-bar {
-    border-bottom-color: rgba(255, 255, 255, 0.2);
-}
-
-html body.home-page section#about h2,
-html body.home-page section#about .greeting-heading,
-html body.home-page section#about .intro-lead,
-html body.home-page section#about p,
-html body.home-page section#about strong,
-html body.home-page section#about .thesis-pillar-text {
-    color: #ffffff !important;
-}
-
-html body.home-page section#about .thesis-drawer-inner {
-    background: #0b0b0b !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-}
-
-html body.home-page section#about .button,
-html body.home-page section#about button {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.35);
-}
-
-html body.home-page section#about .button:hover,
-html body.home-page section#about button:hover,
-html body.home-page section#about .tab-btn.active-tab {
-    color: #000000;
-    background: #ffffff;
-    border-color: #ffffff;
-}
-
-
-/* -------------------------
-11C. THIRD SCROLL (#research-interests): WHITE BACKGROUND WITH BLACK TEXT + 3 ROWS
-------------------------- */
-
-html body.home-page section#research-interests {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 1px solid rgba(0, 0, 0, 0.14) !important;
-    border-radius: var(--radius) !important;
-    padding: clamp(32px, 4.5vw, 52px) clamp(24px, 5vw, 64px) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-html body.home-page section#research-interests h2 {
-    color: #000000 !important;
-    border-bottom-color: rgba(0, 0, 0, 0.14) !important;
-    text-shadow: none !important;
-}
-
-html body.home-page section#research-interests h2::after {
-    background: linear-gradient(90deg, #000000, transparent) !important;
-}
-
-html body.home-page section#research-interests .section-tagline {
-    color: #1f2937 !important;
-    text-shadow: none !important;
-}
 
 .research-interest-grid {
     display: grid;
@@ -684,56 +603,42 @@ html body.home-page section#research-interests .section-tagline {
     margin-top: 26px;
 }
 
-html body.home-page section#research-interests .research-interest-card {
-    background: #ffffff !important;
-    color: #000000 !important;
-    border: 1px solid rgba(0, 0, 0, 0.16) !important;
-    border-radius: 14px;
+.research-interest-card {
+    background:
+        linear-gradient(
+            180deg,
+            var(--panel-sheen-top) 0%,
+            var(--panel-sheen-bottom) 100%
+        ),
+        rgba(18, 20, 30, 0.78);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 26px 30px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    box-shadow: var(--shadow-soft);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    transition: var(--transition);
 }
 
-html body.home-page section#research-interests .research-interest-card:hover {
-    border-color: #000000 !important;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12) !important;
+.research-interest-card:hover {
+    border-color: var(--border-hover);
+    background: var(--panel-light);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
 }
 
-html body.home-page section#research-interests .research-interest-card h3 {
+.research-interest-card h3 {
     margin: 0 0 12px;
     font-size: 1.18rem;
-    color: #000000 !important;
+    color: var(--heading);
 }
 
-html body.home-page section#research-interests .research-interest-card p {
+.research-interest-card p {
     max-width: 74ch;
     margin: 0 0 12px;
     line-height: 1.8;
-    color: #111827 !important;
-}
-
-html body.home-page section#research-interests .research-interest-card strong {
-    color: #000000 !important;
-}
-
-html body.home-page section#research-interests .button,
-html body.home-page section#research-interests a.button {
-    color: #000000 !important;
-    background: rgba(0, 0, 0, 0.04) !important;
-    border: 1px solid rgba(0, 0, 0, 0.35) !important;
-    box-shadow: none !important;
-    margin-top: 8px;
-}
-
-html body.home-page section#research-interests .button:hover,
-html body.home-page section#research-interests a.button:hover {
-    color: #ffffff !important;
-    background: #000000 !important;
-    border-color: #000000 !important;
+    color: var(--text);
 }
 
 
@@ -765,7 +670,7 @@ html body.home-page section#research-interests a.button:hover {
 
 
 /* -------------------------
-13. RESEARCH / PUBLICATION CARDS (OTHER PAGES)
+13. RESEARCH / PUBLICATION CARDS
 ------------------------- */
 
 .card,
@@ -775,10 +680,10 @@ html body.home-page section#research-interests a.button:hover {
     background:
         linear-gradient(
             180deg,
-            rgba(255, 255, 255, 0.055) 0%,
-            rgba(255, 255, 255, 0.02) 100%
+            var(--panel-sheen-top) 0%,
+            var(--panel-sheen-bottom) 100%
         ),
-        rgba(18, 20, 30, 0.65);
+        rgba(18, 20, 30, 0.78);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: clamp(22px, 3vw, 30px);
@@ -804,13 +709,7 @@ html body.home-page section#research-interests a.button:hover {
 .research-card:hover,
 .link-card:hover {
     border-color: var(--border-hover);
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.085) 0%,
-            rgba(255, 255, 255, 0.03) 100%
-        ),
-        rgba(24, 26, 38, 0.85);
+    background: var(--panel-light);
     transform: translateY(-4px);
     box-shadow: var(--shadow-hover);
 }
@@ -943,7 +842,7 @@ table {
     width: 100%;
     border-collapse: collapse;
     margin: 24px 0;
-    background: rgba(14, 15, 22, 0.72);
+    background: rgba(14, 15, 22, 0.80);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     overflow: hidden;
@@ -1060,7 +959,7 @@ hr {
 pre {
     overflow-x: auto;
     padding: 22px;
-    background: rgba(10, 11, 16, 0.78);
+    background: rgba(10, 11, 16, 0.85);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
@@ -1086,7 +985,7 @@ code {
     font-size: 11px;
     letter-spacing: 0.5px;
     color: rgba(255, 255, 255, 0.55);
-    background: rgba(10, 11, 16, 0.65);
+    background: rgba(10, 11, 16, 0.72);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     padding: 5px 10px;
@@ -1097,7 +996,7 @@ code {
 
 .bg-credit:hover {
     color: rgba(255, 255, 255, 0.9);
-    background: rgba(14, 15, 22, 0.88);
+    background: rgba(14, 15, 22, 0.90);
     opacity: 1 !important;
     pointer-events: auto;
 }
@@ -1122,7 +1021,7 @@ button.ai-fab {
     gap: 8px;
     padding: 11px 18px;
     border-radius: 999px;
-    background: rgba(14, 15, 22, 0.88);
+    background: rgba(14, 15, 22, 0.90);
     color: var(--heading);
     border: 1px solid var(--border-hover);
     backdrop-filter: blur(14px);
@@ -1160,7 +1059,7 @@ button.ai-fab:hover {
             rgba(255, 255, 255, 0.05) 0%,
             rgba(255, 255, 255, 0.015) 100%
         ),
-        rgba(13, 14, 21, 0.94);
+        rgba(13, 14, 21, 0.95);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     border: 1px solid var(--border-hover);
@@ -1378,7 +1277,7 @@ button.ai-followup-chip:hover {
     gap: 8px;
     padding: 12px 14px;
     border-top: 1px solid var(--border);
-    background: rgba(10, 10, 16, 0.88);
+    background: rgba(10, 10, 16, 0.90);
 }
 
 .ai-input {
@@ -1590,6 +1489,6 @@ input[type="email"]:focus,
 textarea:focus {
     outline: none;
     border-color: #ffffff;
-    background: rgba(22, 22, 32, 0.85);
+    background: rgba(22, 22, 32, 0.90);
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
 }
