@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 
 <html data-theme="observatory" lang="en">
 <head>
@@ -482,20 +483,16 @@
       align-self: flex-start;
     }
 
-  </style>
-
-<style id="site-page-transitions">
-/* Shared cross-page transition; normal links and page content remain unchanged. */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: site-fade-out 150ms ease both; }
-::view-transition-new(root) { animation: site-fade-in 220ms ease both; }
-@keyframes site-fade-out { to { opacity: 0; } }
-@keyframes site-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
-}
+  
+/* Continuous About → Research → Publications → Contact page */
+html { scroll-behavior: smooth; }
+#about, #research-interests, #research-highlights, #publications, #contact,
+#adc-tmt, #hanle-dispersion, #mots-systematics, #kelt9b-feii, #mo-hrts, #elt-fiber,
+#journals, #proceedings, #manuscripts, #connect, #message { scroll-margin-top: 110px; }
+.continuous-section-divider { height: 1px; margin: 42px auto; max-width: 1100px; background: var(--border, rgba(255,255,255,.12)); opacity: .65; }
+.continuous-contact-section { width: 100%; }
 </style>
-<style id="site-smooth-anchor-style">html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }</style></head>
+</head>
 <body class="home-page">
 <!-- SCREEN 1: HERO HEADER -->
 <header id="top">
@@ -512,7 +509,51 @@
 </div>
 </header>
 <!-- PERSISTENT STICKY NAVIGATION -->
-<nav aria-label="Main navigation"><div class="nav-dropdown active" tabindex="0"><span class="active-sub">About</span><div class="dropdown-content"><span class="dropdown-label">On This Page</span><a class="active-sub" href="index.html#about">About Me</a><a href="index.html#research-interests">Research Interests</a></div></div><div class="nav-dropdown"><a href="research.html">Research</a><div class="dropdown-content"><span class="dropdown-label">Research Highlights</span><a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a><a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a><a href="research.html#mots-systematics">Transmission Systematics</a><a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a><a href="research.html#mo-hrts">MO-HRTS Simulations</a><a href="research.html#elt-fiber">ELT Fiber Positioning</a></div></div><div class="nav-dropdown"><a href="publications.html">Publications</a><div class="dropdown-content"><span class="dropdown-label">Publications</span><a href="publications.html#journals">Journal Articles</a><a href="publications.html#proceedings">Conference Proceedings</a><a href="publications.html#manuscripts">Manuscripts in Prep</a></div></div><a href="contact.html">Contact</a><div class="nav-dropdown more-menu"><span>More</span><div class="dropdown-content"><span class="dropdown-label">Explore More</span><a href="thoughts.html">Thoughts</a><a href="achievements.html">Honors &amp; Recognitions</a><a href="gallery.html">Gallery</a><a href="ul.html">Useful Links</a><div class="dropdown-divider"></div><span class="dropdown-label">Quick Navigation</span><a href="cv/cv.pdf" rel="noopener noreferrer" target="_blank">Download Full CV (PDF)</a></div></div></nav>
+<nav>
+<div class="nav-dropdown active" tabindex="0">
+<span class="active-sub">About</span>
+<div class="dropdown-content">
+<span class="dropdown-label">On This Page</span>
+<a class="active-sub" href="#about">About Me</a>
+<a href="#research-interests">Research Interests</a>
+</div>
+</div>
+<div class="nav-dropdown" tabindex="0">
+<a href="#research-highlights">Research</a>
+<div class="dropdown-content">
+<span class="dropdown-label">Research Highlights</span>
+<a href="#adc-tmt">Broadband ADC (HROS–TMT)</a>
+<a href="#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+<a href="#mots-systematics">Transmission Systematics</a>
+<a href="#kelt9b-feii">KELT-9 b Atmosphere</a>
+<a href="#mo-hrts">MO-HRTS Simulations</a>
+<a href="#elt-fiber">ELT Fiber Positioning</a>
+</div>
+</div>
+<div class="nav-dropdown" tabindex="0">
+<a href="#publications">Publications</a>
+<div class="dropdown-content">
+<span class="dropdown-label">Publications</span>
+<a href="#journals">Journal Articles</a>
+<a href="#proceedings">Conference Proceedings</a>
+<a href="#manuscripts">Manuscripts in Prep</a>
+</div>
+</div>
+<div class="nav-dropdown more-menu" tabindex="0">
+<span>More</span>
+<div class="dropdown-content">
+<span class="dropdown-label">Explore More</span>
+<a href="thoughts.html">Thoughts</a>
+<a href="achievements.html">Honors &amp; Recognitions</a>
+<a href="gallery.html">Gallery</a>
+<a href="ul.html">Useful Links</a>
+<div class="dropdown-divider"></div>
+<span class="dropdown-label">Quick Navigation</span>
+<a href="cv/cv.pdf" rel="noopener noreferrer" target="_blank">Download Full CV (PDF)</a>
+<a href="#contact">Get in Touch</a>
+</div>
+</div>
+</nav>
 <!-- OPEN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
 <div class="hero-scroll-zone">
 <a aria-label="Scroll down to About Me" class="scroll-down-link" href="#about">
@@ -627,7 +668,511 @@
 </article>
 </div>
 </section>
-<footer>
+<section class="research-wrapper" id="research-highlights">
+<!-- In-Section Header Bar with Quick Subsection Switcher -->
+<div class="section-header-bar">
+<h2>Selected Doctoral Research</h2>
+<div class="subsection-switcher" tabindex="0">
+<span class="subsection-switcher-btn">Jump to Section ▾</span>
+<div class="dropdown-content">
+<span class="dropdown-label">Research</span>
+<a href="#adc-tmt">1. Broadband ADC (TMT)</a>
+<a href="#hanle-dispersion">2. Hanle Dispersion</a>
+<a href="#mots-systematics">3. MOTS Systematics</a>
+<a href="#kelt9b-feii">4. KELT-9 b Fe II</a>
+<a href="#mo-hrts">5. MO-HRTS Framework</a>
+<a href="#elt-fiber">6. ELT Fiber Positioning</a>
+<div class="dropdown-divider"></div>
+<span class="dropdown-label">Other Pages</span>
+<a href="#about">About (Home)</a>
+<a href="#publications">Publications</a>
+<a href="thoughts.html">Thoughts</a>
+<a href="achievements.html">Honors &amp; Recognitions</a>
+<a href="gallery.html">Gallery</a>
+<a href="ul.html">Useful Links</a>
+<a href="#contact">Get in Touch</a>
+</div>
+</div>
+</div>
+<div class="center-text">
+<p class="small">
+      Selected results from my doctoral research on exoplanet transmission spectroscopy,
+      astronomical instrumentation, and observational systematics.
+    </p>
+</div>
+<!-- 1. HROS-TMT -->
+<div class="research-highlight" id="adc-tmt">
+<div class="figure">
+<img alt="Broadband Atmospheric Dispersion Corrector for HROS-TMT" src="images/tmt.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Broadband Atmospheric Dispersion Corrector for HROS–TMT</h3>
+<p>
+        I designed and optimized a broadband rotational atmospheric dispersion corrector
+        for the multi-object mode of the High-Resolution Optical Spectrograph proposed
+        for the Thirty Meter Telescope.
+      </p>
+<p>
+        The design provides wavelength coverage from 0.31–1.0 µm and maintains residual
+        atmospheric dispersion below 0.25 arcsec over zenith angles from 0° to 60°.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> Atmospheric dispersion can significantly affect
+        precision spectroscopy. This design provides a solution for broadband observations
+        with future extremely large telescopes.
+      </p>
+</div>
+</div>
+<!-- 2. Hanle Dispersion -->
+<div class="research-highlight" id="hanle-dispersion">
+<div class="figure">
+<img alt="Atmospheric dispersion measurements at Hanle" src="images/dispersion.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Direct Measurement of Atmospheric Dispersion at Hanle</h3>
+<p>
+        I carried out direct measurements of atmospheric dispersion at the Hanle observing
+        site using observations obtained with HFOSC on the Himalayan Chandra Telescope.
+      </p>
+<p>
+        The measured atmospheric dispersion agrees with the theoretical atmospheric refraction
+        models to within approximately 20 milliarcseconds when accurate site parameters
+        are used.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> These measurements provide an observational
+        validation of atmospheric-refraction models under the conditions of the Hanle site
+        and are directly relevant for precision spectroscopy and atmospheric dispersion
+        correction.
+      </p>
+</div>
+</div>
+<!-- 3. Systematics -->
+<div class="research-highlight" id="mots-systematics">
+<div class="figure">
+<img alt="Systematics in multi-object transmission spectroscopy" src="images/systematics.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Understanding Systematics in Multi-Object Transmission Spectroscopy</h3>
+<p>
+        Using observations of WASP-33 b and WASP-12 b obtained with HCT-HFOSC,
+        I investigated elevation-dependent systematics affecting low-resolution
+        multi-object transmission spectroscopy.
+      </p>
+<p>
+        The analysis identified instrumental flexure and field-dependent distortions
+        as important sources of systematic error that can affect the recovered
+        transmission spectrum.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> Exoplanet atmospheric signals are extremely
+        small. Understanding how instrumental effects propagate into transmission
+        spectra is essential for distinguishing genuine planetary signals from
+        observational systematics.
+      </p>
+</div>
+</div>
+<!-- 4. KELT-9 b -->
+<div class="research-highlight" id="kelt9b-feii">
+<div class="figure">
+<img alt="Possible Fe II detection in KELT-9 b" src="images/sys.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Evidence of Fe II in the Atmosphere of KELT-9 b</h3>
+<p>
+        I developed and applied a high-resolution transmission spectroscopy analysis
+        pipeline to observations obtained with the Hanle Echelle Spectrograph.
+      </p>
+<p>
+        The analysis of KELT-9 b shows evidence of a possible Fe II atmospheric
+        signal with a signal-to-noise ratio of approximately three.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> KELT-9 b is an ultra-hot Jupiter with an
+        extremely irradiated atmosphere. Detecting ionized species such as Fe II
+        helps probe the composition and physical conditions of its atmosphere.
+      </p>
+</div>
+</div>
+<!-- 5. MO-HRTS -->
+<div class="research-highlight" id="mo-hrts">
+<div class="figure">
+<img alt="Multi-Object High-Resolution Transmission Spectroscopy simulations" src="images/mohrts.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Multi-Object High-Resolution Transmission Spectroscopy</h3>
+<p>
+        I developed a simulation-based framework for Multi-Object High-Resolution
+        Transmission Spectroscopy (MO-HRTS).
+      </p>
+<p>
+        The simulations demonstrate that both broadband transmission spectra and
+        narrow-band high-resolution atmospheric features can be recovered from a
+        single high-resolution dataset.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> This approach provides a possible pathway
+        toward combining the complementary strengths of low- and high-resolution
+        transmission spectroscopy in future multi-object spectroscopic observations.
+      </p>
+</div>
+</div>
+<!-- 6. Fiber Positioning -->
+<div class="research-highlight" id="elt-fiber">
+<div class="figure">
+<img alt="Multi-functional fiber positioning system" src="images/fiber.jpg"/>
+</div>
+<div class="highlight-text">
+<h3>Multi-Functional Fiber Positioning for Extremely Large Telescopes</h3>
+<p>
+        I developed a multi-functional fiber-positioning
+        concept for extremely large telescopes, incorporating target allocation,
+        collision avoidance, and corrective optical elements within a unified system.
+      </p>
+<p>
+        Simulations demonstrated near-complete target allocation efficiency while
+        supporting multiple observing modes.
+      </p>
+<p class="importance">
+<strong>Why it matters:</strong> Efficient fiber positioning is important
+        for future highly multiplexed spectroscopic facilities, where maximizing
+        the number of simultaneously observed targets directly improves scientific
+        efficiency.
+      </p>
+</div>
+</div>
+</section><main class="publications-container" id="publications">
+<!-- In-Section Header Bar with Quick Subsection Switcher -->
+<div class="section-header-bar" style="margin-bottom: 35px;">
+<h2>Overview</h2>
+<div class="subsection-switcher" tabindex="0">
+<span class="subsection-switcher-btn">Jump to Section ▾</span>
+<div class="dropdown-content">
+<span class="dropdown-label">Publication Sections</span>
+<a href="#journals">Journal Articles</a>
+<a href="#proceedings">Conference Proceedings</a>
+<a href="#manuscripts">Manuscripts in Prep</a>
+<div class="dropdown-divider"></div>
+<span class="dropdown-label">Other Pages</span>
+<a href="#about">About (Home)</a>
+<a href="#research-highlights">Research Highlights</a>
+<a href="thoughts.html">Thoughts</a>
+<a href="achievements.html">Honors &amp; Recognitions</a>
+<a href="gallery.html">Gallery</a>
+<a href="ul.html">Useful Links</a>
+<a href="#contact">Get in Touch</a>
+</div>
+</div>
+</div>
+<div class="publications-intro">
+<p>
+      My research publications span exoplanet atmospheric characterization,
+      high- and low-resolution transmission spectroscopy, astronomical
+      instrumentation, atmospheric dispersion correction, and future
+      spectroscopic facilities.
+    </p>
+</div>
+<!-- =========================
+     JOURNAL ARTICLES
+  ========================= -->
+<div class="publication-section" id="journals">
+<h2>Journal Articles</h2>
+<ul class="publication-list">
+<li class="publication-card">
+<em class="publication-title">A New Broadband Atmospheric Dispersion Corrector for HROS–TMT</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>, Sivarani, T., Wehbe, B.,
+          Hasan, A., Chandra, B. P., Divakar, D. K., Unni, A.,
+          Menon, P., Surya, A., Saraf, P., et al. (2025)
+        </span>
+<span class="publication-journal">
+<strong>RAS Techniques and Instruments (RASTI)</strong>
+</span>
+<a class="publication-link" href="https://academic.oup.com/rasti/article/doi/10.1093/rasti/rzaf057/8327618" target="_blank">
+          Read Journal Article →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">A Quiet Host in an Active Planet-Forming Disk: Optical Spectroscopy of WISPIT 2</em>
+<span class="publication-authors">
+          Swastik, C., <span class="my-name">Bestha, M.</span>,
+          Sonith, L. S., Facchini, S., Sivarani, T.,
+          Banyal, R. K., Wahhaj, Z., et al. (2026)
+        </span>
+<span class="publication-journal">
+<strong>A&amp;A Letters</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1051/0004-6361/202661622" target="_blank">
+          Read Journal Article →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">Doppler Shifted Transient Sodium Detection by KECK/HIRES</em>
+<span class="publication-authors">
+          Unni, A., Oza, A. V., Hoeijmakers, H. J.,
+          Seidel, J. V., Sivarani, T., Schmidt, C. A.,
+          Kesseli, A. Y., et al.,
+          <span class="my-name">Bestha, M.</span> (2025)
+        </span>
+<span class="publication-journal">
+<strong>arXiv</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2504.03974" target="_blank">
+          View on arXiv →
+        </a>
+</li>
+</ul>
+</div>
+<!-- =========================
+     CONFERENCE PROCEEDINGS
+  ========================= -->
+<div class="publication-section" id="proceedings">
+<h2>Conference Proceedings &amp; Other Publications</h2>
+<ul class="publication-list">
+<li class="publication-card">
+<em class="publication-title">An Observational Study of Systematics Affecting Low-Resolution Multi-Object Transmission Spectroscopy</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Surya, A., Parvathy, M.,
+          Divakar, D., et al. (2026)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE</strong>
+</span>
+<a class="publication-link" href="https://arxiv.org/abs/2608.06749" target="_blank">
+          View on arXiv →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">An Initial Assessment of the Hanle Echelle Spectrograph for Exoplanet Atmosphere Studies</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Menon, S., Parvathy, M.,
+          Surya, A., Saraf, P., Divakar, D.,
+          Manickavasaham, L. (2025)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1117/12.3064331" target="_blank">
+          Read Publication →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">A Multi-Object Approach for Studying Exoplanet Atmospheres Using High-Resolution Spectrographs</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Dhanush, S. R.,
+          Manickavasaham, L., Parvathy, M.,
+          Divakar, D. K., Surya, A. (2025)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1117/12.3064406" target="_blank">
+          Read Publication →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">Atmospheric Dispersion Measurement at Hanle Site</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>, Sivarani, T.,
+          Unni, A., Parvathy, M., Divakar, D. (2025)
+        </span>
+<span class="publication-journal">
+<strong>Springer / arXiv</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2509.17300" target="_blank">
+          View on arXiv →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">Addressing Wavelength-Correlated Systematics in Exoplanet Transmission Spectroscopy: A 2D Gaussian Process Approach</em>
+<span class="publication-authors">
+          Manickavasaham, L.,
+          <span class="my-name">Bestha, M.</span>,
+          Sivarani, T., Surya, A., Unni, A. (2025)
+        </span>
+<span class="publication-journal">
+<strong>arXiv</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20423" target="_blank">
+          View on arXiv →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">High-Resolution Echelle Spectroscopy for Solar System Planets: A Planet-as-Point-Source Analogy</em>
+<span class="publication-authors">
+          Menon, P., Sivarani, T., Sriram, S.,
+          <span class="my-name">Bestha, M.</span>,
+          Divakar, D. K., Rajaguru, S. P.,
+          Surya, A. (2025)
+        </span>
+<span class="publication-journal">
+<strong>arXiv</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20559" target="_blank">
+          View on arXiv →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">A Multi-Functional Fiber Positioning System for Extremely Large Telescopes</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>,
+          Sivarani, T., Surya, A., Yadav, S.,
+          Unni, A., Parvathy, M., Divakar, D.,
+          Sriram, S., Prakash, A., Hasan, A. (2024)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1117/12.3019098" target="_blank">
+          Read Publication →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">Slitless Spectroscopy Simulations of Milky Way Dwarf Satellite Galaxies Using TMT-WFOS</em>
+<span class="publication-authors">
+          Divakar, D. K., Sivarani, T., Sethuram, R.,
+          Fucik, J., Steidel, C.,
+          <span class="my-name">Bestha, M.</span>,
+          Deshmukh, P. (2024)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE 13099</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1117/12.3019070" target="_blank">
+          Read Publication →
+        </a>
+</li>
+<li class="publication-card">
+<em class="publication-title">Atmospheric Dispersion Corrector for a Multi-Object Spectroscopic Mode of HROS–TMT</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>,
+          Hasan, A., Divakar, D., Surya, A.,
+          Sivarani, T., Sriram, S., Prakash, A.,
+          Parvathy, M., Yadav, S. (2023)
+        </span>
+<span class="publication-journal">
+<strong>Proc. SPIE</strong>
+</span>
+<a class="publication-link" href="https://doi.org/10.1117/12.2677192" target="_blank">
+          Read Publication →
+        </a>
+</li>
+</ul>
+</div>
+<!-- =========================
+     MANUSCRIPTS
+  ========================= -->
+<div class="publication-section" id="manuscripts">
+<h2>Manuscripts in Preparation</h2>
+<ul class="publication-list">
+<li class="publication-card">
+<em class="publication-title">On-Sky Atmospheric Dispersion and Its Impact on Spectrophotometric Systematics with HFOSC-HCT</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>,
+          Unni, A., Sivarani, T.,
+          Parvathy, M., Divakar, D.
+        </span>
+<span class="publication-status">
+          Manuscript in Preparation
+        </span>
+</li>
+<li class="publication-card">
+<em class="publication-title">Probing the Atmosphere of KELT-9 b with High-Resolution Spectroscopy from a 2-m Himalayan Chandra Telescope</em>
+<span class="publication-authors">
+<span class="my-name">Bestha, M.</span>,
+          Unni, A., Sivarani, T.,
+          Surya, A., Parvathy, M.,
+          Divakar, D.
+        </span>
+<span class="publication-status">
+          Manuscript in Preparation
+        </span>
+</li>
+</ul>
+</div>
+<!-- NASA ADS -->
+<div class="ads-box">
+<p>For a complete and up-to-date list of publications:</p>
+<a class="button" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&amp;fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&amp;q=%20author%3A%22Bestha%2CManjunath%22&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" target="_blank">
+      NASA ADS Publication List →
+    </a>
+</div>
+</main><div class="continuous-contact-section" id="contact"><section id="connect">
+<div class="section-header-bar">
+<h2>Direct Channels</h2>
+<div class="subsection-switcher" tabindex="0">
+<span class="subsection-switcher-btn">Jump to Section ▾</span>
+<div class="dropdown-content">
+<span class="dropdown-label">Contact Page</span>
+<a href="#connect">Direct Channels</a>
+<a href="#message">Leave a Message</a>
+<div class="dropdown-divider"></div>
+<span class="dropdown-label">Other Pages</span>
+<a href="#about">About (Home)</a>
+<a href="#research-highlights">Research Highlights</a>
+<a href="#publications">Publications</a>
+<a href="thoughts.html">Thoughts</a>
+<a href="achievements.html">Honors &amp; Recognitions</a>
+<a href="gallery.html">Gallery</a>
+<a href="ul.html">Useful Links</a>
+</div>
+</div>
+</div>
+<p class="center-text" style="margin-bottom: 30px;">
+    You can reach out via email or connect with me through professional academic networks and repositories below.
+  </p>
+<!-- 4-Column Grid for Professional Links -->
+<div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+<!-- Email -->
+<a class="card" href="mailto:bestha95@gmail.com" style="text-align: center; text-decoration: none;">
+<div class="icon-circle">✉</div>
+<h3>Email</h3>
+<p style="font-size: 0.85rem; word-break: break-all;">bestha95@gmail.com</p>
+</a>
+<!-- Google Scholar -->
+<a class="card" href="https://scholar.google.com/citations?hl=en&amp;user=hmMUeOAAAAAJ" style="text-align: center; text-decoration: none;" target="_blank">
+<div class="icon-circle">🎓</div>
+<h3>Google Scholar</h3>
+<p style="font-size: 0.85rem;">Publications &amp; Citations</p>
+</a>
+<!-- LinkedIn -->
+<a class="card" href="https://www.linkedin.com/in/manjunath-bestha/" style="text-align: center; text-decoration: none;" target="_blank">
+<div class="icon-circle">in</div>
+<h3>LinkedIn</h3>
+<p style="font-size: 0.85rem;">Professional Network</p>
+</a>
+<!-- GitHub -->
+<a class="card" href="https://github.com/bestha95" style="text-align: center; text-decoration: none;" target="_blank">
+<div class="icon-circle">git</div>
+<h3>GitHub</h3>
+<p style="font-size: 0.85rem;">Code &amp; Pipelines</p>
+</a>
+</div>
+</section><section id="message">
+<h2>Leave a Message</h2>
+<p>
+    If you’d like to share a thought, ask something regarding my research, or just say hi, feel free
+    to drop a message below 🙂
+  </p>
+<form action="mailto:bestha95@gmail.com" enctype="text/plain" method="post" style="margin-top: 25px;">
+<div style="margin-bottom: 20px;">
+<label for="name" style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;">Your Name</label>
+<input id="name" name="name" placeholder="Enter your full name" required="" style="width: 100%; padding: 14px 18px; background: rgba(5, 12, 24, 0.7); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: inherit; font-size: 0.95rem; transition: var(--transition);" type="text"/>
+</div>
+<div style="margin-bottom: 24px;">
+<label for="msg" style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;">Your Message</label>
+<textarea id="msg" name="message" placeholder="Write your message here..." required="" rows="5" style="width: 100%; padding: 14px 18px; background: rgba(5, 12, 24, 0.7); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: inherit; font-size: 0.95rem; resize: vertical; transition: var(--transition);"></textarea>
+</div>
+<button class="button" type="submit">
+      Send Message ➔
+    </button>
+</form>
+</section></div><div aria-hidden="true" class="lightbox-overlay" id="figure-lightbox">
+<img alt="Enlarged Research Figure" id="lightbox-img" src=""/>
+</div><footer>
 <p>© Manjunath Bestha</p>
 </footer>
 <!-- Background Image Credit (Bottom-Left) -->
@@ -684,25 +1229,7 @@
     let idx = 0;
     const tickerEl = document.getElementById("thesis-ticker");
     const textEl = document.getElementById("thesis-ticker-text");
-    const navEl = document.querySelector("nav");
     if (!tickerEl || !textEl) return;
-
-    function syncStatusWidth() {
-      if (!navEl) return;
-      const navWidth = Math.round(navEl.getBoundingClientRect().width);
-      if (navWidth > 0) {
-        tickerEl.style.width = `${navWidth}px`;
-      }
-    }
-
-    syncStatusWidth();
-    window.addEventListener("resize", syncStatusWidth);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncStatusWidth);
-    }
-    if ("ResizeObserver" in window && navEl) {
-      new ResizeObserver(syncStatusWidth).observe(navEl);
-    }
 
     function advanceTicker() {
       textEl.classList.add("fading");
@@ -1257,81 +1784,109 @@ You have two roles:
 </script>
 <!-- Automatically highlight the navigation item for the section currently in view -->
 <script>
-  (function initScrollAwareNavigation() {
-    const nav = document.querySelector('body.home-page nav');
-    if (!nav) return;
+  // 1. Scroll-Triggered Reveal for Research Highlight Cards
+  document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".research-highlight");
 
-    const items = {
-      about: nav.querySelector('.nav-dropdown:nth-child(1)'),
-      research: nav.querySelector('.nav-dropdown:nth-child(2)'),
-      more: nav.querySelector('.nav-dropdown.more-menu')
-    };
-
-    const aboutLabel = items.about?.querySelector(':scope > span');
-    const researchLink = items.research?.querySelector(':scope > a');
-    const moreLabel = items.more?.querySelector(':scope > span');
-
-    function setActive(name) {
-      Object.entries(items).forEach(([key, item]) => {
-        if (!item) return;
-        item.classList.toggle('active', key === name);
-      });
-
-      if (aboutLabel) aboutLabel.classList.toggle('active-sub', name === 'about');
-      if (researchLink) researchLink.classList.toggle('active', name === 'research');
-      if (moreLabel) moreLabel.classList.toggle('active-sub', name === 'more');
-
-      const aboutLinks = items.about?.querySelectorAll('.dropdown-content a[href^="#"]') || [];
-      aboutLinks.forEach(link => {
-        const isAbout = name === 'about' && link.getAttribute('href') === '#about';
-        const isResearchInterests = name === 'research' && link.getAttribute('href') === '#research-interests';
-        link.classList.toggle('active-sub', isAbout || isResearchInterests);
-      });
-    }
-
-    // The homepage has two content sections; the footer is the final navigation stop.
-    const sectionMap = [
-      { element: document.getElementById('about'), name: 'about' },
-      { element: document.getElementById('research-interests'), name: 'research' },
-      { element: document.querySelector('body.home-page footer'), name: 'more' }
-    ].filter(entry => entry.element);
-
-    setActive('about');
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (!visible.length) return;
-        const current = sectionMap.find(entry => entry.element === visible[0].target);
-        if (current) setActive(current.name);
-      }, {
-        root: null,
-        // Use a narrow central viewport band to avoid rapid switching at section edges.
-        rootMargin: '-42% 0px -42% 0px',
-        threshold: [0, 0.1, 0.25, 0.5]
-      });
-
-      sectionMap.forEach(entry => observer.observe(entry.element));
-    } else {
-      // Fallback for older browsers.
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(() => {
-          const marker = window.innerHeight * 0.5;
-          let current = sectionMap[0];
-          sectionMap.forEach(entry => {
-            if (entry.element.getBoundingClientRect().top <= marker) current = entry;
-          });
-          if (current) setActive(current.name);
-          ticking = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
         });
-      }, { passive: true });
-    }
-  })();
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+
+    // 2. Click-to-Enlarge Figure Lightbox
+    const lightbox = document.getElementById("figure-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const figures = document.querySelectorAll(".research-highlight .figure img");
+
+    figures.forEach((img) => {
+      img.parentElement.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("active")) {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+</script><script>
+(function initScrollAwareNavigation() {
+  const nav = document.querySelector('body.home-page nav');
+  if (!nav) return;
+  const items = {
+    about: nav.querySelector('.nav-dropdown:nth-child(1)'),
+    research: nav.querySelector('.nav-dropdown:nth-child(2)'),
+    publications: nav.querySelector('.nav-dropdown:nth-child(3)'),
+    more: nav.querySelector('.nav-dropdown.more-menu')
+  };
+  function setActive(name) {
+    Object.entries(items).forEach(([key, item]) => {
+      if (item) item.classList.toggle('active', key === name);
+    });
+    const aboutLabel = items.about?.querySelector(':scope > span');
+    const moreLabel = items.more?.querySelector(':scope > span');
+    const researchTop = items.research?.querySelector(':scope > a');
+    const publicationsTop = items.publications?.querySelector(':scope > a');
+    if (aboutLabel) aboutLabel.classList.toggle('active-sub', name === 'about');
+    if (moreLabel) moreLabel.classList.toggle('active-sub', name === 'more');
+    if (researchTop) researchTop.classList.toggle('active', name === 'research');
+    if (publicationsTop) publicationsTop.classList.toggle('active', name === 'publications');
+    nav.querySelectorAll('.dropdown-content a').forEach(link => link.classList.remove('active-sub'));
+    if (name === 'about') nav.querySelector('.nav-dropdown:nth-child(1) a[href="#about"]')?.classList.add('active-sub');
+    if (name === 'research') nav.querySelector('.nav-dropdown:nth-child(2) a[href="#adc-tmt"]')?.classList.add('active-sub');
+    if (name === 'publications') nav.querySelector('.nav-dropdown:nth-child(3) a[href="#journals"]')?.classList.add('active-sub');
+    if (name === 'more') nav.querySelector('.more-menu a[href="#contact"]')?.classList.add('active-sub');
+  }
+  const sections = [
+    { element: document.getElementById('about'), name: 'about' },
+    { element: document.getElementById('research-highlights'), name: 'research' },
+    { element: document.getElementById('publications'), name: 'publications' },
+    { element: document.getElementById('contact'), name: 'more' },
+    { element: document.querySelector('body.home-page footer'), name: 'more' }
+  ].filter(x => x.element);
+  setActive('about');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio);
+      if (!visible.length) return;
+      const match = sections.find(x => x.element === visible[0].target);
+      if (match) setActive(match.name);
+    }, { rootMargin: '-38% 0px -45% 0px', threshold: [0, .1, .25, .5] });
+    sections.forEach(x => observer.observe(x.element));
+  } else {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const marker = window.innerHeight * .48;
+        let current = sections[0];
+        sections.forEach(x => { if (x.element.getBoundingClientRect().top <= marker) current = x; });
+        if (current) setActive(current.name);
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+})();
 </script>
 </body>
 </html>
