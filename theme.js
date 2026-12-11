@@ -89,3 +89,28 @@
     mountNavControls();
   }
 })();
+
+
+(function initVisitCounter() {
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+
+  // Only increment once per browser session so refreshes don't inflate the count
+  const alreadyCounted = sessionStorage.getItem("mb-site-counted");
+  const endpoint = alreadyCounted
+    ? "https://api.counterapi.dev/v1/bestha95-github-io/visits"
+    : "https://api.counterapi.dev/v1/bestha95-github-io/visits/up";
+
+  fetch(endpoint)
+    .then((res) => res.json())
+    .then((data) => {
+      if (typeof data.count !== "number") return;
+      sessionStorage.setItem("mb-site-counted", "1");
+      const span = document.createElement("span");
+      span.style.marginLeft = "8px";
+      span.textContent = `· Visits: ${data.count.toLocaleString()}`;
+      const p = footer.querySelector("p") || footer;
+      p.appendChild(span);
+    })
+    .catch(() => {});
+})();
