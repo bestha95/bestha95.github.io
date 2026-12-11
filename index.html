@@ -39,7 +39,7 @@
   <script src="theme.js"></script>
   <!-- <script src="ai-chat.js" defer></script> -->
 
-    <style>
+  <style>
     .academic-body {
       padding-top: 20px !important;
     }
@@ -320,25 +320,22 @@
   </footer>
 
   <script>
-            /* 0. Push Scroll Arrow Down to the Bottom Edge of the First Screen */
+    /* 0. Keep First Screen Clean (Zero White Box on Front Page) & Start Content on Next Screen */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
-      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-      if (!backdrop || !scrollZone || !mainBody) return;
+      if (!backdrop || !mainBody) return;
 
       function syncLayout() {
-        scrollZone.style.paddingTop = "20px";
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
 
         if (window.innerWidth > 768) {
-          const currentTop = mainBody.getBoundingClientRect().top + window.scrollY;
-          if (currentTop < vh) {
-            scrollZone.style.paddingTop = `${20 + Math.ceil(vh - currentTop)}px`;
+          const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
+          if (naturalBodyTop < vh) {
+            mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
           }
-          const finalTop = mainBody.getBoundingClientRect().top + window.scrollY;
-          backdrop.style.height = `${Math.max(vh, finalTop)}px`;
+          backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
         } else {
           const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
           backdrop.style.height = `${heroBottom}px`;
