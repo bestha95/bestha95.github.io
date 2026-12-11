@@ -12,20 +12,20 @@
        HOME PAGE DYNAMICS ONLY (Base theme lives in style.css)
     ===================================================== */
 
-    /* 1. Desktop Section-to-Section Scroll + Raised Nav + Scroll Indicator */
+    /* 1. Desktop Section-to-Section Scroll + Balanced Nav Position */
     @media (min-width: 769px) {
       html:has(body.home-page) {
         scroll-snap-type: y mandatory;
         scroll-padding-top: 96px;
       }
 
-      /* Compact hero header so <nav> sits higher and dropdowns never clip off-screen */
+      /* Balanced hero height: brings nav slightly lower while keeping dropdowns inside screen */
       body.home-page header {
         width: calc(100% - 32px);
         max-width: none;
         min-height: auto;
         margin: 0 auto;
-        padding: clamp(22px, 4.5vh, 48px) 24px 16px;
+        padding: clamp(44px, 8.5vh, 84px) 24px 18px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -35,29 +35,30 @@
       }
 
       body.home-page header img {
-        width: clamp(118px, 16.5vh, 152px);
-        height: clamp(118px, 16.5vh, 152px);
-        margin-bottom: 16px;
+        width: clamp(132px, 18vh, 162px);
+        height: clamp(132px, 18vh, 162px);
+        margin-bottom: 18px;
       }
 
       body.home-page header h1 {
-        font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+        font-size: clamp(2.2rem, 4.5vw, 3.4rem);
         margin-bottom: 8px;
       }
 
       body.home-page header p {
-        margin: 3px 0;
+        margin: 4px 0;
         line-height: 1.5;
       }
 
-      /* Keep dropdown items crisp and compact so even 6-item menus fit easily on laptops */
+      /* Compact dropdown items so all links fit comfortably inside the viewport */
       body.home-page nav .dropdown-content {
         max-height: calc(100vh - 110px);
         overflow-y: auto;
       }
 
       body.home-page nav .dropdown-content a {
-        padding: 8px 13px;
+        padding: 7px 13px;
+        line-height: 1.4;
       }
 
       body.home-page section {
@@ -66,8 +67,15 @@
         min-height: 0;
         height: auto;
         display: block;
-        padding: 38px clamp(32px, 6vw, 96px);
+        padding: 40px clamp(32px, 6vw, 96px);
         margin: 20vh auto;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.075) 0%,
+            rgba(255, 255, 255, 0.025) 100%
+          ),
+          rgba(14, 16, 24, 0.62);
         scroll-margin-top: 96px;
         scroll-snap-align: center;
         scroll-snap-stop: always;
@@ -101,7 +109,7 @@
     body.home-page nav {
       position: sticky;
       top: 16px;
-      margin: 4px auto 0;
+      margin: 8px auto 0;
       z-index: 9999;
     }
 
@@ -116,14 +124,14 @@
       margin-bottom: 0;
     }
 
-    /* 2. Open Space Below Nav + Circular Scroll-Down Arrow */
+    /* 2. Clearance Space Below Nav + Circular Scroll-Down Arrow */
     .hero-scroll-zone {
-      min-height: clamp(220px, 36vh, 340px);
+      min-height: clamp(185px, 29vh, 280px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: clamp(26px, 4.5vh, 44px);
+      padding-bottom: clamp(24px, 4vh, 40px);
       position: relative;
       z-index: 1;
     }
@@ -155,7 +163,7 @@
     }
 
     .scroll-down-circle svg {
-      animation: scrollArrowFloat 2.8s ease-in-out infinite;
+      animation: scrollArrowFloat 3s ease-in-out infinite;
     }
 
     .scroll-down-label {
@@ -200,7 +208,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin: 12px auto 0;
+      margin: 14px auto 0;
       padding: 7px 18px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
       border: 1px solid rgba(255, 255, 255, 0.26);
@@ -269,51 +277,59 @@
       transform: translateY(4px);
     }
 
-    /* 4. Personal Branding Welcome & Slower Scroll-Triggered Reveal (Shared by About & Research) */
-    .welcome-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--text-muted, #cbd5e1);
-      margin: 0 0 8px;
+    /* 4. Reader-Friendly Typography & Slower Scroll Reveal */
+    .readable-copy {
+      max-width: 74ch;
     }
 
     .greeting-heading {
-      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-size: clamp(1.45rem, 2.2vw, 1.7rem);
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 600;
       color: #ffffff;
-      line-height: 1.3;
-      margin: 0 0 20px;
-      letter-spacing: -0.015em;
+      margin: 0 0 18px;
     }
 
     .intro-lead {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.12rem;
-      color: #ffffff;
+      font-size: 1.08rem;
+      color: #f8fafc;
       line-height: 1.85;
+      font-weight: 400;
+    }
+
+    .readable-copy p,
+    .tab-content p,
+    .thesis-pillar-text {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: #e6edf5;
+      max-width: 74ch;
+    }
+
+    .readable-copy strong,
+    .tab-content strong {
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .section-tagline {
-      font-size: 0.98rem;
-      color: var(--text-muted, #cbd5e1);
+      font-size: 1rem;
+      color: #cbd5e1;
       margin: 0 0 20px;
+      max-width: 70ch;
     }
 
     .para-wrapper {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
       margin-bottom: 0;
       transition:
-        grid-template-rows 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        margin-bottom 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+        grid-template-rows 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-bottom 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .para-wrapper.visible {
@@ -330,7 +346,7 @@
     .para-inner { overflow: hidden; }
     .para-inner p { margin: 0; }
 
-    /* 5. Slower Dynamic PhD Thesis Drawer */
+    /* 5. Calm Expandable PhD Thesis Drawer (Manual Selection — No Auto-Jump) */
     .thesis-actions {
       display: flex;
       align-items: center;
@@ -345,9 +361,9 @@
       opacity: 0;
       margin-top: 0;
       transition:
-        grid-template-rows 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.75s ease,
-        margin-top 0.85s ease;
+        grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.7s ease,
+        margin-top 0.8s ease;
     }
 
     .thesis-drawer.open {
@@ -358,30 +374,28 @@
 
     .thesis-drawer-inner {
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
     }
 
-    .thesis-drawer-content { padding: 20px 24px; }
+    .thesis-drawer-content { padding: 22px 26px; }
 
     .thesis-pillar-nav {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .thesis-pillar-text {
       margin: 0;
-      color: #e2e8f0;
-      font-size: 0.98rem;
-      transition: opacity 0.42s ease;
+      transition: opacity 0.38s ease;
     }
 
     .thesis-pillar-text.fading { opacity: 0; }
 
-    /* 6. Dynamic Research Interests Carousel (Slower Glide & Scroll Reveal) */
+    /* 6. Reader-Friendly Research Interests Slider (Smooth on Interaction — No Moving Line) */
     .research-tabs {
       display: flex;
       justify-content: flex-start;
@@ -406,7 +420,7 @@
     .research-slider-track {
       display: flex;
       width: 100%;
-      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
@@ -416,14 +430,14 @@
       max-width: none;
       min-width: 0;
       margin: 0;
-      padding: 26px 32px;
+      padding: 28px 34px;
       text-align: left;
       box-sizing: border-box;
       opacity: 0.35;
-      transform: scale(0.985);
+      transform: scale(0.99);
       transition:
-        opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tab-content.active-slide {
@@ -431,12 +445,16 @@
       transform: scale(1);
     }
 
+    .tab-content p {
+      margin: 0 0 14px;
+    }
+
     .carousel-counter-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -452,20 +470,6 @@
       border-radius: 50%;
       background: #ffffff;
       opacity: 0.85;
-    }
-
-    .carousel-progress-track {
-      width: 100%;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .carousel-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, rgba(148, 163, 184, 0.65), #ffffff);
-      transition: width 0.12s linear;
     }
 
     .carousel-controls {
@@ -504,7 +508,7 @@
     }
 
     .carousel-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #cbd5e1;
       letter-spacing: 0.03em;
     }
@@ -539,7 +543,7 @@
   </div>
 </header>
 
-<!-- PERSISTENT STICKY NAVIGATION (RAISED SO DROPDOWNS STAY INSIDE VIEWPORT) -->
+<!-- PERSISTENT STICKY NAVIGATION (BALANCED HEIGHT — DROPDOWNS STAY IN VIEWPORT) -->
 <nav>
   <div class="nav-dropdown active" tabindex="0">
     <span class="active-sub">About</span>
@@ -589,7 +593,7 @@
   </div>
 </nav>
 
-<!-- OPEN DROPDOWN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
+<!-- OPEN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
 <div class="hero-scroll-zone">
   <a href="#about" class="scroll-down-link" aria-label="Scroll down to About Me">
     <span class="scroll-down-circle" aria-hidden="true">
@@ -603,7 +607,7 @@
 </div>
 
 
-<!-- SECTION 1: WELCOME, ABOUT ME & DYNAMIC PHD THESIS -->
+<!-- SECTION 1: ABOUT ME & DYNAMIC PHD THESIS -->
 <section id="about">
 
   <div class="section-header-bar">
@@ -627,19 +631,19 @@
     </div>
   </div>
 
-  <div class="center-text">
+  <div class="center-text readable-copy">
 
-    <p class="welcome-eyebrow">Welcome</p>
-    <h3 class="greeting-heading">
-      Building the Optics &amp; Tools That Reveal Distant Worlds.
-    </h3>
+    <p class="greeting-heading">
+      Hi there! 👋
+    </p>
 
     <div class="para-wrapper">
       <div class="para-inner">
         <p class="intro-lead">
-          I am Manjunath Bestha — an astronomer working at the intersection of
-          astronomical instrumentation and exoplanet science, dedicated to
-          decoding planetary atmospheres through ground-based spectroscopy.
+          I'm an astronomer working at the intersection of
+          <strong>astronomical instrumentation</strong> and
+          <strong>exoplanet science</strong>, with a particular interest in
+          studying planetary atmospheres through ground-based spectroscopy.
         </p>
       </div>
     </div>
@@ -647,10 +651,10 @@
     <div class="para-wrapper">
       <div class="para-inner">
         <p>
-          My work spans both sides of the telescope: analyzing ground-based
-          observations to uncover the physical and chemical makeup of distant
-          exoplanets, and engineering next-generation astronomical instruments
-          by combining optical design, optomechanics, and data analysis.
+          In my observational work, I use ground-based telescopes to measure
+          the physical and chemical properties of distant exoplanets. Alongside
+          observations, I design and simulate astronomical instruments—bringing
+          together optical engineering, mechanical design, and data analysis.
         </p>
       </div>
     </div>
@@ -659,9 +663,10 @@
       <div class="para-inner">
         <p>
           I completed the Integrated M.Tech–PhD program in Astronomical
-          Instrumentation at the Indian Institute of Astrophysics (IIA),
-          Bengaluru, and have submitted my PhD thesis to the University of
-          Calcutta. I am currently awaiting my thesis defense.
+          Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
+          Bengaluru, and have submitted my PhD thesis to the
+          <strong>University of Calcutta</strong>. I am currently awaiting my
+          thesis defense.
         </p>
       </div>
     </div>
@@ -678,7 +683,7 @@
       </div>
     </div>
 
-    <!-- Expandable Dynamic Thesis Chapters -->
+    <!-- Expandable Thesis Chapters (Reader-Controlled) -->
     <div class="thesis-drawer" id="thesis-drawer">
       <div class="thesis-drawer-inner">
         <div class="thesis-drawer-content">
@@ -688,7 +693,7 @@
             <button type="button" class="tab-btn" onclick="selectThesisPillar(2)">ELT Fiber Positioning</button>
           </div>
           <p class="thesis-pillar-text" id="thesis-pillar-text">
-            Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across wide optical wavelengths.
+            Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across a wide optical bandpass.
           </p>
         </div>
       </div>
@@ -699,7 +704,7 @@
 </section>
 
 
-<!-- SECTION 2: DYNAMIC RESEARCH INTERESTS (SCROLL-REVEAL + SLOWER CAROUSEL) -->
+<!-- SECTION 2: READER-FRIENDLY RESEARCH INTERESTS (SMOOTH SLIDE ON CLICK — NO MOVING LINE) -->
 <section id="research-interests">
 
   <h2>Research Interests</h2>
@@ -707,14 +712,14 @@
   <div class="para-wrapper">
     <div class="para-inner">
       <p class="section-tagline">
-        From precision telescope optics to high-resolution exoplanet spectroscopy — explore my core research pillars:
+        Select a topic below to explore the three main areas of my research:
       </p>
     </div>
   </div>
 
   <div class="para-wrapper">
     <div class="para-inner">
-      <div id="research-carousel-zone" tabindex="0" aria-label="Research Interests Carousel">
+      <div id="research-carousel-zone" tabindex="0" aria-label="Research Interests">
 
         <!-- Interactive Tab Buttons -->
         <div class="research-tabs" role="tablist">
@@ -731,7 +736,7 @@
           </button>
         </div>
 
-        <!-- Sideways Sliding Viewport -->
+        <!-- Smooth Sideways Sliding Viewport (No Moving Line, No Auto-Jump) -->
         <div class="carousel-shell">
           <div class="research-slider-viewport" id="research-viewport">
             <div class="research-slider-track" id="research-track">
@@ -740,10 +745,19 @@
               <div id="tab-exoplanets" class="tab-content active-slide" role="tabpanel">
                 <div class="carousel-counter-pill"><span class="counter-dot"></span>01 / 03 · Exoplanet Atmospheres</div>
                 <p>
-                  My research focuses on ground-based low- and high-resolution transmission spectroscopy of exoplanet atmospheres, particularly ultra-hot Jupiters such as KELT-9 b and other transiting systems. I use observations from ground-based facilities, including the 2 m Himalayan Chandra Telescope (HCT), to investigate planetary atmospheric properties and to develop observational techniques for precise atmospheric characterization.
+                  I study exoplanet atmospheres using ground-based low- and
+                  high-resolution transmission spectroscopy, with a focus on
+                  ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
+                  other transiting systems.
+                </p>
+                <p>
+                  Using observations from ground-based facilities—including the
+                  2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
+                  characterize planetary atmospheric composition and develop
+                  practical techniques for more precise atmospheric measurements.
                 </p>
 
-                <a href="research.html" class="button" style="margin-top: 12px;">
+                <a href="research.html" class="button" style="margin-top: 8px;">
                   View Research Highlights →
                 </a>
               </div>
@@ -752,15 +766,20 @@
               <div id="tab-instrumentation" class="tab-content" role="tabpanel">
                 <div class="carousel-counter-pill"><span class="counter-dot"></span>02 / 03 · Instrumentation</div>
                 <p>
-                  I specialize in the design and simulation of astronomical instruments.
-                  This includes optical design of broadband Atmospheric Dispersion
-                  Correctors (ADCs) for the High-Resolution Optical Spectrograph on
-                  the Thirty Meter Telescope (HROS-TMT) and mechanical design of
-                  multi-functional fiber positioning systems for extremely large
-                  telescopes.
+                  I design and simulate astronomical instruments for current
+                  and next-generation telescopes, bridging optical ray-tracing
+                  with mechanical concept design.
+                </p>
+                <p>
+                  My work includes the optical design of a broadband
+                  <strong>Atmospheric Dispersion Corrector (ADC)</strong> for
+                  <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the
+                  mechanical concept design of multi-functional
+                  <strong>fiber positioning systems</strong> for extremely
+                  large telescopes.
                 </p>
 
-                <a href="research.html#adc-tmt" class="button" style="margin-top: 12px;">
+                <a href="research.html#adc-tmt" class="button" style="margin-top: 8px;">
                   Explore TMT &amp; Fiber Designs →
                 </a>
               </div>
@@ -769,28 +788,32 @@
               <div id="tab-systematics" class="tab-content" role="tabpanel">
                 <div class="carousel-counter-pill"><span class="counter-dot"></span>03 / 03 · Observational Systematics</div>
                 <p>
-                  I study the observational systematics that affect ground-based exoplanet transmission spectroscopy, focusing on elevation-dependent effects, instrumental flexure, and atmospheric refraction. By characterizing and correcting these sources of variability, I aim to improve the precision and reliability of planetary atmospheric measurements.
+                  Ground-based transmission spectroscopy is sensitive to subtle
+                  instrumental and atmospheric effects that can mimic or mask
+                  real planetary signals.
+                </p>
+                <p>
+                  I investigate <strong>elevation-dependent effects</strong>,
+                  <strong>instrumental flexure</strong>, and
+                  <strong>atmospheric refraction</strong>—characterizing and
+                  correcting these sources of variability to improve the
+                  reliability of atmospheric measurements.
                 </p>
 
-                <a href="publications.html" class="button" style="margin-top: 12px;">
+                <a href="publications.html" class="button" style="margin-top: 8px;">
                   Read Related Papers →
                 </a>
               </div>
 
             </div>
-
-            <!-- Thin Silver-White Progress Bar -->
-            <div class="carousel-progress-track">
-              <div class="carousel-progress-bar" id="carousel-progress-bar"></div>
-            </div>
           </div>
 
-          <!-- Prev / Next Arrow Controls -->
+          <!-- Calm Prev / Next Controls -->
           <div class="carousel-controls">
             <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous research area">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <span class="carousel-meta" id="carousel-meta">01 / 03 · Auto-advancing (hover to pause)</span>
+            <span class="carousel-meta" id="carousel-meta">01 / 03 · Exoplanet Atmospheres</span>
             <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next research area">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
@@ -896,22 +919,22 @@
   })();
 
   /* =====================================================
-     2. SLOWER RESEARCH INTERESTS SIDEWAYS CAROUSEL
+     2. READER-CONTROLLED RESEARCH INTERESTS SLIDER
+        (Smooth glide on click/arrows/swipe — no moving line or auto-jump)
   ===================================================== */
   let currentTabIndex = 0;
   const totalTabs = 3;
-  const slideIntervalMs = 11000;
-  let carouselElapsed = 0;
-  let carouselLastTick = performance.now();
-  let carouselPaused = true;
-  let carouselInView = false;
+  const tabLabels = [
+    "Exoplanet Atmospheres",
+    "Instrumentation",
+    "Observational Systematics"
+  ];
 
   function selectTab(index) {
     currentTabIndex = (index + totalTabs) % totalTabs;
     const track = document.getElementById("research-track");
     const buttons = document.querySelectorAll("#research-interests .tab-btn");
     const slides = document.querySelectorAll("#research-interests .tab-content");
-    const progressBar = document.getElementById("carousel-progress-bar");
     const meta = document.getElementById("carousel-meta");
 
     if (track) {
@@ -929,35 +952,16 @@
       }
     }
 
-    carouselElapsed = 0;
-    if (progressBar) progressBar.style.width = "0%";
     if (meta) {
-      meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${carouselPaused ? "Paused" : "Auto-advancing (hover to pause)"}`;
+      meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${tabLabels[currentTabIndex]}`;
     }
-  }
-
-  function tickCarousel(now) {
-    const dt = now - carouselLastTick;
-    carouselLastTick = now;
-
-    if (!carouselPaused && carouselInView) {
-      carouselElapsed += dt;
-      const pct = Math.min(100, (carouselElapsed / slideIntervalMs) * 100);
-      const progressBar = document.getElementById("carousel-progress-bar");
-      if (progressBar) progressBar.style.width = `${pct}%`;
-
-      if (carouselElapsed >= slideIntervalMs) {
-        selectTab(currentTabIndex + 1);
-      }
-    }
-    requestAnimationFrame(tickCarousel);
   }
 
   /* =====================================================
      3. SLOWER SCROLL-TRIGGERED REVEAL FOR BOTH SECTIONS
   ===================================================== */
   document.addEventListener("DOMContentLoaded", function () {
-    function bindSectionReveal(sectionId, staggerMs, onReveal) {
+    function bindSectionReveal(sectionId, staggerMs) {
       const section = document.getElementById(sectionId);
       if (!section) return;
       const wrappers = section.querySelectorAll(".para-wrapper");
@@ -967,9 +971,8 @@
         if (revealed) return;
         revealed = true;
         wrappers.forEach((w, i) => {
-          setTimeout(() => w.classList.add("visible"), 260 + i * staggerMs);
+          setTimeout(() => w.classList.add("visible"), 220 + i * staggerMs);
         });
-        if (typeof onReveal === "function") onReveal();
       }
 
       if ("IntersectionObserver" in window) {
@@ -987,40 +990,18 @@
       }
     }
 
-    bindSectionReveal("about", 950);
-
-    bindSectionReveal("research-interests", 850, () => {
-      carouselInView = true;
-      carouselPaused = false;
-      carouselLastTick = performance.now();
-      const meta = document.getElementById("carousel-meta");
-      if (meta) {
-        meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · Auto-advancing (hover to pause)`;
-      }
-    });
+    bindSectionReveal("about", 850);
+    bindSectionReveal("research-interests", 750);
 
     const carouselZone = document.getElementById("research-carousel-zone");
     const viewport = document.getElementById("research-viewport");
     const prevBtn = document.getElementById("carousel-prev");
     const nextBtn = document.getElementById("carousel-next");
-    const meta = document.getElementById("carousel-meta");
-
-    const setPaused = (paused) => {
-      carouselPaused = paused;
-      if (!paused) carouselLastTick = performance.now();
-      if (meta) {
-        meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${paused ? "Paused" : "Auto-advancing (hover to pause)"}`;
-      }
-    };
 
     if (prevBtn) prevBtn.addEventListener("click", () => selectTab(currentTabIndex - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => selectTab(currentTabIndex + 1));
 
     if (carouselZone) {
-      carouselZone.addEventListener("mouseenter", () => setPaused(true));
-      carouselZone.addEventListener("mouseleave", () => setPaused(false));
-      carouselZone.addEventListener("focusin", () => setPaused(true));
-      carouselZone.addEventListener("focusout", () => setPaused(false));
       carouselZone.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
@@ -1036,7 +1017,6 @@
       let touchStartX = 0;
       viewport.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].screenX;
-        setPaused(true);
       }, { passive: true });
 
       viewport.addEventListener("touchend", (e) => {
@@ -1044,28 +1024,23 @@
         if (Math.abs(diff) > 45) {
           selectTab(diff < 0 ? currentTabIndex + 1 : currentTabIndex - 1);
         }
-        setPaused(false);
       }, { passive: true });
     }
 
     selectTab(0);
-    requestAnimationFrame(tickCarousel);
   });
 
   /* =====================================================
-     4. SLOWER DYNAMIC PHD THESIS DRAWER & CHAPTER SWITCHER
+     4. READER-CONTROLLED PHD THESIS DRAWER & CHAPTERS
   ===================================================== */
   const THESIS_PILLARS = [
-    "Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across wide optical wavelengths.",
+    "Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across a wide optical bandpass.",
     "Conducted ground-based transmission spectroscopy of ultra-hot Jupiters (including KELT-9 b) with the 2 m Himalayan Chandra Telescope (HCT), while calibrating elevation-dependent atmospheric dispersion and instrumental flexure at IAO Hanle.",
     "Developed mechanical concept designs and collision-avoidance target-assignment workflows for multi-functional fiber positioning systems tailored to next-generation Extremely Large Telescopes (ELTs)."
   ];
 
-  let activePillar = 0;
-  let thesisCycleTimer = null;
-
-  function selectThesisPillar(index, userTriggered = true) {
-    activePillar = index % THESIS_PILLARS.length;
+  function selectThesisPillar(index) {
+    const activePillar = index % THESIS_PILLARS.length;
     const btns = document.querySelectorAll(".thesis-pillar-nav .tab-btn");
     const textEl = document.getElementById("thesis-pillar-text");
 
@@ -1075,12 +1050,7 @@
       setTimeout(() => {
         textEl.textContent = THESIS_PILLARS[activePillar];
         textEl.classList.remove("fading");
-      }, 420);
-    }
-
-    if (userTriggered && thesisCycleTimer) {
-      clearInterval(thesisCycleTimer);
-      thesisCycleTimer = setInterval(() => selectThesisPillar(activePillar + 1, false), 9500);
+      }, 360);
     }
   }
 
@@ -1093,13 +1063,6 @@
       const isOpen = drawer.classList.toggle("open");
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
       toggleBtn.textContent = isOpen ? "Hide Thesis Overview ▴" : "About My PhD Thesis ▾";
-
-      if (isOpen) {
-        thesisCycleTimer = setInterval(() => selectThesisPillar(activePillar + 1, false), 9500);
-      } else if (thesisCycleTimer) {
-        clearInterval(thesisCycleTimer);
-        thesisCycleTimer = null;
-      }
     });
   })();
 
