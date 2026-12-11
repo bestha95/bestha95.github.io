@@ -12,11 +12,11 @@
        HOME PAGE DYNAMICS ONLY (All base styles live in style.css)
     ===================================================== */
 
-    /* 1. Desktop Section-to-Section Scroll Snap + Sticky Nav */
+    /* 1. Desktop Section-to-Section Scroll + Content-Sized Boxes with Background Gaps */
     @media (min-width: 769px) {
       html:has(body.home-page) {
         scroll-snap-type: y mandatory;
-        scroll-padding-top: 0;
+        scroll-padding-top: 96px;
       }
 
       body.home-page header {
@@ -34,18 +34,40 @@
       }
 
       body.home-page section {
-        min-height: calc(100vh - 24px);
-        margin: 12px auto;
-        padding-top: 92px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        scroll-snap-align: start;
+        width: calc(100% - 32px);
+        max-width: none;
+        min-height: 0;
+        height: auto;
+        display: block;
+        padding: 36px clamp(32px, 6vw, 96px);
+        margin: 20vh auto;
+        scroll-margin-top: 96px;
+        scroll-snap-align: center;
         scroll-snap-stop: always;
+      }
+
+      body.home-page section#about {
+        margin-top: 12vh;
+        margin-bottom: 22vh;
+      }
+
+      body.home-page section#research-interests {
+        margin-top: 22vh;
+        margin-bottom: 18vh;
       }
 
       body.home-page footer {
         scroll-snap-align: end;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body.home-page section {
+        min-height: 0;
+        height: auto;
+        display: block;
+        padding: 28px 20px;
+        margin: 72px auto;
       }
     }
 
@@ -58,6 +80,11 @@
       width: 100%;
       margin: 0;
       text-align: left;
+    }
+
+    body.home-page section > :last-child,
+    body.home-page .tab-panel > :last-child {
+      margin-bottom: 0;
     }
 
     /* 2. Current Status Pill with Silver Shining Shimmer Sweep */
@@ -140,7 +167,7 @@
       font-size: 1.55rem;
       font-family: 'Space Grotesk', sans-serif;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .intro-lead {
@@ -195,7 +222,7 @@
     .thesis-drawer.open {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .thesis-drawer-inner {
@@ -228,12 +255,12 @@
       justify-content: flex-start;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .tab-panel {
       display: none;
-      padding: 26px 28px;
+      padding: 24px 28px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
@@ -316,7 +343,7 @@
 </nav>
 
 
-<!-- SCREEN 2: ABOUT ME & DYNAMIC PHD THESIS -->
+<!-- SECTION 1: ABOUT ME & DYNAMIC PHD THESIS -->
 <section id="about">
 
   <div class="section-header-bar">
@@ -409,7 +436,7 @@
 </section>
 
 
-<!-- SCREEN 3: RESEARCH INTERESTS (STATIC) -->
+<!-- SECTION 2: RESEARCH INTERESTS -->
 <section id="research-interests">
 
   <h2>Research Interests</h2>
@@ -634,7 +661,7 @@
   })();
 
   /* =====================================================
-     4. STATIC RESEARCH INTERESTS TABS
+     4. RESEARCH INTERESTS TABS
   ===================================================== */
   function selectTab(index) {
     const buttons = document.querySelectorAll("#research-interests .tab-btn");
