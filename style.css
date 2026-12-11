@@ -44,7 +44,8 @@
     --content-width: 1080px;
     --side-margin: clamp(16px, 6vw, 84px);
     --section-width: min(calc(100% - (var(--side-margin) * 2)), var(--content-width));
-    --nav-width: min(520px, 94vw);
+    --nav-width: min(600px, 94vw);
+    --status-width: min(520px, 94vw);
 
     --radius: 14px;
     --radius-sm: 6px;
@@ -239,7 +240,7 @@ header p {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: var(--nav-width);
+    width: var(--status-width);
     max-width: 100%;
     min-height: 42px;
     margin: 14px auto 0;
@@ -1335,6 +1336,7 @@ button.ai-send-btn:disabled {
 @media (max-width: 768px) {
     :root {
         --nav-width: 94vw;
+        --status-width: 94vw;
         --side-margin: 14px;
     }
 
@@ -1379,7 +1381,7 @@ button.ai-send-btn:disabled {
     }
 
     .live-banner {
-        width: var(--nav-width);
+        width: var(--status-width);
         font-size: 0.78rem;
         padding: 8px 14px;
     }
