@@ -40,6 +40,21 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
+    @media (max-width: 768px) {
+      .hero-backdrop {
+        height: min(76vh, 620px) !important;
+        background-size: cover !important;
+        background-position: center 45% !important;
+      }
+      .hero-top {
+        padding-top: 32px !important;
+      }
+      .hero-scroll-zone {
+        padding-top: 0 !important;
+        padding-bottom: 24px !important;
+      }
+    }
+
     /* Slow fade/shade on Mr. Dorje's photo credit after page load */
     .bg-credit.dorje-fade {
       opacity: 0;
@@ -55,7 +70,7 @@
 
 <body class="home-page">
 
-  <!-- SCREEN 1 BACKDROP: FULL-BLEED 100VH HANLE IMAGE + CREDIT -->
+  <!-- SCREEN 1 BACKDROP: FULL-BLEED HANLE IMAGE + CREDIT -->
   <div class="hero-backdrop" id="hero-backdrop">
     <div class="bg-credit" id="dorje-credit">
       Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
@@ -144,7 +159,7 @@
     ></button>
   </nav>
 
-  <!-- CIRCULAR SCROLL-DOWN ARROW AT THE BOTTOM EDGE OF THE HERO IMAGE -->
+  <!-- CIRCULAR SCROLL-DOWN ARROW -->
   <div class="hero-scroll-zone" id="hero-scroll-zone">
     <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
       <span class="scroll-down-circle" aria-hidden="true">
@@ -274,31 +289,26 @@
   </footer>
 
   <script>
-    /* 0. Lock Full-Bleed Hanle Hero to 100% Viewport & Pin Scroll Arrow to Bottom Edge of Hero */
+    /* 0. Size Hanle Hero Backdrop Cleanly Across Desktop & Mobile */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
-      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-      if (!backdrop || !scrollZone || !mainBody) return;
+      if (!backdrop || !mainBody) return;
 
-      function syncHeroToViewport() {
-        scrollZone.style.paddingTop = "0px";
-        scrollZone.style.paddingBottom = "22px";
-
-        const vh = window.innerHeight;
-        const bodyTop = mainBody.offsetTop;
-
-        if (bodyTop < vh) {
-          scrollZone.style.paddingTop = `${vh - bodyTop}px`;
+      function syncHeroBackdrop() {
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+          backdrop.style.height = `${Math.min(window.innerHeight * 0.76, 620)}px`;
+        } else {
+          backdrop.style.height = `${Math.max(window.innerHeight, mainBody.offsetTop)}px`;
         }
-        backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
       }
 
-      syncHeroToViewport();
-      window.addEventListener("load", syncHeroToViewport);
-      window.addEventListener("resize", syncHeroToViewport);
+      syncHeroBackdrop();
+      window.addEventListener("load", syncHeroBackdrop);
+      window.addEventListener("resize", syncHeroBackdrop);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeroToViewport);
+        document.fonts.ready.then(syncHeroBackdrop);
       }
     })();
 
