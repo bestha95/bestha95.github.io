@@ -1340,5 +1340,85 @@ You have two roles:
   })();
 </script>
 
+
+<!-- Automatically highlight the navigation item for the section currently in view -->
+<script>
+  (function initScrollAwareNavigation() {
+    const nav = document.querySelector('body.home-page nav');
+    if (!nav) return;
+
+    const items = {
+      about: nav.querySelector('.nav-dropdown:nth-child(1)'),
+      research: nav.querySelector('.nav-dropdown:nth-child(2)'),
+      more: nav.querySelector('.nav-dropdown.more-menu')
+    };
+
+    const aboutLabel = items.about?.querySelector(':scope > span');
+    const researchLink = items.research?.querySelector(':scope > a');
+    const moreLabel = items.more?.querySelector(':scope > span');
+
+    function setActive(name) {
+      Object.entries(items).forEach(([key, item]) => {
+        if (!item) return;
+        item.classList.toggle('active', key === name);
+      });
+
+      if (aboutLabel) aboutLabel.classList.toggle('active-sub', name === 'about');
+      if (researchLink) researchLink.classList.toggle('active', name === 'research');
+      if (moreLabel) moreLabel.classList.toggle('active-sub', name === 'more');
+
+      const aboutLinks = items.about?.querySelectorAll('.dropdown-content a[href^="#"]') || [];
+      aboutLinks.forEach(link => {
+        const isAbout = name === 'about' && link.getAttribute('href') === '#about';
+        const isResearchInterests = name === 'research' && link.getAttribute('href') === '#research-interests';
+        link.classList.toggle('active-sub', isAbout || isResearchInterests);
+      });
+    }
+
+    // The homepage has two content sections; the footer is the final navigation stop.
+    const sectionMap = [
+      { element: document.getElementById('about'), name: 'about' },
+      { element: document.getElementById('research-interests'), name: 'research' },
+      { element: document.querySelector('body.home-page footer'), name: 'more' }
+    ].filter(entry => entry.element);
+
+    setActive('about');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+        const current = sectionMap.find(entry => entry.element === visible[0].target);
+        if (current) setActive(current.name);
+      }, {
+        root: null,
+        // Use a narrow central viewport band to avoid rapid switching at section edges.
+        rootMargin: '-42% 0px -42% 0px',
+        threshold: [0, 0.1, 0.25, 0.5]
+      });
+
+      sectionMap.forEach(entry => observer.observe(entry.element));
+    } else {
+      // Fallback for older browsers.
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const marker = window.innerHeight * 0.5;
+          let current = sectionMap[0];
+          sectionMap.forEach(entry => {
+            if (entry.element.getBoundingClientRect().top <= marker) current = entry;
+          });
+          if (current) setActive(current.name);
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  })();
+</script>
+
 </body>
 </html>
