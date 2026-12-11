@@ -2229,11 +2229,11 @@ html body form textarea:focus {
 }
 @media (max-width: 768px) {
     .hero-backdrop {
-        background-size: auto 100%;
-        background-position: center bottom;
+        background-size: cover;
+        background-position: center 45%;
     }
     body:not(.home-page) header {
-        background-size: auto 100%;
-        background-position: center bottom;
+        background-size: cover;
+        background-position: center 40%;
     }
 }
