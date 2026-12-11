@@ -40,16 +40,14 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
-    /* Clean spacing where white content starts right below the scroll arrow */
     .academic-body {
-      margin-top: 0 !important;
-      padding-top: 16px !important;
+      padding-top: 20px !important;
     }
 
     @media (min-width: 769px) {
       .hero-backdrop {
         background-size: cover !important;
-        background-position: center 40% !important;
+        background-position: center 42% !important;
         background-repeat: no-repeat !important;
         background-color: #060608;
       }
@@ -77,13 +75,13 @@
       }
 
       .hero-top {
-        padding-top: 42px !important;
+        padding-top: 38px !important;
       }
 
       .hero-scroll-zone {
-        min-height: 135px;
-        padding-top: 12px !important;
-        padding-bottom: 24px !important;
+        min-height: auto;
+        padding-top: 16px !important;
+        padding-bottom: 20px !important;
       }
     }
 
@@ -322,24 +320,33 @@
   </footer>
 
   <script>
-    /* 0. Match Hanle Backdrop Height to Hero Stack Without Extra White Space */
-    (function initHeroBackdrop() {
+    /* 0. Keep First Screen Clean (Zero White Box on Front Page) & Start Content on Next Screen */
+    (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !mainBody) return;
 
-      function syncBackdrop() {
+      function syncLayout() {
         mainBody.style.marginTop = "0px";
-        const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
-        const minHeight = window.innerWidth > 768 ? window.innerHeight : 0;
-        backdrop.style.height = `${Math.max(heroBottom, minHeight)}px`;
+        const vh = window.innerHeight;
+
+        if (window.innerWidth > 768) {
+          const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
+          if (naturalBodyTop < vh) {
+            mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
+          }
+          backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
+        } else {
+          const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
+          backdrop.style.height = `${heroBottom}px`;
+        }
       }
 
-      syncBackdrop();
-      window.addEventListener("load", syncBackdrop);
-      window.addEventListener("resize", syncBackdrop);
+      syncLayout();
+      window.addEventListener("load", syncLayout);
+      window.addEventListener("resize", syncLayout);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncBackdrop);
+        document.fonts.ready.then(syncLayout);
       }
     })();
 
