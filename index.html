@@ -46,32 +46,6 @@
       vertical room to show more of the Hanle photograph.
     */
 
-    /* Place the scroll control directly across the hero/content boundary. */
-    .hero-scroll-zone {
-      position: absolute !important;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 !important;
-      padding: 0 !important;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
-    .hero-scroll-zone .scroll-down-link {
-      align-items: center;
-      pointer-events: auto;
-    }
-
-    /* The label sits just inside the light content section. */
-    .hero-scroll-zone .scroll-down-label {
-      color: #475569;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
-    }
-
     @media (min-width: 769px) {
       .hero-backdrop {
         background-size: 100% auto !important;
@@ -94,9 +68,9 @@
         background image more room without stretching it.
       */
       .hero-scroll-zone {
-        min-height: clamp(180px, calc(66.67vw - 560px), 620px);
-        padding-top: 28px !important;
-        padding-bottom: 36px !important;
+        min-height: auto;
+        padding-top: 24px !important;
+        padding-bottom: 28px !important;
       }
     }
 
@@ -112,9 +86,9 @@
       }
 
       .hero-scroll-zone {
-        min-height: 135px;
-        padding-top: 12px !important;
-        padding-bottom: 24px !important;
+        min-height: auto;
+        padding-top: 18px !important;
+        padding-bottom: 22px !important;
       }
     }
 
@@ -371,12 +345,6 @@
           : window.innerHeight;
 
         backdrop.style.height = `${Math.max(heroBottom, minimumHeight)}px`;
-
-        /* Center the circular arrow on the exact boundary before About begins. */
-        const scrollZone = document.getElementById("hero-scroll-zone");
-        if (scrollZone) {
-          scrollZone.style.top = `${heroBottom}px`;
-        }
       }
 
       syncHeroBackdrop();
