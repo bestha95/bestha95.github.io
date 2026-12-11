@@ -446,7 +446,7 @@
       align-self: flex-start;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 960px) {
       .research-interest-grid {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -462,6 +462,28 @@
         padding: 22px 20px;
       }
     }
+  
+
+    /* Accent-coloured actions: About Me and Research Interests only */
+    body.home-page section#about .thesis-actions > button,
+    body.home-page section#about .thesis-actions > a.button,
+    body.home-page section#research-interests .research-interest-card > a.button {
+      color: #f0fdfa;
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      border: 1px solid rgba(103, 232, 249, 0.55);
+      box-shadow: 0 6px 18px rgba(8, 145, 178, 0.22);
+    }
+
+    body.home-page section#about .thesis-actions > button:hover,
+    body.home-page section#about .thesis-actions > a.button:hover,
+    body.home-page section#research-interests .research-interest-card > a.button:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+      border-color: rgba(125, 211, 252, 0.9);
+      box-shadow: 0 9px 25px rgba(14, 165, 233, 0.32);
+      transform: translateY(-2px);
+    }
+
   </style>
 </head>
 
