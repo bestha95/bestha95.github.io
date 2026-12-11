@@ -1,105 +1,72 @@
 /* =========================================================
-   UNIVERSAL APPROACHABLE AI ASSISTANT (ALL PAGES)
-   Features:
-   - File Attachments (Click, Drag & Drop, or Paste Images/Code/Text/CSV/PDF)
-   - Auto-Resizing Multi-line Input (Enter to Send, Shift+Enter for Newline)
-   - 3-Tier Engine: Live Gemini API/Proxy -> Local File/Math/Code/Profile -> Wikipedia
-   - Self-Contained Adaptive Styles (Works in both White & Dark Themes)
+   UNIVERSAL FREE AI ASSISTANT (ALL PAGES — ZERO API KEY / ZERO SETUP)
+   - Free Live AI via Pollinations.ai (CORS-enabled, no key or ID needed)
+   - Full File Attachments: PDFs (auto-extracted via PDF.js), Images (Vision),
+     Code/Text/CSV/LaTeX files via Click 📎, Drag & Drop, or Clipboard Paste
+   - Smart Fallbacks: Scientific Math Evaluator, Academic Profile, Wikipedia
 ========================================================= */
 (function () {
   if (window.__manjunathAIMounted) return;
   window.__manjunathAIMounted = true;
 
-  // Optional: set your Cloudflare Worker / backend proxy URL for live Gemini 2.5 Flash
-  const GEMINI_PROXY_URL = "";
-  const RUNTIME_GEMINI_API_KEY = "";
+  const POLLINATIONS_OPENAI_URL = "https://text.pollinations.ai/openai";
+  const POLLINATIONS_GET_URL = "https://text.pollinations.ai/";
+  const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  const PDFJS_WORKER_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-  const MAX_FILE_SIZE_MB = 5;
+  const MAX_FILE_SIZE_MB = 8;
   const MAX_ATTACHMENTS = 3;
 
   const WELCOME_TEXT =
-    "Hey there! 👋 I'm **Manjunath's AI Assistant**—think of me as your friendly guide to his research and a handy study companion.\n\nYou can ask about his **PhD thesis** (HROS–TMT ADC, KELT-9 b, ELT fiber positioning), **solve math**, request **Python/LaTeX code**, or even **attach a file or screenshot** using the 📎 button below!";
+    "Hey there! 👋 I'm **Manjunath's AI Assistant**—ready to help with his **PhD research**, **coding**, **math**, or **reviewing your files**.\n\nClick the **📎 paperclip** below (or drag & drop / paste) to attach PDFs, code, or screenshots, or just ask me anything!";
 
   const DEFAULT_FOLLOWUPS = [
-    "Tell me about your PhD thesis",
-    "Show Python code for a transit light curve",
+    "Tell me about Manjunath's PhD thesis",
+    "Write Python code to plot a transit light curve",
     "Solve 2^10 + sqrt(625)",
     "How can I contact Manjunath?"
   ];
 
   const SYSTEM_INSTRUCTION = `You are a warm, approachable, and scientifically accurate AI assistant on Manjunath Bestha's personal academic website.
-1. Represent Manjunath Bestha's academic profile accurately (Integrated M.Tech–PhD in Astronomical Instrumentation at IIA Bengaluru; PhD thesis submitted to University of Calcutta, awaiting defense 2026; B.Tech Mechanical Engineering; broadband ADC for HROS–TMT published in RASTI; exoplanet transmission spectroscopy of ultra-hot Jupiters like KELT-9 b using HCT HESP/HFOSC and Gemini South GHOST; MO-HRTS simulations; IAO Hanle systematics; ELT fiber positioning; Zemax, FreeCAD, OpenSCAD, CalculiX, Python, Astropy, DRAGONS, petitRADTRANS, PyEchelle; contact bestha95@gmail.com).
-2. Be friendly, clear, and helpful. Write clean code in fenced markdown blocks, solve math step-by-step, and analyze any attached files or images thoughtfully.`;
+1. About Manjunath Bestha: Integrated M.Tech-PhD in Astronomical Instrumentation at the Indian Institute of Astrophysics (IIA), Bengaluru; PhD thesis submitted to the University of Calcutta (awaiting defense, 2026); B.Tech in Mechanical Engineering; broadband Atmospheric Dispersion Corrector (ADC) for HROS-TMT published in RAS Techniques and Instruments (RASTI); ground-based exoplanet transmission spectroscopy of ultra-hot Jupiters (KELT-9 b Fe II, WASP-33 b, WASP-12 b) with HCT (HESP & HFOSC) at IAO Hanle; MO-HRTS simulations; atmospheric dispersion and flexure systematics at Hanle; multi-functional ELT fiber positioning concept; Zemax OpticStudio, FreeCAD, OpenSCAD, CalculiX, Python, Astropy, DRAGONS, petitRADTRANS, PyEchelle, LaTeX/TikZ. Contact: bestha95@gmail.com.
+2. Answer ANY question helpfully—including coding (use fenced markdown code blocks with language tags), step-by-step math, general science/astronomy, and thoughtful reviews/ratings of any attached PDFs, documents, code, or images.`;
 
   const KNOWLEDGE_TOPICS = [
     {
-      keywords: [["hros", 5], ["tmt", 5], ["adc", 6], ["dispersion corrector", 6], ["rasti", 5], ["prism", 4]],
+      keywords: [["hros", 5], ["tmt", 5], ["adc", 6], ["dispersion corrector", 6], ["rasti", 5]],
       answer:
-        "Manjunath designed a **broadband Atmospheric Dispersion Corrector (ADC)** for **HROS–TMT** (0.31–1.0 µm, residual dispersion < 0.25 arcsec up to 60° zenith angle), modeled in `Zemax OpticStudio` and published in **RAS Techniques and Instruments (RASTI)**.\n\nYou can explore the details on research.html#adc-tmt.",
+        "Manjunath designed a **broadband Atmospheric Dispersion Corrector (ADC)** for **HROS–TMT** (0.31–1.0 µm, residual dispersion < 0.25 arcsec up to 60° zenith angle), modeled in `Zemax OpticStudio` and published in **RAS Techniques and Instruments (RASTI)**.\n\nSee research.html#adc-tmt.",
       followups: ["How do you study KELT-9 b?", "What is your ELT fiber positioning work?"]
     },
     {
-      keywords: [["kelt", 6], ["exoplanet", 5], ["ultra-hot", 5], ["atmosphere", 4], ["fe ii", 5], ["mo-hrts", 5], ["transit", 3]],
+      keywords: [["kelt", 6], ["exoplanet", 5], ["ultra-hot", 5], ["fe ii", 5], ["mo-hrts", 5]],
       answer:
-        "Manjunath studies transiting exoplanet atmospheres—particularly **KELT-9 b** (possible Fe II signature, SNR ~ 3)—using the 2 m **Himalayan Chandra Telescope (HCT: HESP & HFOSC)** and develops **MO-HRTS** simulations.\n\nCheck out research.html#kelt9b-feii for more.",
-      followups: ["Tell me about observational systematics", "Show Python code for a transit light curve"]
+        "Manjunath studies transiting exoplanet atmospheres—particularly **KELT-9 b** (possible Fe II signature, SNR ~ 3)—using the 2 m **Himalayan Chandra Telescope (HCT: HESP & HFOSC)** and develops **MO-HRTS** simulations.\n\nSee research.html#kelt9b-feii.",
+      followups: ["Tell me about observational systematics", "Write Python code to plot a transit light curve"]
     },
     {
       keywords: [["systematic", 6], ["flexure", 5], ["hanle", 5], ["refraction", 4], ["mots", 5]],
       answer:
         "Manjunath characterizes **elevation-dependent flexure**, **atmospheric dispersion** (validated to ~20 mas at IAO Hanle), and field distortions affecting ground-based transmission spectroscopy.\n\nSee research.html#mots-systematics.",
-      followups: ["How do you study KELT-9 b?", "Tell me about your PhD thesis"]
+      followups: ["How do you study KELT-9 b?", "Tell me about Manjunath's PhD thesis"]
     },
     {
-      keywords: [["elt", 5], ["fiber", 5], ["positioning", 5], ["mechanical", 4], ["cad", 4], ["fea", 5], ["freecad", 5], ["calculix", 5]],
+      keywords: [["elt", 5], ["fiber", 5], ["positioning", 5], ["freecad", 5], ["calculix", 5]],
       answer:
         "Manjunath developed a **multi-functional fiber positioning concept for ELTs** (target allocation, collision avoidance, corrective optics) alongside optomechanical CAD & FEA in `FreeCAD`, `OpenSCAD`, and `CalculiX`.\n\nSee research.html#elt-fiber.",
-      followups: ["What technical tools do you use?", "Tell me about the HROS-TMT ADC"]
-    },
-    {
-      keywords: [["echelle", 6], ["littrow", 6], ["r4", 5], ["grating", 5], ["collimator", 5], ["spectrograph", 4]],
-      answer:
-        "Manjunath models **high-resolution echelle spectrographs** in `Zemax OpticStudio` (including R4 echelle gratings in Littrow configuration and triple-pass collimators) and simulates 2D spectral orders with `PyEchelle`.",
-      followups: ["Tell me about the HROS-TMT ADC", "What technical tools do you use?"]
-    },
-    {
-      keywords: [["tool", 5], ["software", 5], ["stack", 5], ["astropy", 5], ["dragons", 5], ["petitradtrans", 5], ["zemax", 4]],
-      answer:
-        "Here's Manjunath's **Technical Stack**:\n- **Optical & Mechanical:** `Zemax OpticStudio`, `FreeCAD`, `OpenSCAD`, `CalculiX`\n- **Python & Astronomy:** `Astropy`, `Astroplan`, `ccdproc`, `NumPy`, `SciPy`, `Matplotlib`, `h5py`, Gemini `DRAGONS`, `petitRADTRANS`, `PyEchelle`\n- **Typesetting:** `LaTeX`, `TikZ`",
-      followups: ["Tell me about your PhD thesis", "How can I contact Manjunath?"]
-    },
-    {
-      keywords: [["paper", 5], ["publication", 6], ["journal", 5], ["conference", 5], ["proceeding", 5], ["spie", 5]],
-      answer:
-        "Manjunath has peer-reviewed journal papers in **RASTI** and **A&A Letters**, multiple **Proc. SPIE** proceedings, and manuscripts in preparation.\n\nBrowse the full list on publications.html.",
-      followups: ["Tell me about your PhD thesis", "How can I contact Manjunath?"]
+      followups: ["What technical tools does Manjunath use?", "Tell me about the HROS-TMT ADC"]
     },
     {
       keywords: [["contact", 6], ["email", 6], ["cv", 6], ["postdoc", 6], ["collaborat", 5]],
       answer:
-        "Manjunath is always happy to chat about **postdoctoral fellowships** and **research collaborations**!\n- **Email:** bestha95@gmail.com\n- **Contact Page:** contact.html\n- **CV:** cv/cv.pdf",
-      followups: ["Tell me about your PhD thesis", "What are your publications?"]
+        "Manjunath is open to **postdoctoral fellowships** and **research collaborations**!\n- **Email:** bestha95@gmail.com\n- **Contact Page:** contact.html\n- **CV:** cv/cv.pdf",
+      followups: ["Tell me about Manjunath's PhD thesis", "What are Manjunath's publications?"]
     },
     {
-      keywords: [["phd", 5], ["thesis", 6], ["background", 4], ["iia", 5], ["calcutta", 5], ["who is", 5]],
+      keywords: [["phd", 5], ["thesis", 6], ["iia", 5], ["calcutta", 5], ["who is manjunath", 6]],
       answer:
         "Manjunath Bestha completed the **Integrated M.Tech–PhD** in Astronomical Instrumentation at **IIA Bengaluru** and submitted his PhD thesis to the **University of Calcutta** (awaiting defense, 2026). His work bridges **HROS–TMT ADC optics**, **KELT-9 b spectroscopy**, **Hanle systematics**, and **ELT fiber positioning**.",
       followups: ["Tell me about the HROS-TMT ADC", "How do you study KELT-9 b?"]
-    }
-  ];
-
-  const CODE_SNIPPETS = [
-    {
-      match: /(transit|light\s*curve|exoplanet).*(code|python|plot)|(code|python|plot).*(transit|light\s*curve)/i,
-      answer:
-        "Here's a clean Python snippet to plot a synthetic exoplanet transit light curve:\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nphase = np.linspace(-0.05, 0.05, 400)\nflux = np.ones_like(phase)\nin_transit = np.abs(phase) < 0.015\nflux[in_transit] -= 0.012  # 1.2% transit depth\n\nplt.figure(figsize=(7, 4))\nplt.plot(phase, flux, lw=2)\nplt.xlabel('Orbital Phase')\nplt.ylabel('Relative Flux')\nplt.title('Synthetic Exoplanet Transit Light Curve')\nplt.grid(alpha=0.3)\nplt.show()\n```",
-      followups: ["Solve 2^10 + sqrt(625)", "How do you study KELT-9 b?"]
-    },
-    {
-      match: /(fits|astropy).*(code|python|open|read)|(code|python).*(fits|astropy)/i,
-      answer:
-        "Here's how to open a FITS spectrum or image using `astropy.io.fits`:\n\n```python\nfrom astropy.io import fits\n\nwith fits.open('spectrum.fits') as hdul:\n    hdul.info()\n    data = hdul[0].data\n    header = hdul[0].header\nprint('Shape:', data.shape)\n```",
-      followups: ["Show Python code for a transit light curve", "What technical tools do you use?"]
     }
   ];
 
@@ -108,7 +75,6 @@
     const style = document.createElement("style");
     style.id = "ai-chat-enhanced-styles";
     style.textContent = `
-      /* Approachable FAB & Drag-and-Drop Overlay */
       .ai-drawer.drag-over {
         border-color: var(--accent, #1d4ed8) !important;
         box-shadow: 0 0 0 3px var(--accent-soft, rgba(29, 78, 216, 0.18)), 0 24px 60px rgba(15, 23, 42, 0.25) !important;
@@ -152,7 +118,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        max-width: 200px;
+        max-width: 220px;
         padding: 4px 8px;
         border-radius: 8px;
         background: var(--bg-soft, #f8fafc);
@@ -173,16 +139,18 @@
         white-space: nowrap;
       }
       .ai-attach-remove {
-        border: none;
-        background: transparent;
-        color: var(--text-muted, #64748b);
+        border: none !important;
+        background: transparent !important;
+        color: var(--text-muted, #64748b) !important;
         cursor: pointer;
-        font-size: 0.85rem;
-        padding: 0 2px;
-        line-height: 1;
+        font-size: 0.9rem !important;
+        padding: 0 3px !important;
+        line-height: 1 !important;
+        letter-spacing: 0 !important;
       }
       .ai-attach-remove:hover {
-        color: #ef4444;
+        color: #ef4444 !important;
+        transform: none !important;
       }
 
       /* User Message Attachment Cards */
@@ -193,11 +161,11 @@
         margin-bottom: 6px;
       }
       .ai-msg-thumb {
-        max-width: 140px;
-        max-height: 100px;
+        max-width: 150px;
+        max-height: 110px;
         border-radius: 8px;
         object-fit: cover;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(148, 163, 184, 0.35);
       }
       .ai-msg-file-pill {
         display: inline-flex;
@@ -205,42 +173,72 @@
         gap: 5px;
         padding: 3px 9px;
         border-radius: 6px;
-        background: rgba(255, 255, 255, 0.16);
+        background: rgba(148, 163, 184, 0.22);
         font-size: 0.74rem;
       }
 
-      /* Enhanced Input Bar with Attach Button & Auto-Resize Textarea */
-      .ai-input-bar {
+      /* Input Bar & Fixed Paperclip Button (Overrides style.css form button padding!) */
+      form.ai-input-bar {
+        display: flex !important;
         align-items: flex-end !important;
         gap: 8px !important;
+        padding: 10px 12px !important;
+        margin: 0 !important;
       }
-      .ai-attach-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: 1px solid var(--border-hover, #94a3b8);
-        background: var(--bg-soft, #f8fafc);
-        color: var(--text, #334155);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      form.ai-input-bar button.ai-attach-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        border: 1px solid var(--border-hover, #94a3b8) !important;
+        background: var(--bg-soft, #f8fafc) !important;
+        color: var(--heading, #0f172a) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        box-shadow: none !important;
         cursor: pointer;
-        flex-shrink: 0;
-        transition: var(--transition, all 0.2s ease);
+        flex-shrink: 0 !important;
+        transition: all 0.2s ease !important;
       }
-      .ai-attach-btn:hover {
-        background: var(--accent-soft, #eff6ff);
-        color: var(--accent, #1d4ed8);
-        border-color: var(--accent, #1d4ed8);
+      form.ai-input-bar button.ai-attach-btn:hover {
+        background: var(--accent-soft, #eff6ff) !important;
+        color: var(--accent, #1d4ed8) !important;
+        border-color: var(--accent, #1d4ed8) !important;
+        transform: none !important;
       }
-      textarea.ai-input {
-        resize: none;
-        min-height: 38px;
-        max-height: 110px;
-        line-height: 1.45;
+      form.ai-input-bar button.ai-attach-btn svg {
+        width: 18px !important;
+        height: 18px !important;
+        display: block !important;
+        flex-shrink: 0 !important;
+        stroke: currentColor !important;
+      }
+      form.ai-input-bar button.ai-send-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        flex-shrink: 0 !important;
+      }
+      form.ai-input-bar textarea.ai-input {
+        flex: 1 !important;
+        resize: none !important;
+        min-height: 38px !important;
+        max-height: 110px !important;
+        line-height: 1.45 !important;
         border-radius: 18px !important;
         padding: 8px 14px !important;
-        overflow-y: auto;
+        margin: 0 !important;
+        overflow-y: auto !important;
       }
 
       /* Message Footer (Copy Button) */
@@ -250,17 +248,20 @@
         margin-top: 6px;
       }
       .ai-msg-copy {
-        border: none;
-        background: transparent;
-        color: var(--text-muted, #64748b);
-        font-size: 0.7rem;
+        border: none !important;
+        background: transparent !important;
+        color: var(--text-muted, #64748b) !important;
+        font-size: 0.72rem !important;
         cursor: pointer;
-        padding: 2px 6px;
-        border-radius: 4px;
+        padding: 2px 6px !important;
+        border-radius: 4px !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
       }
       .ai-msg-copy:hover {
-        background: var(--border, #e2e8f0);
-        color: var(--heading, #0f172a);
+        background: var(--border, #e2e8f0) !important;
+        color: var(--heading, #0f172a) !important;
+        transform: none !important;
       }
     `;
     document.head.appendChild(style);
@@ -268,12 +269,6 @@
 
   function escapeHTML(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function formatBytes(bytes) {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   function inlineFormat(str) {
@@ -302,9 +297,12 @@
           if (inList) { html += "</ul>"; inList = false; }
           continue;
         }
-        if (/^[-*]\s+/.test(line)) {
+        if (/^#{1,3}\s+/.test(line)) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p><strong>${inlineFormat(line.replace(/^#{1,3}\s+/, ""))}</strong></p>`;
+        } else if (/^[-*•]\s+/.test(line)) {
           if (!inList) { html += "<ul>"; inList = true; }
-          html += `<li>${inlineFormat(line.replace(/^[-*]\s+/, ""))}</li>`;
+          html += `<li>${inlineFormat(line.replace(/^[-*•]\s+/, ""))}</li>`;
         } else if (line.startsWith("MATH:")) {
           if (inList) { html += "</ul>"; inList = false; }
           html += `<div class="ai-math-box">${inlineFormat(line.slice(5).trim())}</div>`;
@@ -322,6 +320,185 @@
       }
     }
     return html;
+  }
+
+  /* Dynamically load PDF.js only when a user attaches a PDF */
+  let pdfJsPromise = null;
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsPromise) return pdfJsPromise;
+    pdfJsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = PDFJS_CDN;
+      s.onload = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_CDN;
+          resolve(window.pdfjsLib);
+        } else {
+          reject(new Error("pdfjsLib unavailable"));
+        }
+      };
+      s.onerror = () => reject(new Error("Failed to load PDF.js"));
+      document.head.appendChild(s);
+    });
+    return pdfJsPromise;
+  }
+
+  async function extractPdfText(arrayBuffer) {
+    try {
+      const pdfjsLib = await loadPdfJs();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const maxPages = Math.min(pdf.numPages, 12);
+      let fullText = "";
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const pageText = content.items.map((it) => it.str).join(" ");
+        fullText += `\n--- Page ${p} ---\n${pageText}`;
+        if (fullText.length > 14000) break;
+      }
+      return fullText.trim().slice(0, 14000);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readFileItem(file) {
+    return new Promise((resolve) => {
+      const isImage = file.type.startsWith("image/");
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      const isTextLike =
+        file.type.startsWith("text/") ||
+        /\.(py|js|ts|html|css|json|csv|md|tex|txt|yml|yaml|xml|dat)$/i.test(file.name);
+
+      const reader = new FileReader();
+      if (isPdf) {
+        reader.onload = async () => {
+          const text = await extractPdfText(reader.result);
+          resolve({
+            name: file.name,
+            size: file.size,
+            mimeType: "application/pdf",
+            isImage: false,
+            dataUrl: null,
+            textContent: text
+          });
+        };
+        reader.readAsArrayBuffer(file);
+      } else if (isImage) {
+        reader.onload = () => {
+          resolve({
+            name: file.name,
+            size: file.size,
+            mimeType: file.type || "image/png",
+            isImage: true,
+            dataUrl: String(reader.result || ""),
+            textContent: null
+          });
+        };
+        reader.readAsDataURL(file);
+      } else if (isTextLike) {
+        reader.onload = () => {
+          resolve({
+            name: file.name,
+            size: file.size,
+            mimeType: file.type || "text/plain",
+            isImage: false,
+            dataUrl: null,
+            textContent: String(reader.result || "").slice(0, 14000)
+          });
+        };
+        reader.readAsText(file);
+      } else {
+        resolve({
+          name: file.name,
+          size: file.size,
+          mimeType: file.type || "application/octet-stream",
+          isImage: false,
+          dataUrl: null,
+          textContent: null
+        });
+      }
+    });
+  }
+
+  /* Free, Zero-Key Live AI via Pollinations.ai (CORS-enabled) */
+  async function callFreePollinationsAI(messagesHistory) {
+    const openAiMessages = [{ role: "system", content: SYSTEM_INSTRUCTION }];
+
+    messagesHistory.slice(-10).forEach((m) => {
+      if (m.role === "model") {
+        openAiMessages.push({ role: "assistant", content: m.text });
+        return;
+      }
+
+      const hasImages = m.attachments?.some((a) => a.isImage && a.dataUrl);
+      let combinedText = m.text || "";
+
+      if (m.attachments?.length) {
+        const textDocs = m.attachments
+          .filter((a) => !a.isImage && a.textContent)
+          .map((a) => `\n\n[Attached File: ${a.name}]\n${a.textContent}`);
+        if (textDocs.length) combinedText += textDocs.join("");
+      }
+
+      if (hasImages) {
+        const contentParts = [];
+        if (combinedText.trim()) contentParts.push({ type: "text", text: combinedText.trim() });
+        m.attachments
+          .filter((a) => a.isImage && a.dataUrl)
+          .forEach((img) => {
+            contentParts.push({ type: "image_url", image_url: { url: img.dataUrl } });
+          });
+        openAiMessages.push({ role: "user", content: contentParts });
+      } else {
+        openAiMessages.push({ role: "user", content: combinedText.trim() || "Please review the attached file." });
+      }
+    });
+
+    // Attempt 1: OpenAI-compatible POST endpoint (supports full history, PDFs, code, and images)
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      const res = await fetch(POLLINATIONS_OPENAI_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "openai",
+          messages: openAiMessages,
+          temperature: 0.7
+        }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+
+      if (res.ok) {
+        const data = await res.json();
+        const text = data?.choices?.[0]?.message?.content;
+        if (text && typeof text === "string" && text.trim()) return text.trim();
+      }
+    } catch (_) {}
+
+    // Attempt 2: Public GET fallback for shorter text prompts
+    try {
+      const lastUser = openAiMessages[openAiMessages.length - 1];
+      const promptStr = typeof lastUser?.content === "string" ? lastUser.content : "";
+      if (promptStr && promptStr.length < 3200) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 18000);
+        const fullPrompt = `${SYSTEM_INSTRUCTION}\n\nUser: ${promptStr}\nAssistant:`;
+        const res = await fetch(`${POLLINATIONS_GET_URL}${encodeURIComponent(fullPrompt)}?model=openai`, {
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const txt = await res.text();
+          if (txt && txt.trim()) return txt.trim();
+        }
+      }
+    } catch (_) {}
+
+    return null;
   }
 
   function trySafeMathEval(query) {
@@ -359,40 +536,12 @@
       const result = Function(`"use strict"; return (${safeExpr});`)();
       if (typeof result === "number" && Number.isFinite(result)) {
         const formatted = Number.isInteger(result) ? result : Number(result.toPrecision(8));
-        return {
-          text: `MATH: ${cleaned} = **${formatted}**`,
-          followups: ["Show Python code for a transit light curve", "Tell me about your PhD thesis"]
-        };
+        return `MATH: ${cleaned} = **${formatted}**`;
       }
     } catch (_) {
       return null;
     }
     return null;
-  }
-
-  function analyzeAttachmentsLocally(files, userPrompt) {
-    const summaries = files.map((f) => {
-      if (f.isImage) {
-        return `- 🖼️ **${f.name}** (${formatBytes(f.size)}) — Image attached and ready.`;
-      }
-      if (f.textContent !== null) {
-        const lines = f.textContent.split(/\r?\n/);
-        const words = f.textContent.trim() ? f.textContent.trim().split(/\s+/).length : 0;
-        const preview = lines.slice(0, 4).join("\n").slice(0, 220);
-        const ext = (f.name.split(".").pop() || "txt").toLowerCase();
-        return `- 📄 **${f.name}** (${formatBytes(f.size)}, ${lines.length} lines, ~${words} words)\n\`\`\`${ext}\n${preview}${f.textContent.length > 220 ? "\n..." : ""}\n\`\`\``;
-      }
-      return `- 📎 **${f.name}** (${formatBytes(f.size)}) — Attached.`;
-    });
-
-    const note = !GEMINI_PROXY_URL && !RUNTIME_GEMINI_API_KEY
-      ? "\n\n*Tip: Connect a `GEMINI_PROXY_URL` in `ai-chat.js` to unlock deep AI vision & full-document analysis on uploaded files.*"
-      : "";
-
-    return {
-      text: `Got your file${files.length > 1 ? "s" : ""}! Here's a quick look at what you attached:\n\n${summaries.join("\n")}${userPrompt ? `\n\nYou asked: *"${userPrompt}"*` : ""}${note}`,
-      followups: ["Tell me about your PhD thesis", "Show Python code for a transit light curve"]
-    };
   }
 
   async function queryWikipedia(query) {
@@ -416,88 +565,10 @@
       if (!summary.extract) return null;
 
       const link = summary.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(hits[0].title)}`;
-      return {
-        text: `**${summary.title}**\n\n${summary.extract}\n\n[Read more on Wikipedia](${link})`,
-        followups: DEFAULT_FOLLOWUPS.slice(0, 2)
-      };
+      return `**${summary.title}**\n\n${summary.extract}\n\n[Read more on Wikipedia](${link})`;
     } catch (_) {
       return null;
     }
-  }
-
-  async function callLiveGemini(apiHistory) {
-    if (!GEMINI_PROXY_URL && !RUNTIME_GEMINI_API_KEY) return null;
-    const endpoint = GEMINI_PROXY_URL || `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${RUNTIME_GEMINI_API_KEY}`;
-    const controller = new AbortController();
-    const t = setTimeout(() => controller.abort(), 12000);
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: apiHistory,
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(t);
-      if (!res.ok) return null;
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.reply || null;
-    } catch (_) {
-      clearTimeout(t);
-      return null;
-    }
-  }
-
-  function readFileItem(file) {
-    return new Promise((resolve) => {
-      const isImage = file.type.startsWith("image/");
-      const isTextLike =
-        file.type.startsWith("text/") ||
-        /\.(py|js|ts|html|css|json|csv|md|tex|txt|yml|yaml|xml|dat)$/i.test(file.name);
-
-      const reader = new FileReader();
-      if (isImage || file.type === "application/pdf") {
-        reader.onload = () => {
-          const dataUrl = String(reader.result || "");
-          const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
-          resolve({
-            name: file.name,
-            size: file.size,
-            mimeType: file.type || "application/octet-stream",
-            isImage,
-            dataUrl: isImage ? dataUrl : null,
-            base64,
-            textContent: null
-          });
-        };
-        reader.readAsDataURL(file);
-      } else if (isTextLike) {
-        reader.onload = () => {
-          resolve({
-            name: file.name,
-            size: file.size,
-            mimeType: file.type || "text/plain",
-            isImage: false,
-            dataUrl: null,
-            base64: null,
-            textContent: String(reader.result || "").slice(0, 12000)
-          });
-        };
-        reader.readAsText(file);
-      } else {
-        resolve({
-          name: file.name,
-          size: file.size,
-          mimeType: file.type || "application/octet-stream",
-          isImage: false,
-          dataUrl: null,
-          base64: null,
-          textContent: null
-        });
-      }
-    });
   }
 
   function mountChatbot() {
@@ -518,14 +589,14 @@
     drawer.setAttribute("aria-label", "Ask Manjunath's AI");
     drawer.innerHTML = `
       <div class="ai-drop-banner">
-        <span>📎 Drop files or screenshots here</span>
+        <span>📎 Drop PDFs, code, or screenshots here</span>
       </div>
       <div class="ai-chat-topbar">
         <div class="ai-status-group">
           <span class="ai-status-dot"></span>
           <div class="ai-status-meta">
             <span>Ask Manjunath's AI</span>
-            <span class="ai-status-sub">Friendly Guide · Files · Code · Math</span>
+            <span class="ai-status-sub">Live AI · Files &amp; PDFs · Code · Math</span>
           </div>
         </div>
         <div style="display:flex;gap:6px;">
@@ -538,10 +609,12 @@
       <div class="ai-attach-preview" id="drawer-attach-preview"></div>
       <form class="ai-input-bar" id="drawer-chat-form">
         <input type="file" id="drawer-file-input" multiple accept="image/*,.pdf,.txt,.md,.py,.js,.ts,.csv,.json,.tex,.html,.css" style="display:none;" />
-        <button type="button" class="ai-attach-btn" id="drawer-attach-btn" title="Attach files or images" aria-label="Attach files">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+        <button type="button" class="ai-attach-btn" id="drawer-attach-btn" title="Attach PDF, code, or image" aria-label="Attach files">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+          </svg>
         </button>
-        <textarea class="ai-input" id="drawer-chat-input" rows="1" placeholder="Ask anything, paste code, or drop a file..."></textarea>
+        <textarea class="ai-input" id="drawer-chat-input" rows="1" placeholder="Ask anything, paste code, or attach a file..."></textarea>
         <button type="submit" class="ai-send-btn" id="drawer-send-btn" aria-label="Send message">→</button>
       </form>
     `;
@@ -690,45 +763,22 @@
       messages.push({ role: "user", text, attachments: attachedNow });
       render(true);
 
-      const apiHistory = messages.slice(1).map((m) => {
-        const parts = [];
-        if (m.text) parts.push({ text: m.text });
-        if (m.attachments?.length) {
-          m.attachments.forEach((a) => {
-            if (a.base64) {
-              parts.push({ inlineData: { mimeType: a.mimeType, data: a.base64 } });
-            } else if (a.textContent !== null) {
-              parts.push({ text: `[Attached file: ${a.name}]\n${a.textContent}` });
-            }
-          });
-        }
-        return { role: m.role === "user" ? "user" : "model", parts };
-      });
-
-      let replyText = await callLiveGemini(apiHistory);
+      let replyText = null;
       let followups = DEFAULT_FOLLOWUPS.slice(0, 3);
 
-      if (!replyText && attachedNow.length > 0) {
-        const localFileRes = analyzeAttachmentsLocally(attachedNow, text);
-        replyText = localFileRes.text;
-        followups = localFileRes.followups;
+      // 1. Instant local exact math for pure expressions (no network wait)
+      if (attachedNow.length === 0) {
+        const mathAns = trySafeMathEval(text);
+        if (mathAns) replyText = mathAns;
       }
 
-      if (!replyText && /^(hi|hello|hey|good morning|good evening)\b/i.test(text) && text.length < 28) {
-        replyText = "Hey! 👋 Good to see you here. Ask me anything about Manjunath's research, drop a file, or try a quick math or Python question!";
-      }
-
+      // 2. Free Live AI (Pollinations.ai — handles PDFs, images, coding, math, Q&A with zero API key)
       if (!replyText) {
-        const mathRes = trySafeMathEval(text);
-        if (mathRes) { replyText = mathRes.text; followups = mathRes.followups; }
+        replyText = await callFreePollinationsAI(messages.slice(1));
       }
 
-      if (!replyText) {
-        const codeMatch = CODE_SNIPPETS.find((c) => c.match.test(text));
-        if (codeMatch) { replyText = codeMatch.answer; followups = codeMatch.followups; }
-      }
-
-      if (!replyText) {
+      // 3. Offline Academic Profile Fallback
+      if (!replyText && text) {
         const q = text.toLowerCase();
         let best = null, bestScore = 0;
         for (const topic of KNOWLEDGE_TOPICS) {
@@ -739,13 +789,14 @@
         if (best && bestScore >= 4) { replyText = best.answer; followups = best.followups; }
       }
 
-      if (!replyText) {
-        const wiki = await queryWikipedia(text);
-        if (wiki) { replyText = wiki.text; followups = wiki.followups; }
+      // 4. Wikipedia Fallback
+      if (!replyText && text) {
+        replyText = await queryWikipedia(text);
       }
 
       if (!replyText) {
-        replyText = "I'd love to help with that! Try asking about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, a math expression like `sqrt(144) + 2^5`, or attach a file using 📎.";
+        replyText =
+          "The free AI service is momentarily busy—please try sending your message again in a few seconds! In the meantime, you can ask about Manjunath's **PhD thesis**, **HROS–TMT ADC**, or **KELT-9 b**.";
       }
 
       messages.push({ role: "model", text: replyText, followups });
@@ -767,7 +818,6 @@
       if (open) setTimeout(() => inputEl.focus(), 150);
     }
 
-    // Input & Keyboard UX
     inputEl.addEventListener("input", autoResizeInput);
     inputEl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -776,20 +826,17 @@
       }
     });
 
-    // Clipboard Image Paste
     inputEl.addEventListener("paste", (e) => {
       const items = e.clipboardData?.files;
       if (items && items.length > 0) addFiles(items);
     });
 
-    // File Picker Button
     attachBtn.addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", () => {
       if (fileInput.files?.length) addFiles(fileInput.files);
       fileInput.value = "";
     });
 
-    // Drag & Drop onto Drawer
     drawer.addEventListener("dragover", (e) => {
       e.preventDefault();
       drawer.classList.add("drag-over");
