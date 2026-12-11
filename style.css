@@ -38,6 +38,9 @@
     --accent-royal: #334155;    /* Deep Slate Blue-Gray */
     --accent-glow: rgba(255, 255, 255, 0.09);
 
+    /* Shared width for nav bar & status pill */
+    --nav-width: min(520px, 94vw);
+
     --radius: 14px;
     --radius-sm: 6px;
     --content-width: 100%;
@@ -58,7 +61,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 96px;
 }
 
 body {
@@ -75,7 +78,8 @@ body {
     background-color: var(--background);
 
     min-height: 100vh;
-    overflow-x: hidden;
+    /* clip prevents horizontal scroll without breaking position: sticky */
+    overflow-x: clip;
 }
 
 
@@ -178,7 +182,7 @@ a:hover {
 
 
 /* -------------------------
-7. MAIN HERO HEADER
+7. MAIN HERO HEADER & MATCHED-WIDTH STATUS PILL
 ------------------------- */
 
 header {
@@ -186,6 +190,11 @@ header {
     padding: 90px 20px 35px;
     max-width: 920px;
     margin: 0 auto;
+}
+
+/* Give all subpages top clearance for the fixed top navigation bar */
+body:not(.home-page) header {
+    padding-top: 112px;
 }
 
 header img {
@@ -222,22 +231,48 @@ header p {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
+/* Status pill width matches the navigation button bar exactly */
+.live-banner {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: var(--nav-width);
+    max-width: 100%;
+    min-height: 42px;
+    margin: 14px auto 0;
+    padding: 8px 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 50px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--heading);
+    text-align: center;
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: var(--transition);
+}
+
 
 /* -------------------------
-8. UNIVERSAL STICKY NAVIGATION
+8. UNIVERSAL STICKY / FIXED TOP NAVIGATION (ALL PAGES)
 ------------------------- */
 
 nav {
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
-    width: fit-content;
+    width: var(--nav-width);
     max-width: 96%;
     margin: 20px auto 42px;
     padding: 8px 14px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(10, 11, 16, 0.84);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(10, 11, 16, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
@@ -248,6 +283,15 @@ nav {
     z-index: 9999;
 }
 
+/* Pin nav at top on all subpages even when <nav> sits inside <header> */
+body:not(.home-page) nav {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+
 nav > a,
 .nav-group > a,
 .nav-dropdown > span,
@@ -255,7 +299,7 @@ nav > a,
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 18px;
+    padding: 10px 16px;
     font-family: 'Inter', sans-serif;
     font-size: 11.5px;
     font-weight: 600;
@@ -317,6 +361,8 @@ nav > a.active,
     left: 50%;
     transform: translateX(-50%) translateY(8px);
     min-width: 240px;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
     padding: 8px;
     background: rgba(12, 12, 18, 0.96);
     backdrop-filter: blur(22px);
@@ -383,7 +429,7 @@ nav > a.active,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
+    padding: 9px 14px;
     color: var(--text);
     font-size: 13px;
     font-weight: 500;
@@ -483,15 +529,14 @@ nav > a.active,
 
 
 /* -------------------------
-11. LONGER & WIDER CONTENT SECTIONS (WITH SLIGHT CURVED EDGES & SOFT TRANSPARENCY)
+11. WIDE CONTENT SECTIONS (SLIGHT CURVED EDGES & SOFT TRANSPARENCY)
 ------------------------- */
 
 section {
     width: calc(100% - 32px);
     max-width: none;
-    min-height: calc(100vh - 36px);
-    margin: 22px auto;
-    padding: 64px clamp(32px, 6vw, 96px);
+    margin: 28px auto;
+    padding: 46px clamp(32px, 6vw, 96px);
     background:
         linear-gradient(
             180deg,
@@ -504,9 +549,6 @@ section {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-soft);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     transition: border-color 0.3s ease;
 }
 
@@ -548,44 +590,6 @@ section h2::after {
 
 .center-text p {
     color: var(--text);
-}
-
-/* Home page only: section-to-section scroll snapping */
-@media (min-width: 769px) {
-    html:has(body.home-page) {
-        scroll-snap-type: y mandatory;
-        scroll-padding-top: 0;
-    }
-
-    body.home-page header {
-        width: calc(100% - 32px);
-        max-width: none;
-        min-height: calc(100vh - 96px);
-        margin: 12px auto 0;
-        padding: 36px 24px 16px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-    }
-
-    body.home-page nav {
-        margin: 0 auto 22px;
-    }
-
-    body.home-page section {
-        min-height: calc(100vh - 24px);
-        margin: 12px auto;
-        padding-top: 92px;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-    }
-
-    body.home-page footer {
-        scroll-snap-align: end;
-    }
 }
 
 
@@ -1286,8 +1290,16 @@ button.ai-send-btn:disabled {
 ------------------------- */
 
 @media (max-width: 768px) {
+    :root {
+        --nav-width: 94vw;
+    }
+
     header {
         padding-top: 55px;
+    }
+
+    body:not(.home-page) header {
+        padding-top: 96px;
     }
 
     header img {
@@ -1300,11 +1312,17 @@ button.ai-send-btn:disabled {
     }
 
     nav {
-        width: 94%;
+        width: var(--nav-width);
+        justify-content: center;
         margin: 20px auto 35px;
         border-radius: 16px;
         padding: 6px;
         top: 10px;
+    }
+
+    body:not(.home-page) nav {
+        top: 10px;
+        margin: 0 auto;
     }
 
     nav > a,
@@ -1316,9 +1334,14 @@ button.ai-send-btn:disabled {
         letter-spacing: 0.8px;
     }
 
+    .live-banner {
+        width: var(--nav-width);
+        font-size: 0.78rem;
+        padding: 8px 14px;
+    }
+
     section {
         width: calc(100% - 20px);
-        min-height: auto;
         padding: 30px 22px;
         margin: 18px auto;
     }
@@ -1414,6 +1437,12 @@ button.ai-send-btn:disabled {
     h2 {
         font-size: 1.25rem;
     }
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    color: var(--heading);
 }
 
 input[type="text"]:focus,
