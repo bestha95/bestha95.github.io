@@ -40,17 +40,49 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
+    /*
+      HOME HERO REFINEMENT
+      Keep the existing style.css design, but give the hero enough
+      vertical room to show more of the Hanle photograph.
+    */
+
+    @media (min-width: 769px) {
+      .hero-backdrop {
+        background-size: cover !important;
+        background-position: center 40% !important;
+        background-repeat: no-repeat !important;
+        background-color: #060608;
+      }
+
+      .hero-top {
+        padding-top: clamp(44px, 7vh, 76px) !important;
+      }
+
+      .hero-avatar {
+        margin-bottom: 16px !important;
+      }
+
+      .hero-scroll-zone {
+        min-height: auto;
+        padding-top: 20px !important;
+        padding-bottom: 24px !important;
+      }
+    }
+
     @media (max-width: 768px) {
       .hero-backdrop {
-        height: min(76vh, 620px) !important;
         background-size: cover !important;
         background-position: center 45% !important;
+        background-repeat: no-repeat !important;
       }
+
       .hero-top {
-        padding-top: 32px !important;
+        padding-top: 42px !important;
       }
+
       .hero-scroll-zone {
-        padding-top: 0 !important;
+        min-height: 135px;
+        padding-top: 12px !important;
         padding-bottom: 24px !important;
       }
     }
@@ -61,6 +93,7 @@
       transition: opacity 2.6s ease-in-out;
       pointer-events: none;
     }
+
     .bg-credit:hover {
       opacity: 1 !important;
       pointer-events: auto;
@@ -289,26 +322,37 @@
   </footer>
 
   <script>
-    /* 0. Size Hanle Hero Backdrop Cleanly Across Desktop & Mobile */
+    /* 0. Keep Hero at 100vh on Desktop and Push Content Cleanly to Next Viewport */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
+      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-      if (!backdrop || !mainBody) return;
+      if (!backdrop || !scrollZone || !mainBody) return;
 
-      function syncHeroBackdrop() {
-        const isMobile = window.innerWidth <= 768;
-        if (isMobile) {
-          backdrop.style.height = `${Math.min(window.innerHeight * 0.76, 620)}px`;
+      function syncHeroToViewport() {
+        scrollZone.style.paddingBottom = "24px";
+        const vh = window.innerHeight;
+
+        if (window.innerWidth > 768) {
+          backdrop.style.height = `${vh}px`;
+          const bodyTop = mainBody.offsetTop;
+          if (bodyTop < vh) {
+            scrollZone.style.paddingBottom = `${24 + (vh - bodyTop)}px`;
+          }
         } else {
-          backdrop.style.height = `${Math.max(window.innerHeight, mainBody.offsetTop)}px`;
+          const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
+          backdrop.style.height = `${Math.max(heroBottom, Math.round(vh * 0.9))}px`;
         }
       }
 
-      syncHeroBackdrop();
-      window.addEventListener("load", syncHeroBackdrop);
-      window.addEventListener("resize", syncHeroBackdrop);
+      syncHeroToViewport();
+      window.addEventListener("load", syncHeroToViewport);
+      window.addEventListener("resize", syncHeroToViewport);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeroBackdrop);
+        document.fonts.ready.then(syncHeroBackdropSafe);
+      }
+      function syncHeroBackdropSafe() {
+        syncHeroToViewport();
       }
     })();
 
