@@ -37,7 +37,7 @@
     </div>
   </header>
 
-  <!-- STICKY PILL NAVIGATION (ABOVE SCROLL ARROW, EQUAL SPACING + MOON/NO-MOON TOGGLE) -->
+  <!-- STICKY PILL NAVIGATION (WITH MOON/NO-MOON TOGGLE) -->
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <div class="nav-dropdown active" tabindex="0">
       <span class="active-sub">About</span>
@@ -99,8 +99,8 @@
     ></button>
   </nav>
 
-  <!-- CIRCULAR SCROLL-DOWN ARROW (BELOW NAV BUTTONS, EQUAL SPACING) -->
-  <div class="hero-scroll-zone">
+  <!-- CIRCULAR SCROLL-DOWN ARROW AT THE BOTTOM EDGE OF THE HERO IMAGE -->
+  <div class="hero-scroll-zone" id="hero-scroll-zone">
     <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
       <span class="scroll-down-circle" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -495,48 +495,23 @@
     <img id="lightbox-img" src="" alt="Enlarged Research Figure" />
   </div>
 
-  <!-- Floating "Ask AI" Button & Drawer -->
-  <button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Assistant">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M10 9h4"></path></svg>
-    <span>Ask AI</span>
-  </button>
-
-  <aside class="ai-drawer" id="ai-drawer" aria-label="Ask Manjunath's AI">
-    <div class="ai-chat-topbar">
-      <div class="ai-status-group">
-        <span class="ai-status-dot"></span>
-        <div class="ai-status-meta">
-          <span>Ask Manjunath's AI</span>
-          <span class="ai-status-sub">Research Profile &amp; General Q&amp;A</span>
-        </div>
-      </div>
-      <div style="display: flex; gap: 6px;">
-        <button type="button" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" aria-label="Reset conversation">↺</button>
-        <button type="button" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" aria-label="Close chat">✕</button>
-      </div>
-    </div>
-    <div class="ai-messages" id="drawer-messages" aria-live="polite"></div>
-    <form class="ai-input-bar" id="drawer-chat-form">
-      <input type="text" class="ai-input" id="drawer-chat-input" placeholder="Ask about Manjunath or any general question..." autocomplete="off" />
-      <button type="submit" class="ai-send-btn" id="drawer-send-btn" aria-label="Send message">→</button>
-    </form>
-  </aside>
-
   <script>
-    /* 0A. Lock Full-Bleed Hanle Hero to 100% Viewport (Zero White Strip at Bottom) */
+    /* 0. Lock Full-Bleed Hanle Hero to 100% Viewport & Pin Scroll Arrow to Bottom Edge of Hero */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
-      const scrollZone = document.querySelector(".hero-scroll-zone");
+      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !scrollZone || !mainBody) return;
 
       function syncHeroToViewport() {
-        scrollZone.style.paddingBottom = "28px";
+        scrollZone.style.paddingTop = "0px";
+        scrollZone.style.paddingBottom = "22px";
+
         const vh = window.innerHeight;
         const bodyTop = mainBody.offsetTop;
 
         if (bodyTop < vh) {
-          scrollZone.style.paddingBottom = `${28 + (vh - bodyTop)}px`;
+          scrollZone.style.paddingTop = `${vh - bodyTop}px`;
         }
         backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
       }
@@ -548,46 +523,6 @@
         document.fonts.ready.then(syncHeroToViewport);
       }
     })();
-
-    // /* 0B. Moon / No-Moon Theme Toggle (White <-> Dark) */
-    // (function initThemeToggle() {
-    //   const STORAGE_KEY = "manjunath-theme-mode";
-    //   const btn = document.getElementById("theme-toggle-btn");
-
-    //   const MOON_ICON =
-    //     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-
-    //   const NO_MOON_ICON =
-    //     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><line x1="3" y1="3" x2="21" y2="21"></line></svg>';
-
-    //   function applyTheme(mode) {
-    //     const isDark = mode === "dark";
-    //     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-    //     try {
-    //       localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
-    //     } catch (_) {}
-
-    //     if (btn) {
-    //       btn.innerHTML = isDark ? NO_MOON_ICON : MOON_ICON;
-    //       btn.title = isDark ? "Switch to White Theme" : "Switch to Dark Theme";
-    //       btn.setAttribute("aria-pressed", String(isDark));
-    //     }
-    //   }
-
-    //   let saved = "light";
-    //   try {
-    //     saved = localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
-    //   } catch (_) {}
-
-    //   applyTheme(saved);
-
-    //   if (btn) {
-    //     btn.addEventListener("click", () => {
-    //       const current = document.documentElement.getAttribute("data-theme");
-    //       applyTheme(current === "dark" ? "light" : "dark");
-    //     });
-    //   }
-    // })();
 
     /* 1. Dynamic Thesis Status Ticker (Matched to Nav Width) */
     (function initThesisTicker() {
@@ -721,176 +656,6 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && lightbox.classList.contains("active")) close();
       });
-    })();
-
-    /* 5. 3-Tier Hybrid AI Assistant */
-    (function initAIAssistant() {
-      const drawerMessages = document.getElementById("drawer-messages");
-      const drawerForm = document.getElementById("drawer-chat-form");
-      const drawerInput = document.getElementById("drawer-chat-input");
-      const drawerSendBtn = document.getElementById("drawer-send-btn");
-      const drawerResetBtn = document.getElementById("drawer-reset-btn");
-      const drawerCloseBtn = document.getElementById("drawer-close-btn");
-      const aiFab = document.getElementById("ai-fab");
-      const aiDrawer = document.getElementById("ai-drawer");
-
-      const WELCOME_TEXT =
-        "Hi! Ask me about **Manjunath's research** (PhD thesis, HROS–TMT ADC, KELT-9 b) or **any general question** (astronomy, science, math, or everyday topics).";
-
-      const DEFAULT_FOLLOWUPS = [
-        "What is your PhD thesis about?",
-        "Tell me about the HROS-TMT ADC design",
-        "How do you study KELT-9 b?",
-        "What are exoplanets?"
-      ];
-
-      const KNOWLEDGE_TOPICS = [
-        {
-          keywords: [["hros", 5], ["tmt", 5], ["adc", 6], ["dispersion corrector", 6], ["rasti", 5]],
-          answer: "Manjunath designed a **broadband Atmospheric Dispersion Corrector (ADC)** for **HROS–TMT** (0.31–1.0 µm, residual dispersion < 0.25 arcsec up to 60° zenith angle), published in **RASTI**.",
-          followups: ["How do you study KELT-9 b?", "What is your ELT fiber positioning work?"]
-        },
-        {
-          keywords: [["kelt", 6], ["exoplanet", 5], ["ultra-hot", 5], ["atmosphere", 4], ["fe ii", 5], ["mo-hrts", 5]],
-          answer: "Manjunath studies transiting exoplanet atmospheres—particularly **KELT-9 b** (Fe II signatures)—using the 2 m **Himalayan Chandra Telescope (HCT: HESP & HFOSC)** and develops **MO-HRTS** simulations.",
-          followups: ["Tell me about observational systematics", "Tell me about the HROS-TMT ADC design"]
-        },
-        {
-          keywords: [["systematic", 6], ["flexure", 5], ["hanle", 5], ["refraction", 4], ["mots", 5]],
-          answer: "Manjunath characterizes **elevation-dependent flexure**, **atmospheric dispersion** (validated to ~20 mas at IAO Hanle), and field distortions affecting ground-based transmission spectroscopy.",
-          followups: ["How do you study KELT-9 b?", "What is your PhD thesis about?"]
-        },
-        {
-          keywords: [["elt", 5], ["fiber", 5], ["positioning", 5], ["mechanical", 4], ["cad", 4], ["fea", 5]],
-          answer: "Manjunath developed a **multi-functional fiber positioning concept for ELTs** incorporating target allocation, collision avoidance, and corrective optics, alongside CAD/FEA workflows in `FreeCAD`, `OpenSCAD`, and `CalculiX`.",
-          followups: ["Tell me about the HROS-TMT ADC design", "What are your publications?"]
-        },
-        {
-          keywords: [["paper", 5], ["publication", 6], ["journal", 5], ["conference", 5], ["proceeding", 5]],
-          answer: "Manjunath has peer-reviewed journal articles in **RASTI** and **A&A Letters**, multiple **Proc. SPIE** conference proceedings, and manuscripts in preparation.",
-          followups: ["What is your PhD thesis about?", "How can I contact Manjunath?"]
-        },
-        {
-          keywords: [["contact", 6], ["email", 6], ["cv", 6], ["postdoc", 6], ["collaborat", 5]],
-          answer: "Manjunath is open to **postdoctoral fellowships** and **research collaborations**. Reach him at **bestha95@gmail.com** or download his CV via **cv/cv.pdf**.",
-          followups: ["What is your PhD thesis about?", "What are your publications?"]
-        },
-        {
-          keywords: [["phd", 5], ["thesis", 6], ["background", 4], ["iia", 5], ["calcutta", 5], ["who is", 5]],
-          answer: "Manjunath Bestha completed the **Integrated M.Tech–PhD** in Astronomical Instrumentation at **IIA Bengaluru** and submitted his PhD thesis to the **University of Calcutta** (awaiting defense, 2026).",
-          followups: ["Tell me about the HROS-TMT ADC design", "How do you study KELT-9 b?"]
-        }
-      ];
-
-      let messages = [];
-      let isBusy = false;
-
-      const escapeHTML = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      const inlineFormat = (s) =>
-        s
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`]+)`/g, "<code>$1</code>")
-          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-          .replace(/\b(bestha95@gmail\.com)\b/g, '<a href="mailto:$1">$1</a>')
-          .replace(/\b(cv\/cv\.pdf)\b/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
-
-      function formatMarkdown(text) {
-        return escapeHTML(text).split("\n").filter((l) => l.trim()).map((l) => `<p>${inlineFormat(l.trim())}</p>`).join("");
-      }
-
-      function renderDrawer(showTyping) {
-        drawerMessages.innerHTML = "";
-        messages.forEach((msg, idx) => {
-          const b = document.createElement("div");
-          b.className = `ai-msg ${msg.role}`;
-          b.innerHTML = msg.role === "user" ? escapeHTML(msg.text) : formatMarkdown(msg.text);
-          drawerMessages.appendChild(b);
-
-          if (msg.role === "model" && idx === messages.length - 1 && !showTyping && msg.followups?.length) {
-            const wrap = document.createElement("div");
-            wrap.className = "ai-followups";
-            msg.followups.forEach((q) => {
-              const chip = document.createElement("button");
-              chip.type = "button";
-              chip.className = "ai-followup-chip";
-              chip.textContent = q;
-              chip.addEventListener("click", () => sendUserMessage(q));
-              wrap.appendChild(chip);
-            });
-            drawerMessages.appendChild(wrap);
-          }
-        });
-        if (showTyping) {
-          const t = document.createElement("div");
-          t.className = "ai-typing";
-          t.innerHTML = "<span></span><span></span><span></span>";
-          drawerMessages.appendChild(t);
-        }
-        drawerMessages.scrollTop = drawerMessages.scrollHeight;
-      }
-
-      async function queryWikipedia(query) {
-        const term = query.replace(/^(what is|who is|explain|define)\s+/i, "").replace(/[?!.]+$/g, "").trim();
-        if (term.length < 2) return null;
-        try {
-          const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term)}`);
-          if (!r.ok) return null;
-          const d = await r.json();
-          if (!d.extract) return null;
-          const link = d.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(term)}`;
-          return { text: `**${d.title}**\n\n${d.extract}\n\n[Read more on Wikipedia](${link})`, followups: DEFAULT_FOLLOWUPS.slice(0, 2) };
-        } catch (_) {
-          return null;
-        }
-      }
-
-      async function sendUserMessage(raw) {
-        const text = raw.trim();
-        if (!text || isBusy) return;
-        isBusy = true;
-        drawerSendBtn.disabled = true;
-        drawerInput.value = "";
-        messages.push({ role: "user", text });
-        renderDrawer(true);
-
-        const q = text.toLowerCase();
-        let best = null, bestScore = 0;
-        for (const topic of KNOWLEDGE_TOPICS) {
-          let score = 0;
-          for (const [kw, w] of topic.keywords) if (q.includes(kw)) score += w;
-          if (score > bestScore) { bestScore = score; best = topic; }
-        }
-
-        let reply = best && bestScore >= 4 ? { text: best.answer, followups: best.followups } : await queryWikipedia(text);
-        if (!reply) {
-          reply = { text: "Ask me about Manjunath's **PhD thesis**, **HROS–TMT ADC**, **KELT-9 b**, **publications**, or **contact details**!", followups: DEFAULT_FOLLOWUPS };
-        }
-
-        messages.push({ role: "model", text: reply.text, followups: reply.followups });
-        isBusy = false;
-        drawerSendBtn.disabled = false;
-        renderDrawer(false);
-      }
-
-      function resetChat() {
-        messages = [{ role: "model", text: WELCOME_TEXT, followups: DEFAULT_FOLLOWUPS }];
-        renderDrawer(false);
-      }
-
-      function toggleDrawer(forceOpen) {
-        const open = typeof forceOpen === "boolean" ? forceOpen : !aiDrawer.classList.contains("open");
-        aiDrawer.classList.toggle("open", open);
-        if (open) setTimeout(() => drawerInput.focus(), 150);
-      }
-
-      drawerForm.addEventListener("submit", (e) => { e.preventDefault(); sendUserMessage(drawerInput.value); });
-      drawerResetBtn.addEventListener("click", resetChat);
-      aiFab.addEventListener("click", () => toggleDrawer());
-      drawerCloseBtn.addEventListener("click", () => toggleDrawer(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && aiDrawer.classList.contains("open")) toggleDrawer(false);
-      });
-      resetChat();
     })();
   </script>
 </body>
