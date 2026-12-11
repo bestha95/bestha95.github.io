@@ -193,22 +193,23 @@
       }
     }
 
-    /* 3. Current Status Pill — FIXED SIZE + Slower Silver Shining Shimmer */
+    /* 3. Current Status Pill — MATCHED TO NAV WIDTH + Slower Silver Shining Shimmer */
     .live-banner {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: min(560px, 92vw);
+      gap: 9px;
+      width: var(--nav-width, min(520px, 94vw));
+      max-width: 100%;
       min-height: 42px;
       margin: 14px auto 0;
-      padding: 8px 20px;
+      padding: 8px 16px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
       border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 30px;
-      font-size: 0.85rem;
+      border-radius: 50px;
+      font-size: 0.81rem;
       line-height: 1.4;
       color: #ffffff;
       text-align: center;
@@ -395,7 +396,8 @@
       }
 
       .live-banner {
-        min-height: 52px;
+        width: var(--nav-width, 94vw);
+        min-height: 48px;
         font-size: 0.78rem;
         padding: 8px 14px;
       }
@@ -468,7 +470,7 @@
   <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
   <p>Indian Institute of Astrophysics, Bengaluru</p>
 
-  <!-- Fixed-Size Current Status Pill with Silver Shining Shimmer -->
+  <!-- Fixed-Size Current Status Pill Matched to Nav Bar Width -->
   <div>
     <div class="live-banner" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
       <span class="pulse-dot"></span>
@@ -748,7 +750,7 @@
 <!-- Interactive Scripts -->
 <script>
   /* =====================================================
-     1. SLOWER DYNAMIC THESIS STATUS TICKER (HEADER)
+     1. SLOWER DYNAMIC THESIS STATUS TICKER (MATCHED TO NAV WIDTH)
   ===================================================== */
   (function initThesisTicker() {
     const milestones = [
@@ -760,7 +762,25 @@
     let idx = 0;
     const tickerEl = document.getElementById("thesis-ticker");
     const textEl = document.getElementById("thesis-ticker-text");
+    const navEl = document.querySelector("nav");
     if (!tickerEl || !textEl) return;
+
+    function syncStatusWidth() {
+      if (!navEl) return;
+      const navWidth = Math.round(navEl.getBoundingClientRect().width);
+      if (navWidth > 0) {
+        tickerEl.style.width = `${navWidth}px`;
+      }
+    }
+
+    syncStatusWidth();
+    window.addEventListener("resize", syncStatusWidth);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncStatusWidth);
+    }
+    if ("ResizeObserver" in window && navEl) {
+      new ResizeObserver(syncStatusWidth).observe(navEl);
+    }
 
     function advanceTicker() {
       textEl.classList.add("fading");
