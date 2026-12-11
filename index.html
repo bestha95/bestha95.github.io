@@ -40,18 +40,23 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
+    /* Keep the Hanle backdrop cleanly fitted to the hero stack without extra white space */
+    .hero-backdrop {
+      height: auto !important;
+      min-height: 100%;
+    }
+    .hero-scroll-zone {
+      padding-top: 0 !important;
+      padding-bottom: 24px !important;
+    }
+
     @media (max-width: 768px) {
       .hero-backdrop {
-        height: min(76vh, 620px) !important;
         background-size: cover !important;
         background-position: center 45% !important;
       }
       .hero-top {
         padding-top: 32px !important;
-      }
-      .hero-scroll-zone {
-        padding-top: 0 !important;
-        padding-bottom: 24px !important;
       }
     }
 
@@ -70,7 +75,7 @@
 
 <body class="home-page">
 
-  <!-- SCREEN 1 BACKDROP: FULL-BLEED HANLE IMAGE + CREDIT -->
+  <!-- SCREEN 1 BACKDROP: HANLE IMAGE + CREDIT -->
   <div class="hero-backdrop" id="hero-backdrop">
     <div class="bg-credit" id="dorje-credit">
       Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
@@ -289,18 +294,17 @@
   </footer>
 
   <script>
-    /* 0. Size Hanle Hero Backdrop Cleanly Across Desktop & Mobile */
-    (function initFullScreenHero() {
+    /* 0. Size Hanle Hero Backdrop to Match Hero Stack & Main Body Seamlessly */
+    (function initHeroBackdrop() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !mainBody) return;
 
       function syncHeroBackdrop() {
-        const isMobile = window.innerWidth <= 768;
-        if (isMobile) {
-          backdrop.style.height = `${Math.min(window.innerHeight * 0.76, 620)}px`;
-        } else {
-          backdrop.style.height = `${Math.max(window.innerHeight, mainBody.offsetTop)}px`;
+        const bodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
+        const measuredHeight = Math.max(mainBody.offsetTop, bodyTop);
+        if (measuredHeight > 0) {
+          backdrop.style.height = `${measuredHeight}px`;
         }
       }
 
