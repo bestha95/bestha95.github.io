@@ -1,7 +1,7 @@
 /* =========================================================
    PERSONAL RESEARCH WEBSITE — MANJUNATH BESTHA
    Hanle Observatory Hero + Full Adaptive White / Dark Academic Theme
-   All Pages & Legacy Inline Styles Adapt Automatically to Active Theme
+   High-Contrast Adaptive Colors Across ALL Pages & Inline Styles
 ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -18,8 +18,9 @@
     --panel-light: #f8fafc;
     --panel-solid: #f1f5f9;
 
-    --text: #334155;
-    --text-muted: #64748b;
+    /* High-contrast light theme typography */
+    --text: #1e293b;
+    --text-muted: #475569;
     --heading: #0f172a;
 
     --border: #e2e8f0;
@@ -59,14 +60,15 @@
 /* Dark Theme (Manual Toggle via Moon / No-Moon Button + theme.js) */
 html[data-theme="dark"] {
     --bg-white: #0b0e14;
-    --bg-soft: #131823;
+    --bg-soft: #151b28;
     --bg-card: #111621;
-    --bg-elevated: #182030;
+    --bg-elevated: #1c2436;
     --panel: #111621;
     --panel-light: #182030;
     --panel-solid: #0d111a;
 
-    --text: #cbd5e1;
+    /* High-contrast dark theme typography */
+    --text: #d8e1ec;
     --text-muted: #94a3b8;
     --heading: #f8fafc;
 
@@ -84,8 +86,8 @@ html[data-theme="dark"] {
     --badge-text: #fcd34d;
     --badge-border: rgba(245, 158, 11, 0.35);
 
-    --input-bg: #131823;
-    --input-focus-bg: #182030;
+    --input-bg: #151b28;
+    --input-focus-bg: #1c2436;
     --code-bg: #0d111a;
     --code-text: #e2e8f0;
     --watermark: rgba(255, 255, 255, 0.07);
@@ -98,14 +100,14 @@ html[data-theme="dark"] {
 @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
         --bg-white: #0b0e14;
-        --bg-soft: #131823;
+        --bg-soft: #151b28;
         --bg-card: #111621;
-        --bg-elevated: #182030;
+        --bg-elevated: #1c2436;
         --panel: #111621;
         --panel-light: #182030;
         --panel-solid: #0d111a;
 
-        --text: #cbd5e1;
+        --text: #d8e1ec;
         --text-muted: #94a3b8;
         --heading: #f8fafc;
 
@@ -123,8 +125,8 @@ html[data-theme="dark"] {
         --badge-text: #fcd34d;
         --badge-border: rgba(245, 158, 11, 0.35);
 
-        --input-bg: #131823;
-        --input-focus-bg: #182030;
+        --input-bg: #151b28;
+        --input-focus-bg: #1c2436;
         --code-bg: #0d111a;
         --code-text: #e2e8f0;
         --watermark: rgba(255, 255, 255, 0.07);
@@ -161,7 +163,7 @@ body {
     transition: background-color 0.28s ease, color 0.28s ease;
 }
 
-h1, h2, h3, h4, h5 {
+h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
     color: var(--heading);
     font-weight: 600;
@@ -1829,42 +1831,143 @@ button.ai-fab:hover {
 
 /* =========================================================
 13. UNIVERSAL THEME ADAPTATION OVERRIDES FOR ALL SUBPAGES
-    Overrides legacy hardcoded dark inline <style> & style="..."
-    in research.html, publications.html, contact.html, achievements.html, etc.
+    Fixes hardcoded dark cards & low-contrast text in achievements.html,
+    thoughts.html, gallery.html, ul.html, research.html, publications.html,
+    and contact.html without needing to edit their inline <style> blocks.
 ========================================================= */
+
+/* Catch-all for subpage cards/boxes/items with custom class names (e.g. .award-card, .achievement-card, .thought-card, .gallery-card) */
+html body section [class*="card"],
+html body main [class*="card"],
+html body section [class*="box"]:not(.lightbox-overlay),
+html body main [class*="box"]:not(.lightbox-overlay),
+html body section [class*="tile"],
+html body main [class*="tile"],
+html body section [class*="entry"],
+html body main [class*="entry"],
+html body section [class*="item"]:not(.nav-item),
+html body main [class*="item"]:not(.nav-item),
+html body section article,
+html body main article,
+html body .grid-3 > div,
+html body .grid-3 > a,
+html body .portal-grid > div,
+html body .portal-grid > a,
+html body [class*="grid"] > article,
+html body [class*="grid"] > div[class] {
+    background: var(--bg-soft) !important;
+    background-image: none !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: var(--shadow-soft) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html body section [class*="card"]:hover,
+html body main [class*="card"]:hover,
+html body section [class*="tile"]:hover,
+html body main [class*="tile"]:hover,
+html body section article:hover,
+html body main article:hover,
+html body .grid-3 > div:hover,
+html body .grid-3 > a:hover,
+html body .portal-grid > div:hover,
+html body .portal-grid > a:hover {
+    background: var(--bg-card) !important;
+    border-color: var(--border-hover) !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+/* Preserve clean white/dark card contrast inside flat/transparent sections */
+html body section.flat-section [class*="card"],
+html body section.research-wrapper .research-highlight,
+html body .publications-container .publication-card {
+    background: var(--bg-card) !important;
+}
+
+/* High-contrast adaptive typography across ALL sections, main containers & cards */
+html body section h1,
+html body section h2,
+html body section h3,
+html body section h4,
+html body section h5,
+html body main h1,
+html body main h2,
+html body main h3,
+html body main h4,
+html body main h5 {
+    color: var(--heading) !important;
+    text-shadow: none !important;
+}
+
+html body section p,
+html body main p,
+html body section li,
+html body main li,
+html body section dd,
+html body main dd {
+    color: var(--text) !important;
+}
+
+html body section strong,
+html body main strong,
+html body section b,
+html body main b {
+    color: var(--heading) !important;
+}
+
+html body section small,
+html body main small,
+html body section figcaption,
+html body main figcaption,
+html body section .small,
+html body main .small,
+html body .section-tagline,
+html body .publications-intro p,
+html body .publication-authors,
+html body .ads-box p {
+    color: var(--text-muted) !important;
+    text-shadow: none !important;
+}
+
+/* Do not turn structural layout wrappers (like .section-header-bar, .figure, .highlight-text, .thesis-*) into cards */
+html body .section-header-bar,
+html body .subsection-switcher,
+html body .research-highlight .figure,
+html body .research-highlight .highlight-text,
+html body .thesis-actions,
+html body .thesis-drawer,
+html body .thesis-drawer-content,
+html body .thesis-pillar-nav,
+html body .readable-copy,
+html body .center-text,
+html body .publications-intro,
+html body .publication-section,
+html body .research-interest-grid,
+html body .contact-grid,
+html body .grid-3,
+html body .portal-grid {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body .section-header-bar {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+html body .research-highlight .figure {
+    background: var(--bg-soft) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
 
 /* Research Page & Embedded Research Highlights */
 html body section.research-wrapper {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-}
-
-html body section.research-wrapper .section-header-bar {
-    border-bottom-color: var(--border) !important;
-}
-
-html body section.research-wrapper .section-header-bar h2,
-html body section.research-wrapper .center-text .small {
-    text-shadow: none !important;
-    color: var(--heading) !important;
-}
-
-html body section.research-wrapper .center-text .small {
-    color: var(--text-muted) !important;
-}
-
-html body .research-highlight {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: var(--shadow-soft) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-html body .research-highlight:hover {
-    border-color: var(--border-hover) !important;
-    box-shadow: var(--shadow-hover) !important;
 }
 
 html body .research-highlight::before {
@@ -1875,19 +1978,8 @@ html body .research-highlight::after {
     color: var(--watermark) !important;
 }
 
-html body .research-highlight .figure {
-    background: var(--bg-soft) !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: var(--shadow-soft) !important;
-}
-
 html body .research-highlight .highlight-text h3 {
-    color: var(--heading) !important;
     border-bottom-color: var(--border) !important;
-}
-
-html body .research-highlight .highlight-text p {
-    color: var(--text) !important;
 }
 
 html body .research-highlight .highlight-text p.importance {
@@ -1897,52 +1989,30 @@ html body .research-highlight .highlight-text p.importance {
     box-shadow: none !important;
 }
 
-html body .research-highlight .highlight-text p.importance strong {
-    color: var(--heading) !important;
-}
-
 /* Publications Page & Embedded Publications */
-html body .publications-intro p {
-    color: var(--text-muted) !important;
-}
-
 html body .publication-section h2,
 html body .publication-section h3 {
-    color: var(--heading) !important;
     border-bottom-color: var(--border) !important;
 }
 
 html body .publication-card {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border) !important;
     border-left: 3px solid var(--heading) !important;
-    box-shadow: var(--shadow-soft) !important;
 }
 
 html body .publication-card:hover {
-    background: var(--bg-soft) !important;
-    border-color: var(--border-hover) !important;
     border-left-color: var(--accent) !important;
-    box-shadow: var(--shadow-hover) !important;
 }
 
-html body .publication-title {
+html body .publication-title,
+html body .publication-journal,
+html body .publication-journal strong {
     color: var(--heading) !important;
-}
-
-html body .publication-authors {
-    color: var(--text-muted) !important;
 }
 
 html body .my-name {
     color: var(--accent) !important;
     background: var(--accent-soft) !important;
     border: 1px solid var(--accent-border) !important;
-}
-
-html body .publication-journal,
-html body .publication-journal strong {
-    color: var(--heading) !important;
 }
 
 html body .publication-link {
@@ -1966,11 +2036,6 @@ html body .publication-status {
 html body .ads-box {
     background: var(--bg-soft) !important;
     border: 1px solid var(--border) !important;
-    box-shadow: var(--shadow-soft) !important;
-}
-
-html body .ads-box p {
-    color: var(--text-muted) !important;
 }
 
 /* Contact Page & Inline Styled Form Inputs */
@@ -1997,34 +2062,6 @@ html body form input[type="email"]:focus,
 html body form textarea:focus {
     background: var(--input-focus-bg) !important;
     border-color: var(--heading) !important;
-}
-
-/* Cards & Sections across Achievements, Thoughts, Gallery, Useful Links */
-html body .card,
-html body .link-card,
-html body .research-card {
-    background: var(--bg-soft) !important;
-    border-color: var(--border) !important;
-    color: var(--heading) !important;
-}
-
-html body .card:hover,
-html body .link-card:hover,
-html body .research-card:hover {
-    background: var(--bg-card) !important;
-    border-color: var(--border-hover) !important;
-}
-
-html body .card h3,
-html body .link-card h3,
-html body .research-card h3 {
-    color: var(--heading) !important;
-}
-
-html body .card p,
-html body .link-card p,
-html body .research-card p {
-    color: var(--text-muted) !important;
 }
 
 /* -------------------------
