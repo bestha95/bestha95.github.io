@@ -15,7 +15,7 @@
     /* 1. Desktop Section-to-Section Scroll + Balanced Nav Position */
     @media (min-width: 769px) {
       html:has(body.home-page) {
-        scroll-snap-type: y mandatory;
+        scroll-snap-type: y proximity;
         scroll-padding-top: 96px;
       }
 
@@ -31,7 +31,7 @@
         justify-content: center;
         align-items: center;
         scroll-snap-align: start;
-        scroll-snap-stop: always;
+        scroll-snap-stop: normal;
       }
 
       body.home-page header img {
@@ -68,7 +68,7 @@
         height: auto;
         display: block;
         padding: 40px clamp(32px, 6vw, 96px);
-        margin: 20vh auto;
+        margin: 9vh auto;
         background:
           linear-gradient(
             180deg,
@@ -78,17 +78,17 @@
           rgba(14, 16, 24, 0.62);
         scroll-margin-top: 96px;
         scroll-snap-align: center;
-        scroll-snap-stop: always;
+        scroll-snap-stop: normal;
       }
 
       body.home-page section#about {
         margin-top: 10vh;
-        margin-bottom: 22vh;
+        margin-bottom: 11vh;
       }
 
       body.home-page section#research-interests {
-        margin-top: 22vh;
-        margin-bottom: 18vh;
+        margin-top: 11vh;
+        margin-bottom: 10vh;
       }
 
       body.home-page footer {
@@ -126,12 +126,12 @@
 
     /* 2. Clearance Space Below Nav + Circular Scroll-Down Arrow */
     .hero-scroll-zone {
-      min-height: clamp(185px, 29vh, 280px);
+      min-height: clamp(205px, 32vh, 300px);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: clamp(24px, 4vh, 40px);
+      padding-bottom: clamp(10px, 2vh, 20px);
       position: relative;
       z-index: 1;
     }
@@ -163,7 +163,7 @@
     }
 
     .scroll-down-circle svg {
-      animation: scrollArrowFloat 3s ease-in-out infinite;
+      animation: scrollArrowFloat 4.8s ease-in-out infinite;
     }
 
     .scroll-down-label {
@@ -243,7 +243,7 @@
         transparent
       );
       transform: skewX(-20deg);
-      animation: shimmerSweep 8.5s ease-in-out infinite;
+      animation: shimmerSweep 12s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -258,7 +258,7 @@
       background-color: #ffffff;
       border-radius: 50%;
       box-shadow: 0 0 10px #ffffff;
-      animation: pulse 3.6s ease-in-out infinite;
+      animation: pulse 5s ease-in-out infinite;
       flex-shrink: 0;
     }
 
@@ -326,10 +326,10 @@
       transform: translateY(12px);
       margin-bottom: 0;
       transition:
-        grid-template-rows 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        margin-bottom 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+        grid-template-rows 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-bottom 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .para-wrapper.visible {
@@ -352,7 +352,7 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 22px;
     }
 
     .thesis-drawer {
@@ -361,9 +361,9 @@
       opacity: 0;
       margin-top: 0;
       transition:
-        grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.7s ease,
-        margin-top 0.8s ease;
+        grid-template-rows 1s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.9s ease,
+        margin-top 1s ease;
     }
 
     .thesis-drawer.open {
@@ -395,126 +395,50 @@
 
     .thesis-pillar-text.fading { opacity: 0; }
 
-    /* 6. Reader-Friendly Research Interests Slider (Smooth on Interaction — No Moving Line) */
-    .research-tabs {
-      display: flex;
-      justify-content: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+    /* 6. Static, reader-friendly research interest panels */
+    .research-interest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
     }
 
-    .carousel-shell {
-      position: relative;
-      width: 100%;
-      margin: 0;
-    }
-
-    .research-slider-viewport {
-      overflow: hidden;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .research-slider-track {
-      display: flex;
-      width: 100%;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .research-slider-track > .tab-content {
-      flex: 0 0 100%;
-      width: 100%;
-      max-width: none;
+    .research-interest-card {
       min-width: 0;
-      margin: 0;
-      padding: 28px 34px;
-      text-align: left;
-      box-sizing: border-box;
-      opacity: 0.35;
-      transform: scale(0.99);
-      transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .tab-content.active-slide {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .tab-content p {
-      margin: 0 0 14px;
-    }
-
-    .carousel-counter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      margin-bottom: 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
+      padding: 26px 24px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      color: #e2e8f0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      text-align: left;
     }
 
-    .carousel-counter-pill .counter-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffffff;
-      opacity: 0.85;
+    .research-interest-card h3 {
+      margin: 0 0 16px;
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
     }
 
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      padding: 0 4px;
-    }
-
-    body.home-page section button.carousel-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e2e8f0;
+    .research-interest-card p {
+      margin: 0 0 14px;
       font-size: 1rem;
-      text-transform: none;
-      letter-spacing: 0;
-      box-shadow: none;
-      cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      line-height: 1.8;
+      color: #e6edf5;
     }
 
-    body.home-page section button.carousel-arrow:hover {
-      background: #ffffff;
-      color: #060608;
-      border-color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.22);
+    .research-interest-card .button {
+      display: inline-block;
+      margin-top: 14px !important;
     }
 
-    .carousel-meta {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      letter-spacing: 0.03em;
+    @media (max-width: 900px) {
+      .research-interest-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
-      .research-slider-track > .tab-content {
+      .research-interest-card {
         padding: 22px 18px;
       }
     }
@@ -709,121 +633,64 @@
 
   <h2>Research Interests</h2>
 
-  <div class="para-wrapper">
-    <div class="para-inner">
-      <p class="section-tagline">
-        Select a topic below to explore the three main areas of my research:
+  <p class="section-tagline">
+    My work brings together exoplanet atmosphere studies, astronomical instrumentation,
+    and the careful treatment of observational systematics.
+  </p>
+
+  <div class="research-interest-grid">
+    <article class="research-interest-card">
+      <h3>Exoplanet Atmospheres</h3>
+      <p>
+        I study exoplanet atmospheres using ground-based low- and
+        high-resolution transmission spectroscopy, with a focus on
+        ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
+        other transiting systems.
       </p>
-    </div>
+      <p>
+        Using observations from ground-based facilities—including the
+        2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
+        characterize planetary atmospheric composition and develop
+        practical techniques for more precise atmospheric measurements.
+      </p>
+      <a href="research.html" class="button">View Research Highlights →</a>
+    </article>
+
+    <article class="research-interest-card">
+      <h3>Instrumentation</h3>
+      <p>
+        I design and simulate astronomical instruments for current
+        and next-generation telescopes, bridging optical ray-tracing
+        with mechanical concept design.
+      </p>
+      <p>
+        My work includes the optical design of a broadband
+        <strong>Atmospheric Dispersion Corrector (ADC)</strong> for
+        <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the
+        mechanical concept design of multi-functional
+        <strong>fiber positioning systems</strong> for extremely
+        large telescopes.
+      </p>
+      <a href="research.html#adc-tmt" class="button">Explore TMT &amp; Fiber Designs →</a>
+    </article>
+
+    <article class="research-interest-card">
+      <h3>Observational Systematics</h3>
+      <p>
+        Ground-based transmission spectroscopy is sensitive to subtle
+        instrumental and atmospheric effects that can mimic or mask
+        real planetary signals.
+      </p>
+      <p>
+        I investigate <strong>elevation-dependent effects</strong>,
+        <strong>instrumental flexure</strong>, and
+        <strong>atmospheric refraction</strong>—characterizing and
+        correcting these sources of variability to improve the
+        reliability of atmospheric measurements.
+      </p>
+      <a href="publications.html" class="button">Read Related Papers →</a>
+    </article>
   </div>
-
-  <div class="para-wrapper">
-    <div class="para-inner">
-      <div id="research-carousel-zone" tabindex="0" aria-label="Research Interests">
-
-        <!-- Interactive Tab Buttons -->
-        <div class="research-tabs" role="tablist">
-          <button type="button" class="tab-btn active-tab" role="tab" aria-selected="true" onclick="selectTab(0)">
-            Exoplanet Atmospheres
-          </button>
-
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(1)">
-            Instrumentation
-          </button>
-
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="selectTab(2)">
-            Observational Systematics
-          </button>
-        </div>
-
-        <!-- Smooth Sideways Sliding Viewport (No Moving Line, No Auto-Jump) -->
-        <div class="carousel-shell">
-          <div class="research-slider-viewport" id="research-viewport">
-            <div class="research-slider-track" id="research-track">
-
-              <!-- Tab 1: Exoplanets -->
-              <div id="tab-exoplanets" class="tab-content active-slide" role="tabpanel">
-                <div class="carousel-counter-pill"><span class="counter-dot"></span>01 / 03 · Exoplanet Atmospheres</div>
-                <p>
-                  I study exoplanet atmospheres using ground-based low- and
-                  high-resolution transmission spectroscopy, with a focus on
-                  ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
-                  other transiting systems.
-                </p>
-                <p>
-                  Using observations from ground-based facilities—including the
-                  2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
-                  characterize planetary atmospheric composition and develop
-                  practical techniques for more precise atmospheric measurements.
-                </p>
-
-                <a href="research.html" class="button" style="margin-top: 8px;">
-                  View Research Highlights →
-                </a>
-              </div>
-
-              <!-- Tab 2: Instrumentation -->
-              <div id="tab-instrumentation" class="tab-content" role="tabpanel">
-                <div class="carousel-counter-pill"><span class="counter-dot"></span>02 / 03 · Instrumentation</div>
-                <p>
-                  I design and simulate astronomical instruments for current
-                  and next-generation telescopes, bridging optical ray-tracing
-                  with mechanical concept design.
-                </p>
-                <p>
-                  My work includes the optical design of a broadband
-                  <strong>Atmospheric Dispersion Corrector (ADC)</strong> for
-                  <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the
-                  mechanical concept design of multi-functional
-                  <strong>fiber positioning systems</strong> for extremely
-                  large telescopes.
-                </p>
-
-                <a href="research.html#adc-tmt" class="button" style="margin-top: 8px;">
-                  Explore TMT &amp; Fiber Designs →
-                </a>
-              </div>
-
-              <!-- Tab 3: Systematics -->
-              <div id="tab-systematics" class="tab-content" role="tabpanel">
-                <div class="carousel-counter-pill"><span class="counter-dot"></span>03 / 03 · Observational Systematics</div>
-                <p>
-                  Ground-based transmission spectroscopy is sensitive to subtle
-                  instrumental and atmospheric effects that can mimic or mask
-                  real planetary signals.
-                </p>
-                <p>
-                  I investigate <strong>elevation-dependent effects</strong>,
-                  <strong>instrumental flexure</strong>, and
-                  <strong>atmospheric refraction</strong>—characterizing and
-                  correcting these sources of variability to improve the
-                  reliability of atmospheric measurements.
-                </p>
-
-                <a href="publications.html" class="button" style="margin-top: 8px;">
-                  Read Related Papers →
-                </a>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Calm Prev / Next Controls -->
-          <div class="carousel-controls">
-            <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Previous research area">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <span class="carousel-meta" id="carousel-meta">01 / 03 · Exoplanet Atmospheres</span>
-            <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Next research area">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
 </section>
 
 
@@ -910,52 +777,13 @@
       }, 550);
     }
 
-    let timer = setInterval(advanceTicker, 7500);
+    let timer = setInterval(advanceTicker, 11000);
     tickerEl.addEventListener("click", () => {
       clearInterval(timer);
       advanceTicker();
-      timer = setInterval(advanceTicker, 7500);
+      timer = setInterval(advanceTicker, 11000);
     });
   })();
-
-  /* =====================================================
-     2. READER-CONTROLLED RESEARCH INTERESTS SLIDER
-        (Smooth glide on click/arrows/swipe — no moving line or auto-jump)
-  ===================================================== */
-  let currentTabIndex = 0;
-  const totalTabs = 3;
-  const tabLabels = [
-    "Exoplanet Atmospheres",
-    "Instrumentation",
-    "Observational Systematics"
-  ];
-
-  function selectTab(index) {
-    currentTabIndex = (index + totalTabs) % totalTabs;
-    const track = document.getElementById("research-track");
-    const buttons = document.querySelectorAll("#research-interests .tab-btn");
-    const slides = document.querySelectorAll("#research-interests .tab-content");
-    const meta = document.getElementById("carousel-meta");
-
-    if (track) {
-      track.style.transform = `translateX(-${currentTabIndex * 100}%)`;
-    }
-
-    for (let j = 0; j < totalTabs; j++) {
-      const isActive = j === currentTabIndex;
-      if (buttons[j]) {
-        buttons[j].classList.toggle("active-tab", isActive);
-        buttons[j].setAttribute("aria-selected", String(isActive));
-      }
-      if (slides[j]) {
-        slides[j].classList.toggle("active-slide", isActive);
-      }
-    }
-
-    if (meta) {
-      meta.textContent = `0${currentTabIndex + 1} / 0${totalTabs} · ${tabLabels[currentTabIndex]}`;
-    }
-  }
 
   /* =====================================================
      3. SLOWER SCROLL-TRIGGERED REVEAL FOR BOTH SECTIONS
@@ -971,7 +799,7 @@
         if (revealed) return;
         revealed = true;
         wrappers.forEach((w, i) => {
-          setTimeout(() => w.classList.add("visible"), 220 + i * staggerMs);
+          setTimeout(() => w.classList.add("visible"), 350 + i * staggerMs);
         });
       }
 
@@ -990,44 +818,9 @@
       }
     }
 
-    bindSectionReveal("about", 850);
-    bindSectionReveal("research-interests", 750);
+    bindSectionReveal("about", 1000);
+    bindSectionReveal("research-interests", 1000);
 
-    const carouselZone = document.getElementById("research-carousel-zone");
-    const viewport = document.getElementById("research-viewport");
-    const prevBtn = document.getElementById("carousel-prev");
-    const nextBtn = document.getElementById("carousel-next");
-
-    if (prevBtn) prevBtn.addEventListener("click", () => selectTab(currentTabIndex - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => selectTab(currentTabIndex + 1));
-
-    if (carouselZone) {
-      carouselZone.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          selectTab(currentTabIndex - 1);
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault();
-          selectTab(currentTabIndex + 1);
-        }
-      });
-    }
-
-    if (viewport) {
-      let touchStartX = 0;
-      viewport.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      viewport.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 45) {
-          selectTab(diff < 0 ? currentTabIndex + 1 : currentTabIndex - 1);
-        }
-      }, { passive: true });
-    }
-
-    selectTab(0);
   });
 
   /* =====================================================
