@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="observatory">
 
+<html data-theme="observatory" lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-
-  <style id="index-dynamics">
+<meta charset="utf-8"/>
+<title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="style.css" rel="stylesheet"/>
+<style id="index-dynamics">
     /* =====================================================
        HOME PAGE LAYOUT & CONTROLS (Base theme & responsive widths live in style.css)
     ===================================================== */
@@ -484,188 +483,123 @@
     }
 
   </style>
-</head>
 
+<style id="site-page-transitions">
+/* Shared cross-page transition; normal links and page content remain unchanged. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: site-fade-out 150ms ease both; }
+::view-transition-new(root) { animation: site-fade-in 220ms ease both; }
+@keyframes site-fade-out { to { opacity: 0; } }
+@keyframes site-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
+}
+</style>
+<style id="site-smooth-anchor-style">html { scroll-behavior: smooth; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }</style></head>
 <body class="home-page">
-
 <!-- SCREEN 1: HERO HEADER -->
 <header id="top">
-  <img
-    src="images/profile.jpg"
-    alt="Manjunath Bestha"
-    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><defs><radialGradient id=&quot;g&quot; cx=&quot;50%&quot; cy=&quot;40%&quot; r=&quot;65%&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#1e293b&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/></radialGradient></defs><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;88&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.22)&quot; stroke-width=&quot;1.5&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;>MB</text></svg>');"
-  >
-  <h1>Manjunath Bestha</h1>
-  <p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
-  <p>Indian Institute of Astrophysics, Bengaluru</p>
-
-  <!-- Fixed-Size Current Status Pill Matched to Nav Bar Width -->
-  <div>
-    <div class="live-banner" id="thesis-ticker" title="Click to cycle thesis highlights" role="button" tabindex="0">
-      <span class="pulse-dot"></span>
-      <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
-    </div>
-  </div>
+<img alt="Manjunath Bestha" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;&gt;&lt;defs&gt;&lt;radialGradient id=&quot;g&quot; cx=&quot;50%&quot; cy=&quot;40%&quot; r=&quot;65%&quot;&gt;&lt;stop offset=&quot;0%&quot; stop-color=&quot;#1e293b&quot;/&gt;&lt;stop offset=&quot;100%&quot; stop-color=&quot;#060608&quot;/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;url(#g)&quot;/&gt;&lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;88&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.22)&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot; letter-spacing=&quot;3&quot;&gt;MB&lt;/text&gt;&lt;/svg&gt;');" src="images/profile.jpg"/>
+<h1>Manjunath Bestha</h1>
+<p>PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
+<p>Indian Institute of Astrophysics, Bengaluru</p>
+<!-- Fixed-Size Current Status Pill Matched to Nav Bar Width -->
+<div>
+<div class="live-banner" id="thesis-ticker" role="button" tabindex="0" title="Click to cycle thesis highlights">
+<span class="pulse-dot"></span>
+<span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
+</div>
+</div>
 </header>
-
 <!-- PERSISTENT STICKY NAVIGATION -->
-<nav>
-  <div class="nav-dropdown active" tabindex="0">
-    <span class="active-sub">About</span>
-    <div class="dropdown-content">
-      <span class="dropdown-label">On This Page</span>
-      <a href="#about" class="active-sub">About Me</a>
-      <a href="#research-interests">Research Interests</a>
-    </div>
-  </div>
-
-  <div class="nav-dropdown" tabindex="0">
-    <a href="research.html">Research</a>
-    <div class="dropdown-content">
-      <span class="dropdown-label">Research Highlights</span>
-      <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
-      <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
-      <a href="research.html#mots-systematics">Transmission Systematics</a>
-      <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
-      <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
-      <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
-    </div>
-  </div>
-
-  <div class="nav-dropdown" tabindex="0">
-    <a href="publications.html">Publications</a>
-    <div class="dropdown-content">
-      <span class="dropdown-label">Publications</span>
-      <a href="publications.html#journals">Journal Articles</a>
-      <a href="publications.html#proceedings">Conference Proceedings</a>
-      <a href="publications.html#manuscripts">Manuscripts in Prep</a>
-    </div>
-  </div>
-
-  <div class="nav-dropdown more-menu" tabindex="0">
-    <span>More</span>
-    <div class="dropdown-content">
-      <span class="dropdown-label">Explore More</span>
-      <a href="thoughts.html">Thoughts</a>
-      <a href="achievements.html">Honors &amp; Recognitions</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="ul.html">Useful Links</a>
-      <div class="dropdown-divider"></div>
-      <span class="dropdown-label">Quick Navigation</span>
-      <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
-      <a href="contact.html">Get in Touch</a>
-    </div>
-  </div>
-</nav>
-
+<nav aria-label="Main navigation"><div class="nav-dropdown active" tabindex="0"><span class="active-sub">About</span><div class="dropdown-content"><span class="dropdown-label">On This Page</span><a class="active-sub" href="index.html#about">About Me</a><a href="index.html#research-interests">Research Interests</a></div></div><div class="nav-dropdown"><a href="research.html">Research</a><div class="dropdown-content"><span class="dropdown-label">Research Highlights</span><a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a><a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a><a href="research.html#mots-systematics">Transmission Systematics</a><a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a><a href="research.html#mo-hrts">MO-HRTS Simulations</a><a href="research.html#elt-fiber">ELT Fiber Positioning</a></div></div><div class="nav-dropdown"><a href="publications.html">Publications</a><div class="dropdown-content"><span class="dropdown-label">Publications</span><a href="publications.html#journals">Journal Articles</a><a href="publications.html#proceedings">Conference Proceedings</a><a href="publications.html#manuscripts">Manuscripts in Prep</a></div></div><a href="contact.html">Contact</a><div class="nav-dropdown more-menu"><span>More</span><div class="dropdown-content"><span class="dropdown-label">Explore More</span><a href="thoughts.html">Thoughts</a><a href="achievements.html">Honors &amp; Recognitions</a><a href="gallery.html">Gallery</a><a href="ul.html">Useful Links</a><div class="dropdown-divider"></div><span class="dropdown-label">Quick Navigation</span><a href="cv/cv.pdf" rel="noopener noreferrer" target="_blank">Download Full CV (PDF)</a></div></div></nav>
 <!-- OPEN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
 <div class="hero-scroll-zone">
-  <a href="#about" class="scroll-down-link" aria-label="Scroll down to About Me">
-    <span class="scroll-down-circle" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"/>
-        <polyline points="19 12 12 19 5 12"/>
-      </svg>
-    </span>
-    <span class="scroll-down-label">Scroll</span>
-  </a>
+<a aria-label="Scroll down to About Me" class="scroll-down-link" href="#about">
+<span aria-hidden="true" class="scroll-down-circle">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<polyline points="19 12 12 19 5 12"></polyline>
+</svg>
+</span>
+<span class="scroll-down-label">Scroll</span>
+</a>
 </div>
-
-
 <!-- SECTION 1: CENTERED READER-FRIENDLY ABOUT ME & PHD THESIS OVERVIEW -->
 <section id="about">
-
-  <div class="section-header-bar">
-    <h2>About Me</h2>
-
-    <div class="subsection-switcher" tabindex="0">
-      <span class="subsection-switcher-btn">Jump to Section ▾</span>
-
-      <div class="dropdown-content">
-        <span class="dropdown-label">Home Page</span>
-        <a href="#about">About Me</a>
-        <a href="#research-interests">Research Interests</a>
-
-        <div class="dropdown-divider"></div>
-
-        <span class="dropdown-label">Other Pages</span>
-        <a href="research.html">Research Highlights</a>
-        <a href="publications.html">Publications</a>
-        <a href="contact.html">Get in Touch</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="center-text readable-copy">
-
-    <p class="greeting-heading">
+<div class="section-header-bar">
+<h2>About Me</h2>
+<div class="subsection-switcher" tabindex="0">
+<span class="subsection-switcher-btn">Jump to Section ▾</span>
+<div class="dropdown-content">
+<span class="dropdown-label">Home Page</span>
+<a href="#about">About Me</a>
+<a href="#research-interests">Research Interests</a>
+<div class="dropdown-divider"></div>
+<span class="dropdown-label">Other Pages</span>
+<a href="research.html">Research Highlights</a>
+<a href="publications.html">Publications</a>
+<a href="contact.html">Get in Touch</a>
+</div>
+</div>
+</div>
+<div class="center-text readable-copy">
+<p class="greeting-heading">
       Hi there! 👋
     </p>
-
-    <p class="intro-lead">
+<p class="intro-lead">
       I'm an astronomer working at the intersection of
       <strong>astronomical instrumentation</strong> and
       <strong>exoplanet science</strong>, with a particular interest in
       studying planetary atmospheres through ground-based spectroscopy.
     </p>
-
-    <p>
+<p>
       In my observational work, I use ground-based telescopes to measure
       the physical and chemical properties of distant exoplanets. Alongside
       observations, I design and simulate astronomical instruments—bringing
       together optical engineering, mechanical design, and data analysis.
     </p>
-
-    <p>
+<p>
       I completed the Integrated M.Tech–PhD program in Astronomical
       Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
       Bengaluru, and have submitted my PhD thesis to the
       <strong>University of Calcutta</strong>. I am currently awaiting my
       thesis defense.
     </p>
-
-
-  </div>
-
+</div>
 </section>
-
-
 <!-- SECTION 2: RESEARCH INTERESTS (TRANSPARENT WRAPPER + FROSTED CARDS) -->
 <section id="research-interests">
-
-  <h2>Research Interests</h2>
-
-  <p class="section-tagline">
+<h2>Research Interests</h2>
+<p class="section-tagline">
     My work brings together exoplanet atmosphere studies, astronomical instrumentation,
     and the careful treatment of observational systematics.
   </p>
-
-  <div class="research-interest-grid">
-    <article class="research-interest-card">
-      <h3>Exoplanet Atmospheres</h3>
-      <p>
+<div class="research-interest-grid">
+<article class="research-interest-card">
+<h3>Exoplanet Atmospheres</h3>
+<p>
         I study exoplanet atmospheres using ground-based low- and
         high-resolution transmission spectroscopy, with a focus on
         ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
         other transiting systems.
       </p>
-      <p>
+<p>
         Using observations from ground-based facilities—including the
         2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
         characterize planetary atmospheric composition and develop
         practical techniques for more precise atmospheric measurements.
       </p>
-      <a href="research.html" class="button">View Research Highlights →</a>
-    </article>
-
-    <article class="research-interest-card">
-      <h3>Instrumentation</h3>
-      <p>
+<a class="button" href="research.html">View Research Highlights →</a>
+</article>
+<article class="research-interest-card">
+<h3>Instrumentation</h3>
+<p>
         I design and simulate astronomical instruments for current
         and next-generation telescopes, bridging optical ray-tracing
         with mechanical concept design.
       </p>
-      <p>
+<p>
         My work includes the optical design of a broadband
         <strong>Atmospheric Dispersion Corrector (ADC)</strong> for
         <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the
@@ -673,86 +607,68 @@
         <strong>fiber positioning systems</strong> for extremely
         large telescopes.
       </p>
-      <a href="research.html#adc-tmt" class="button">Explore TMT &amp; Fiber Designs →</a>
-    </article>
-
-    <article class="research-interest-card">
-      <h3>Observational Systematics</h3>
-      <p>
+<a class="button" href="research.html#adc-tmt">Explore TMT &amp; Fiber Designs →</a>
+</article>
+<article class="research-interest-card">
+<h3>Observational Systematics</h3>
+<p>
         Ground-based transmission spectroscopy is sensitive to subtle
         instrumental and atmospheric effects that can mimic or mask
         real planetary signals.
       </p>
-      <p>
+<p>
         I investigate <strong>elevation-dependent effects</strong>,
         <strong>instrumental flexure</strong>, and
         <strong>atmospheric refraction</strong>—characterizing and
         correcting these sources of variability to improve the
         reliability of atmospheric measurements.
       </p>
-      <a href="publications.html" class="button">Read Related Papers →</a>
-    </article>
-  </div>
+<a class="button" href="publications.html">Read Related Papers →</a>
+</article>
+</div>
 </section>
-
-
 <footer>
-  <p>© Manjunath Bestha</p>
+<p>© Manjunath Bestha</p>
 </footer>
-
-
 <!-- Background Image Credit (Bottom-Left) -->
 <div class="bg-credit">
   Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
-  <a href="https://x.com/dorje_angchuk" target="_blank" rel="noopener noreferrer">
+  <a href="https://x.com/dorje_angchuk" rel="noopener noreferrer" target="_blank">
     Dorje Angchuk
   </a>
 </div>
-
-
 <!-- Compact Floating Right-Side "Ask AI" Tab -->
-<button type="button" class="ai-fab" id="ai-fab" aria-label="Toggle AI Assistant">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M10 9h4"/></svg>
-  <span>Ask AI</span>
+<button aria-label="Toggle AI Assistant" class="ai-fab" id="ai-fab" type="button">
+<svg aria-hidden="true" fill="none" height="16" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M10 9h4"></path></svg>
+<span>Ask AI</span>
 </button>
-
 <!-- Floating Glassmorphic AI Chat Drawer -->
-<aside class="ai-drawer" id="ai-drawer" aria-label="Ask Manjunath's AI">
-  <div class="ai-chat-topbar">
-    <div class="ai-status-group">
-      <span class="ai-status-dot"></span>
-      <div class="ai-status-meta">
-        <span>Ask Manjunath's AI</span>
-        <span class="ai-status-sub">Research Profile &amp; General Q&amp;A</span>
-      </div>
-    </div>
-    <div style="display: flex; gap: 6px;">
-      <button type="button" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" aria-label="Reset conversation">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-      </button>
-      <button type="button" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" aria-label="Close chat">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="ai-messages" id="drawer-messages" aria-live="polite"></div>
-
-  <form class="ai-input-bar" id="drawer-chat-form">
-    <input
-      type="text"
-      class="ai-input"
-      id="drawer-chat-input"
-      placeholder="Ask about Manjunath or any general question..."
-      autocomplete="off"
-    >
-    <button type="submit" class="ai-send-btn" id="drawer-send-btn" aria-label="Send message">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
-  </form>
+<aside aria-label="Ask Manjunath's AI" class="ai-drawer" id="ai-drawer">
+<div class="ai-chat-topbar">
+<div class="ai-status-group">
+<span class="ai-status-dot"></span>
+<div class="ai-status-meta">
+<span>Ask Manjunath's AI</span>
+<span class="ai-status-sub">Research Profile &amp; General Q&amp;A</span>
+</div>
+</div>
+<div style="display: flex; gap: 6px;">
+<button aria-label="Reset conversation" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="14"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+</button>
+<button aria-label="Close chat" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" type="button">
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+</button>
+</div>
+</div>
+<div aria-live="polite" class="ai-messages" id="drawer-messages"></div>
+<form class="ai-input-bar" id="drawer-chat-form">
+<input autocomplete="off" class="ai-input" id="drawer-chat-input" placeholder="Ask about Manjunath or any general question..." type="text"/>
+<button aria-label="Send message" class="ai-send-btn" id="drawer-send-btn" type="submit">
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+</button>
+</form>
 </aside>
-
-
 <!-- Interactive Scripts -->
 <script>
   /* =====================================================
@@ -1339,8 +1255,6 @@ You have two roles:
     resetChat();
   })();
 </script>
-
-
 <!-- Automatically highlight the navigation item for the section currently in view -->
 <script>
   (function initScrollAwareNavigation() {
@@ -1419,6 +1333,5 @@ You have two roles:
     }
   })();
 </script>
-
 </body>
 </html>
