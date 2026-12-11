@@ -29,6 +29,7 @@
       --side-margin: clamp(16px, 6vw, 84px);
       --section-width: min(calc(100% - (var(--side-margin) * 2)), var(--content-width));
       --nav-width: min(520px, 94vw);
+      --hero-stack-gap: 28px;
       --radius: 14px;
       --radius-sm: 6px;
       --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
@@ -82,23 +83,22 @@
 
     /* =========================================================
        1. SCREEN 1: FULL-BLEED HANLE OBSERVATORY HERO
+          Order: Header + Status Pill -> Nav Buttons -> Scroll Arrow
     ========================================================= */
-    .hero-screen {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      padding: clamp(44px, 8vh, 80px) var(--side-margin) 28px;
-      color: #ffffff;
+    .hero-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      min-height: 660px;
+      z-index: 0;
       background-image:
         linear-gradient(
           to bottom,
           rgba(6, 6, 8, 0.34) 0%,
           rgba(10, 10, 16, 0.56) 55%,
-          rgba(6, 6, 8, 0.78) 100%
+          rgba(6, 6, 8, 0.80) 100%
         ),
         url("images/hct.png");
       background-size: cover;
@@ -107,12 +107,17 @@
     }
 
     .hero-top {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
+      padding: clamp(48px, 9vh, 88px) var(--side-margin) 0;
+      color: #ffffff;
     }
 
     .hero-avatar {
@@ -134,7 +139,7 @@
       border-color: #ffffff;
     }
 
-    .hero-screen h1 {
+    .hero-top h1 {
       margin: 0 0 8px;
       font-size: clamp(2.2rem, 4.6vw, 3.5rem);
       font-weight: 700;
@@ -142,7 +147,7 @@
       text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
     }
 
-    .hero-screen .hero-sub {
+    .hero-top .hero-sub {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1rem, 1.8vw, 1.2rem);
       color: #ffffff;
@@ -162,7 +167,7 @@
       width: var(--nav-width);
       max-width: 100%;
       min-height: 42px;
-      margin: 16px auto 0;
+      margin: 18px auto 0;
       padding: 8px 18px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)), rgba(14, 15, 22, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -232,12 +237,16 @@
       transform: translateY(4px);
     }
 
-    /* Circular Scroll-Down Indicator */
+    /* Circular Scroll-Down Indicator (Equal Gap Below Nav Buttons) */
     .hero-scroll-zone {
-      padding: 24px 0 8px;
+      position: relative;
+      z-index: 2;
+      margin-top: var(--hero-stack-gap);
+      padding: 0 0 clamp(48px, 12vh, 130px);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
     }
 
     .scroll-down-link {
@@ -294,8 +303,9 @@
       position: absolute;
       bottom: 14px;
       left: 18px;
+      z-index: 3;
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.78);
       background: rgba(10, 11, 16, 0.65);
       backdrop-filter: blur(6px);
       padding: 5px 11px;
@@ -314,7 +324,7 @@
 
     /* =========================================================
        2. PERSISTENT STICKY PILL NAVIGATION
-          Dark glass on Hero -> Crisp White Pill on White Body
+          Positioned Above Scroll Arrow with Equal Spacing
     ========================================================= */
     nav.main-nav {
       display: flex;
@@ -324,7 +334,7 @@
       gap: 6px;
       width: var(--nav-width);
       max-width: 96vw;
-      margin: -32px auto 0;
+      margin: var(--hero-stack-gap) auto 0;
       padding: 8px 14px;
       background: rgba(10, 11, 16, 0.88);
       backdrop-filter: blur(18px);
@@ -494,6 +504,8 @@
        3. WHITE ACADEMIC CONTENT SECTIONS
     ========================================================= */
     .academic-body {
+      position: relative;
+      z-index: 2;
       background: var(--bg-white);
       padding-top: 36px;
     }
@@ -1386,6 +1398,10 @@
     }
 
     @media (max-width: 720px) {
+      :root {
+        --hero-stack-gap: 20px;
+      }
+
       .thesis-pillar-nav {
         grid-template-columns: 1fr;
       }
@@ -1413,47 +1429,34 @@
 
 <body>
 
-  <!-- SCREEN 1: YOUR ORIGINAL FULL-BLEED HANLE HERO -->
-  <header class="hero-screen" id="top">
-    <div class="hero-top">
-      <img
-        class="hero-avatar"
-        src="images/profile.jpg"
-        alt="Manjunath Bestha"
-        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#1e293b&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot;>MB</text></svg>');"
-      />
-      <h1>Manjunath Bestha</h1>
-      <p class="hero-sub">PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
-      <p class="hero-sub">Indian Institute of Astrophysics, Bengaluru</p>
-
-      <!-- Dynamic Thesis Status Pill with Silver Shimmer -->
-      <div class="live-banner" id="thesis-ticker" role="button" tabindex="0" title="Click to cycle thesis highlights">
-        <span class="pulse-dot"></span>
-        <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
-      </div>
-    </div>
-
-    <!-- Circular Scroll-Down Arrow -->
-    <div class="hero-scroll-zone">
-      <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
-        <span class="scroll-down-circle" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </span>
-        <span class="scroll-down-label">Scroll</span>
-      </a>
-    </div>
-
-    <!-- Dorje Angchuk Official X Account Credit -->
+  <!-- SCREEN 1 BACKDROP: FULL-BLEED HANLE IMAGE + CREDIT -->
+  <div class="hero-backdrop" id="hero-backdrop">
     <div class="bg-credit">
       Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
       <a href="https://x.com/dorje1974" target="_blank" rel="noopener noreferrer">Dorje Angchuk (@dorje1974)</a>
     </div>
+  </div>
+
+  <!-- HERO HEADER + THESIS STATUS PILL -->
+  <header class="hero-top" id="top">
+    <img
+      class="hero-avatar"
+      src="images/profile.jpg"
+      alt="Manjunath Bestha"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#1e293b&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot;>MB</text></svg>');"
+    />
+    <h1>Manjunath Bestha</h1>
+    <p class="hero-sub">PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
+    <p class="hero-sub">Indian Institute of Astrophysics, Bengaluru</p>
+
+    <!-- Dynamic Thesis Status Pill with Silver Shimmer -->
+    <div class="live-banner" id="thesis-ticker" role="button" tabindex="0" title="Click to cycle thesis highlights">
+      <span class="pulse-dot"></span>
+      <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
+    </div>
   </header>
 
-  <!-- YOUR STICKY PILL NAVIGATION (Adapts from Dark Glass to White Pill on Scroll) -->
+  <!-- STICKY PILL NAVIGATION (ABOVE SCROLL ARROW, EQUAL SPACING) -->
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <div class="nav-dropdown active" tabindex="0">
       <span class="active-sub">About</span>
@@ -1506,6 +1509,19 @@
       </div>
     </div>
   </nav>
+
+  <!-- CIRCULAR SCROLL-DOWN ARROW (BELOW NAV BUTTONS, EQUAL SPACING) -->
+  <div class="hero-scroll-zone">
+    <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
+      <span class="scroll-down-circle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </span>
+      <span class="scroll-down-label">Scroll</span>
+    </a>
+  </div>
 
   <!-- CRISP WHITE ACADEMIC BODY -->
   <main class="academic-body">
@@ -1960,7 +1976,7 @@
     /* 2. Sticky Nav Color Adaptation + Active Section Highlight */
     (function initNavBehavior() {
       const nav = document.getElementById("main-nav");
-      const hero = document.getElementById("top");
+      const hero = document.getElementById("hero-backdrop");
       if (!nav || !hero) return;
 
       const items = {
