@@ -12,25 +12,52 @@
        HOME PAGE DYNAMICS ONLY (Base theme lives in style.css)
     ===================================================== */
 
-    /* 1. Desktop Section-to-Section Scroll + Content-Sized Boxes with Background Gaps */
+    /* 1. Desktop Section-to-Section Scroll + Raised Nav + Scroll Indicator */
     @media (min-width: 769px) {
       html:has(body.home-page) {
         scroll-snap-type: y mandatory;
         scroll-padding-top: 96px;
       }
 
+      /* Compact hero header so <nav> sits higher and dropdowns never clip off-screen */
       body.home-page header {
         width: calc(100% - 32px);
         max-width: none;
-        min-height: calc(100vh - 96px);
-        margin: 12px auto 0;
-        padding: 36px 24px 16px;
+        min-height: auto;
+        margin: 0 auto;
+        padding: clamp(22px, 4.5vh, 48px) 24px 16px;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         scroll-snap-align: start;
         scroll-snap-stop: always;
+      }
+
+      body.home-page header img {
+        width: clamp(118px, 16.5vh, 152px);
+        height: clamp(118px, 16.5vh, 152px);
+        margin-bottom: 16px;
+      }
+
+      body.home-page header h1 {
+        font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+        margin-bottom: 8px;
+      }
+
+      body.home-page header p {
+        margin: 3px 0;
+        line-height: 1.5;
+      }
+
+      /* Keep dropdown items crisp and compact so even 6-item menus fit easily on laptops */
+      body.home-page nav .dropdown-content {
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+      }
+
+      body.home-page nav .dropdown-content a {
+        padding: 8px 13px;
       }
 
       body.home-page section {
@@ -47,7 +74,7 @@
       }
 
       body.home-page section#about {
-        margin-top: 12vh;
+        margin-top: 10vh;
         margin-bottom: 22vh;
       }
 
@@ -74,7 +101,7 @@
     body.home-page nav {
       position: sticky;
       top: 16px;
-      margin: 0 auto 24px;
+      margin: 4px auto 0;
       z-index: 9999;
     }
 
@@ -89,19 +116,96 @@
       margin-bottom: 0;
     }
 
-    /* 2. Current Status Pill with Slower Silver Shining Shimmer Sweep */
+    /* 2. Open Space Below Nav + Circular Scroll-Down Arrow */
+    .hero-scroll-zone {
+      min-height: clamp(220px, 36vh, 340px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: clamp(26px, 4.5vh, 44px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .scroll-down-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-muted, #cbd5e1);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-down-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 255, 255, 0.06);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-down-circle svg {
+      animation: scrollArrowFloat 2.8s ease-in-out infinite;
+    }
+
+    .scroll-down-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.72;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .scroll-down-link:hover .scroll-down-circle {
+      background: #ffffff;
+      color: #060608;
+      border-color: #ffffff;
+      transform: translateY(3px);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.25);
+    }
+
+    .scroll-down-link:hover .scroll-down-label {
+      opacity: 1;
+      color: #ffffff;
+    }
+
+    @keyframes scrollArrowFloat {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(3px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-scroll-zone {
+        min-height: 110px;
+        padding-bottom: 18px;
+      }
+    }
+
+    /* 3. Current Status Pill with Slower Silver Shining Shimmer Sweep */
     .live-banner {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin: 14px auto 0;
-      padding: 8px 18px;
+      margin: 12px auto 0;
+      padding: 7px 18px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
       border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 30px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #ffffff;
       box-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(8px);
@@ -165,7 +269,7 @@
       transform: translateY(4px);
     }
 
-    /* 3. Personal Branding Welcome & Slower Scroll-Triggered Reveal (Shared by About & Research) */
+    /* 4. Personal Branding Welcome & Slower Scroll-Triggered Reveal (Shared by About & Research) */
     .welcome-eyebrow {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
@@ -226,7 +330,7 @@
     .para-inner { overflow: hidden; }
     .para-inner p { margin: 0; }
 
-    /* 4. Slower Dynamic PhD Thesis Drawer */
+    /* 5. Slower Dynamic PhD Thesis Drawer */
     .thesis-actions {
       display: flex;
       align-items: center;
@@ -277,7 +381,7 @@
 
     .thesis-pillar-text.fading { opacity: 0; }
 
-    /* 5. Dynamic Research Interests Carousel (Slower Glide & Scroll Reveal) */
+    /* 6. Dynamic Research Interests Carousel (Slower Glide & Scroll Reveal) */
     .research-tabs {
       display: flex;
       justify-content: flex-start;
@@ -435,7 +539,7 @@
   </div>
 </header>
 
-<!-- PERSISTENT STICKY NAVIGATION (VISIBLE ON EVERY SCROLL) -->
+<!-- PERSISTENT STICKY NAVIGATION (RAISED SO DROPDOWNS STAY INSIDE VIEWPORT) -->
 <nav>
   <div class="nav-dropdown active" tabindex="0">
     <span class="active-sub">About</span>
@@ -484,6 +588,19 @@
     </div>
   </div>
 </nav>
+
+<!-- OPEN DROPDOWN CLEARANCE SPACE + CIRCULAR SCROLL-DOWN INDICATOR -->
+<div class="hero-scroll-zone">
+  <a href="#about" class="scroll-down-link" aria-label="Scroll down to About Me">
+    <span class="scroll-down-circle" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <polyline points="19 12 12 19 5 12"/>
+      </svg>
+    </span>
+    <span class="scroll-down-label">Scroll</span>
+  </a>
+</div>
 
 
 <!-- SECTION 1: WELCOME, ABOUT ME & DYNAMIC PHD THESIS -->
@@ -870,10 +987,8 @@
       }
     }
 
-    // About Me: deliberate 950ms stagger between blocks
     bindSectionReveal("about", 950);
 
-    // Research Interests: same smooth reveal + starts carousel when scrolled into view
     bindSectionReveal("research-interests", 850, () => {
       carouselInView = true;
       carouselPaused = false;
@@ -884,7 +999,6 @@
       }
     });
 
-    // Carousel Controls
     const carouselZone = document.getElementById("research-carousel-zone");
     const viewport = document.getElementById("research-viewport");
     const prevBtn = document.getElementById("carousel-prev");
