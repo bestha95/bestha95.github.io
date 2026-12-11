@@ -1,7 +1,4 @@
 <!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html data-theme="observatory" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -259,8 +256,7 @@
       font-weight: 400;
     }
 
-    .readable-copy p,
-    .thesis-pillar-text {
+    .readable-copy p {
       font-size: 1.02rem;
       line-height: 1.85;
       color: var(--text);
@@ -279,95 +275,7 @@
       max-width: 68ch;
     }
 
-    /* 5. Expandable PhD Thesis Drawer — FIXED TAB & CONTENT SIZES */
-    .thesis-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    #toggle-thesis-btn {
-      min-width: 248px;
-      justify-content: center;
-    }
-
-    .thesis-drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      transition:
-        grid-template-rows 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.8s ease,
-        margin-top 0.9s ease;
-    }
-
-    .thesis-drawer.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 22px;
-    }
-
-    .thesis-drawer-inner {
-      overflow: hidden;
-      background: var(--accent-glow);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .thesis-drawer-content {
-      padding: 22px 24px;
-    }
-
-    /* Fixed, equal-width thesis tabs */
-    .thesis-pillar-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-      width: 100%;
-    }
-
-    .thesis-pillar-nav .tab-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 10px;
-      font-size: 10.5px;
-      letter-spacing: 1.2px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Fixed minimum height so box does not shrink/grow across chapters */
-    .thesis-pillar-text {
-      margin: 0;
-      min-height: 5.8em;
-      transition: opacity 0.38s ease;
-    }
-
-    .thesis-pillar-text.fading { opacity: 0; }
-
-    @media (max-width: 720px) {
-      .thesis-pillar-nav {
-        grid-template-columns: 1fr;
-      }
-
-      .thesis-pillar-text {
-        min-height: 7.5em;
-      }
-
-      .live-banner {
-        min-height: 48px;
-        font-size: 0.78rem;
-        padding: 8px 14px;
-      }
-    }
-
-    /* 6. Transparent Outer Wrapper for Research Interests (Aligned with About Me Width) */
+    /* 5. Transparent Outer Wrapper for Research Interests (Aligned with About Me Width) */
     body.home-page section#research-interests {
       background: transparent;
       border: none;
@@ -396,6 +304,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
       margin-top: 26px;
+      align-items: stretch;
     }
 
     .research-interest-card {
@@ -416,6 +325,7 @@
       text-align: left;
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
     }
 
@@ -426,17 +336,21 @@
     }
 
     .research-interest-card h3 {
+      width: 100%;
       margin: 0 0 16px;
       color: var(--heading);
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.08rem;
+      text-align: left;
     }
 
     .research-interest-card p {
+      width: 100%;
       margin: 0 0 14px;
       font-size: 0.98rem;
       line-height: 1.8;
       color: var(--text);
+      text-align: left;
     }
 
     .research-interest-card .button {
@@ -444,13 +358,6 @@
       margin-top: auto;
       padding-top: 12px;
       align-self: flex-start;
-    }
-
-    @media (max-width: 960px) {
-      .research-interest-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
     }
 
     @media (max-width: 600px) {
@@ -463,35 +370,492 @@
       }
     }
 
-
-    /* Keep research-card text consistently left-aligned for easier reading */
-    body.home-page section#research-interests .research-interest-grid {
-      align-items: stretch;
+    /* =====================================================
+       6. RESEARCH HIGHLIGHTS SECTION (Matches research.html)
+    ===================================================== */
+    body.home-page section.research-wrapper {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-radius: 0;
+      padding: 12px 0 24px;
+      margin: 12vh auto;
+      counter-reset: research-counter;
     }
 
-    body.home-page section#research-interests .research-interest-card {
-      text-align: left;
-      align-items: flex-start;
+    body.home-page section.research-wrapper:hover {
+      border-color: transparent;
     }
 
-    body.home-page section#research-interests .research-interest-card h3,
-    body.home-page section#research-interests .research-interest-card p {
+    section.research-wrapper .section-header-bar {
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    section.research-wrapper .section-header-bar h2,
+    section.research-wrapper .center-text .small {
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    section.research-wrapper .center-text .small {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text, #e2e8f0);
+    }
+
+    .research-highlight {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 36px;
+      align-items: center;
+      margin: 0 auto 68px;
+      padding: 36px 38px;
+      scroll-margin-top: 105px;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.075) 0%,
+          rgba(255, 255, 255, 0.025) 100%
+        ),
+        rgba(14, 16, 24, 0.68);
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      counter-increment: research-counter;
+      overflow: hidden;
+
+      /* Scroll Reveal Initial State */
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .research-highlight:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .research-highlight:nth-of-type(even) {
+      grid-template-columns: 1.25fr 1fr;
+    }
+
+    .research-highlight:nth-of-type(even) .figure {
+      order: 2;
+    }
+
+    .research-highlight:nth-of-type(even) .highlight-text {
+      order: 1;
+    }
+
+    .research-highlight.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .research-highlight:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 255, 255, 0.06);
+      transform: translateY(-4px);
+    }
+
+    .research-highlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      opacity: 0.5;
+      transition: opacity 0.35s ease;
+    }
+
+    .research-highlight:hover::before {
+      opacity: 1;
+    }
+
+    .research-highlight::after {
+      content: "0" counter(research-counter);
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.06);
+      letter-spacing: 1px;
+      pointer-events: none;
+      transition: color 0.35s ease, transform 0.35s ease;
+    }
+
+    .research-highlight:hover::after {
+      color: rgba(255, 255, 255, 0.14);
+      transform: scale(1.05);
+    }
+
+    .research-highlight .figure {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      cursor: zoom-in;
+    }
+
+    .research-highlight .figure img {
+      display: block;
       width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .research-highlight .figure:hover img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    .research-highlight .figure::after {
+      content: "⤢ Enlarge Figure";
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+      background: rgba(10, 10, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .research-highlight .figure:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .highlight-text {
       text-align: left;
+      z-index: 1;
     }
 
-    body.home-page section#research-interests .research-interest-card .button {
-      align-self: flex-start;
+    .highlight-text h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.38rem;
+      line-height: 1.35;
+      color: var(--heading, #ffffff);
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-  
-/* Continuous About → Research → Publications → Contact page */
-html { scroll-behavior: smooth; }
-#about, #research-interests, #research-highlights, #publications, #contact,
-#adc-tmt, #hanle-dispersion, #mots-systematics, #kelt9b-feii, #mo-hrts, #elt-fiber,
-#journals, #proceedings, #manuscripts, #connect, #message { scroll-margin-top: 110px; }
-.continuous-section-divider { height: 1px; margin: 42px auto; max-width: 1100px; background: var(--border, rgba(255,255,255,.12)); opacity: .65; }
-.continuous-contact-section { width: 100%; }
+    .highlight-text p {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      color: var(--text, #d8dae8);
+    }
+
+    .highlight-text p.importance {
+      margin-top: 20px;
+      margin-bottom: 0;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 3px solid #ffffff;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--heading, #f2f4ff);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .highlight-text p.importance strong {
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    .research-highlight:target {
+      animation: targetPulse 1.8s ease-out;
+    }
+
+    @keyframes targetPulse {
+      0% { border-color: #ffffff; box-shadow: 0 0 35px rgba(255, 255, 255, 0.35); }
+      100% { border-color: var(--border, rgba(255, 255, 255, 0.14)); }
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 12, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10050;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox-overlay.active img {
+      transform: scale(1);
+    }
+
+    @media (max-width: 850px) {
+      .research-highlight,
+      .research-highlight:nth-of-type(even) {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 26px 22px;
+        margin-bottom: 44px;
+      }
+
+      .research-highlight:nth-of-type(even) .figure {
+        order: 1;
+      }
+
+      .research-highlight:nth-of-type(even) .highlight-text {
+        order: 2;
+      }
+
+      .highlight-text h3 {
+        font-size: 1.22rem;
+      }
+
+      .research-highlight::after {
+        font-size: 1.8rem;
+        top: 12px;
+        right: 16px;
+      }
+    }
+
+    /* =====================================================
+       7. PUBLICATIONS SECTION (Matches publications.html)
+    ===================================================== */
+    .publications-container {
+      width: var(--section-width, min(92%, var(--content-width)));
+      max-width: var(--content-width, 1080px);
+      margin: 12vh auto;
+      padding: 10px 0 40px;
+    }
+
+    .publications-intro {
+      max-width: 780px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .publications-intro p {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .publication-section {
+      margin-top: 50px;
+    }
+
+    .publication-section h2 {
+      position: relative;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 1.45rem;
+      margin-bottom: 25px;
+    }
+
+    .publication-section h2::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 65px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .publication-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .publication-card {
+      position: relative;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      background: rgba(12, 22, 42, 0.65);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+    }
+
+    .publication-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: rgba(16, 30, 56, 0.88);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .publication-title {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: normal;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: var(--heading);
+    }
+
+    .publication-authors {
+      display: block;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .my-name {
+      color: #93c5fd;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(96, 165, 250, 0.12);
+      white-space: nowrap;
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .publication-journal {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .publication-journal strong {
+      color: var(--accent-hover);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .publication-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+
+    .publication-link:hover {
+      background: var(--accent-royal);
+      color: #ffffff;
+      border-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .publication-status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+    }
+
+    .ads-box {
+      text-align: center;
+      margin-top: 50px;
+      padding: 35px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ads-box p {
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .publication-card {
+        padding: 20px;
+      }
+
+      .publication-title {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* =====================================================
+       8. CONTACT SECTION & CONTINUOUS SCROLL ANCHORS
+    ===================================================== */
+    html { scroll-behavior: smooth; }
+    #about, #research-interests, #research-highlights, #publications, #contact,
+    #adc-tmt, #hanle-dispersion, #mots-systematics, #kelt9b-feii, #mo-hrts, #elt-fiber,
+    #journals, #proceedings, #manuscripts, #connect, #message {
+      scroll-margin-top: 110px;
+    }
+
+    .continuous-contact-section {
+      width: 100%;
+      margin-top: 10vh;
+    }
+
+    body.home-page .continuous-contact-section section {
+      margin: 36px auto;
+    }
 </style>
 </head>
 <body class="home-page">
@@ -559,7 +923,7 @@ html { scroll-behavior: smooth; }
 <div class="hero-scroll-zone">
 <a aria-label="Scroll down to About Me" class="scroll-down-link" href="#about">
 <span aria-hidden="true" class="scroll-down-circle">
-<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
 <line x1="12" x2="12" y1="5" y2="19"></line>
 <polyline points="19 12 12 19 5 12"></polyline>
 </svg>
@@ -567,7 +931,7 @@ html { scroll-behavior: smooth; }
 <span class="scroll-down-label">Scroll</span>
 </a>
 </div>
-<!-- SECTION 1: CENTERED READER-FRIENDLY ABOUT ME & PHD THESIS OVERVIEW -->
+<!-- SECTION 1: CENTERED READER-FRIENDLY ABOUT ME -->
 <section id="about">
 <div class="section-header-bar">
 <h2>About Me</h2>
@@ -632,7 +996,7 @@ html { scroll-behavior: smooth; }
         characterize planetary atmospheric composition and develop
         practical techniques for more precise atmospheric measurements.
       </p>
-<a class="button" href="research.html">View Research Highlights →</a>
+<a class="button" href="#research-highlights">View Research Highlights →</a>
 </article>
 <article class="research-interest-card">
 <h3>Instrumentation</h3>
@@ -649,7 +1013,7 @@ html { scroll-behavior: smooth; }
         <strong>fiber positioning systems</strong> for extremely
         large telescopes.
       </p>
-<a class="button" href="research.html#adc-tmt">Explore TMT &amp; Fiber Designs →</a>
+<a class="button" href="#adc-tmt">Explore TMT &amp; Fiber Designs →</a>
 </article>
 <article class="research-interest-card">
 <h3>Observational Systematics</h3>
@@ -665,12 +1029,12 @@ html { scroll-behavior: smooth; }
         correcting these sources of variability to improve the
         reliability of atmospheric measurements.
       </p>
-<a class="button" href="publications.html">Read Related Papers →</a>
+<a class="button" href="#publications">Read Related Papers →</a>
 </article>
 </div>
 </section>
+<!-- SECTION 3: RESEARCH HIGHLIGHTS (Matches research.html) -->
 <section class="research-wrapper" id="research-highlights">
-<!-- In-Section Header Bar with Quick Subsection Switcher -->
 <div class="section-header-bar">
 <h2>Selected Doctoral Research</h2>
 <div class="subsection-switcher" tabindex="0">
@@ -842,10 +1206,11 @@ html { scroll-behavior: smooth; }
       </p>
 </div>
 </div>
-</section><main class="publications-container" id="publications">
-<!-- In-Section Header Bar with Quick Subsection Switcher -->
+</section>
+<!-- SECTION 4: PUBLICATIONS (Matches publications.html) -->
+<main class="publications-container" id="publications">
 <div class="section-header-bar" style="margin-bottom: 35px;">
-<h2>Overview</h2>
+<h2>Publications</h2>
 <div class="subsection-switcher" tabindex="0">
 <span class="subsection-switcher-btn">Jump to Section ▾</span>
 <div class="dropdown-content">
@@ -873,9 +1238,7 @@ html { scroll-behavior: smooth; }
       spectroscopic facilities.
     </p>
 </div>
-<!-- =========================
-     JOURNAL ARTICLES
-  ========================= -->
+<!-- JOURNAL ARTICLES -->
 <div class="publication-section" id="journals">
 <h2>Journal Articles</h2>
 <ul class="publication-list">
@@ -889,7 +1252,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>RAS Techniques and Instruments (RASTI)</strong>
 </span>
-<a class="publication-link" href="https://academic.oup.com/rasti/article/doi/10.1093/rasti/rzaf057/8327618" target="_blank">
+<a class="publication-link" href="https://academic.oup.com/rasti/article/doi/10.1093/rasti/rzaf057/8327618" rel="noopener noreferrer" target="_blank">
           Read Journal Article →
         </a>
 </li>
@@ -903,7 +1266,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>A&amp;A Letters</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1051/0004-6361/202661622" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1051/0004-6361/202661622" rel="noopener noreferrer" target="_blank">
           Read Journal Article →
         </a>
 </li>
@@ -918,15 +1281,13 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>arXiv</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.48550/arXiv.2504.03974" target="_blank">
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2504.03974" rel="noopener noreferrer" target="_blank">
           View on arXiv →
         </a>
 </li>
 </ul>
 </div>
-<!-- =========================
-     CONFERENCE PROCEEDINGS
-  ========================= -->
+<!-- CONFERENCE PROCEEDINGS -->
 <div class="publication-section" id="proceedings">
 <h2>Conference Proceedings &amp; Other Publications</h2>
 <ul class="publication-list">
@@ -940,7 +1301,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE</strong>
 </span>
-<a class="publication-link" href="https://arxiv.org/abs/2608.06749" target="_blank">
+<a class="publication-link" href="https://arxiv.org/abs/2608.06749" rel="noopener noreferrer" target="_blank">
           View on arXiv →
         </a>
 </li>
@@ -955,7 +1316,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1117/12.3064331" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1117/12.3064331" rel="noopener noreferrer" target="_blank">
           Read Publication →
         </a>
 </li>
@@ -970,7 +1331,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1117/12.3064406" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1117/12.3064406" rel="noopener noreferrer" target="_blank">
           Read Publication →
         </a>
 </li>
@@ -983,7 +1344,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Springer / arXiv</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.48550/arXiv.2509.17300" target="_blank">
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2509.17300" rel="noopener noreferrer" target="_blank">
           View on arXiv →
         </a>
 </li>
@@ -997,7 +1358,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>arXiv</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20423" target="_blank">
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20423" rel="noopener noreferrer" target="_blank">
           View on arXiv →
         </a>
 </li>
@@ -1012,7 +1373,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>arXiv</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20559" target="_blank">
+<a class="publication-link" href="https://doi.org/10.48550/arXiv.2510.20559" rel="noopener noreferrer" target="_blank">
           View on arXiv →
         </a>
 </li>
@@ -1027,7 +1388,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1117/12.3019098" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1117/12.3019098" rel="noopener noreferrer" target="_blank">
           Read Publication →
         </a>
 </li>
@@ -1042,7 +1403,7 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE 13099</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1117/12.3019070" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1117/12.3019070" rel="noopener noreferrer" target="_blank">
           Read Publication →
         </a>
 </li>
@@ -1057,15 +1418,13 @@ html { scroll-behavior: smooth; }
 <span class="publication-journal">
 <strong>Proc. SPIE</strong>
 </span>
-<a class="publication-link" href="https://doi.org/10.1117/12.2677192" target="_blank">
+<a class="publication-link" href="https://doi.org/10.1117/12.2677192" rel="noopener noreferrer" target="_blank">
           Read Publication →
         </a>
 </li>
 </ul>
 </div>
-<!-- =========================
-     MANUSCRIPTS
-  ========================= -->
+<!-- MANUSCRIPTS -->
 <div class="publication-section" id="manuscripts">
 <h2>Manuscripts in Preparation</h2>
 <ul class="publication-list">
@@ -1097,11 +1456,14 @@ html { scroll-behavior: smooth; }
 <!-- NASA ADS -->
 <div class="ads-box">
 <p>For a complete and up-to-date list of publications:</p>
-<a class="button" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&amp;fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&amp;q=%20author%3A%22Bestha%2CManjunath%22&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" target="_blank">
+<a class="button" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&amp;fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&amp;q=%20author%3A%22Bestha%2CManjunath%22&amp;sort=date%20desc%2C%20bibcode%20desc&amp;p_=0" rel="noopener noreferrer" target="_blank">
       NASA ADS Publication List →
     </a>
 </div>
-</main><div class="continuous-contact-section" id="contact"><section id="connect">
+</main>
+<!-- SECTION 5: CONTACT (Matches contact.html) -->
+<div class="continuous-contact-section" id="contact">
+<section id="connect">
 <div class="section-header-bar">
 <h2>Direct Channels</h2>
 <div class="subsection-switcher" tabindex="0">
@@ -1125,34 +1487,30 @@ html { scroll-behavior: smooth; }
 <p class="center-text" style="margin-bottom: 30px;">
     You can reach out via email or connect with me through professional academic networks and repositories below.
   </p>
-<!-- 4-Column Grid for Professional Links -->
 <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-<!-- Email -->
 <a class="card" href="mailto:bestha95@gmail.com" style="text-align: center; text-decoration: none;">
 <div class="icon-circle">✉</div>
 <h3>Email</h3>
 <p style="font-size: 0.85rem; word-break: break-all;">bestha95@gmail.com</p>
 </a>
-<!-- Google Scholar -->
-<a class="card" href="https://scholar.google.com/citations?hl=en&amp;user=hmMUeOAAAAAJ" style="text-align: center; text-decoration: none;" target="_blank">
+<a class="card" href="https://scholar.google.com/citations?hl=en&amp;user=hmMUeOAAAAAJ" rel="noopener noreferrer" style="text-align: center; text-decoration: none;" target="_blank">
 <div class="icon-circle">🎓</div>
 <h3>Google Scholar</h3>
 <p style="font-size: 0.85rem;">Publications &amp; Citations</p>
 </a>
-<!-- LinkedIn -->
-<a class="card" href="https://www.linkedin.com/in/manjunath-bestha/" style="text-align: center; text-decoration: none;" target="_blank">
+<a class="card" href="https://www.linkedin.com/in/manjunath-bestha/" rel="noopener noreferrer" style="text-align: center; text-decoration: none;" target="_blank">
 <div class="icon-circle">in</div>
 <h3>LinkedIn</h3>
 <p style="font-size: 0.85rem;">Professional Network</p>
 </a>
-<!-- GitHub -->
-<a class="card" href="https://github.com/bestha95" style="text-align: center; text-decoration: none;" target="_blank">
+<a class="card" href="https://github.com/bestha95" rel="noopener noreferrer" style="text-align: center; text-decoration: none;" target="_blank">
 <div class="icon-circle">git</div>
 <h3>GitHub</h3>
 <p style="font-size: 0.85rem;">Code &amp; Pipelines</p>
 </a>
 </div>
-</section><section id="message">
+</section>
+<section id="message">
 <h2>Leave a Message</h2>
 <p>
     If you’d like to share a thought, ask something regarding my research, or just say hi, feel free
@@ -1171,9 +1529,13 @@ html { scroll-behavior: smooth; }
       Send Message ➔
     </button>
 </form>
-</section></div><div aria-hidden="true" class="lightbox-overlay" id="figure-lightbox">
+</section>
+</div>
+<!-- Lightbox Container for Enlarging Research Figures -->
+<div aria-hidden="true" class="lightbox-overlay" id="figure-lightbox">
 <img alt="Enlarged Research Figure" id="lightbox-img" src=""/>
-</div><footer>
+</div>
+<footer>
 <p>© Manjunath Bestha</p>
 </footer>
 <!-- Background Image Credit (Bottom-Left) -->
@@ -1185,7 +1547,7 @@ html { scroll-behavior: smooth; }
 </div>
 <!-- Compact Floating Right-Side "Ask AI" Tab -->
 <button aria-label="Toggle AI Assistant" class="ai-fab" id="ai-fab" type="button">
-<svg aria-hidden="true" fill="none" height="16" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M10 9h4"></path></svg>
+<svg aria-hidden="true" fill="none" height="16" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v4"></path><path d="M10 9h4"></path></svg>
 <span>Ask AI</span>
 </button>
 <!-- Floating Glassmorphic AI Chat Drawer -->
@@ -1200,10 +1562,10 @@ html { scroll-behavior: smooth; }
 </div>
 <div style="display: flex; gap: 6px;">
 <button aria-label="Reset conversation" class="ai-icon-btn" id="drawer-reset-btn" title="Reset conversation" type="button">
-<svg aria-hidden="true" fill="none" height="14" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="14"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="#38bdf8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="14"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
 </button>
 <button aria-label="Close chat" class="ai-icon-btn" id="drawer-close-btn" title="Close chat" type="button">
-<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
+<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="14"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg>
 </button>
 </div>
 </div>
@@ -1211,7 +1573,7 @@ html { scroll-behavior: smooth; }
 <form class="ai-input-bar" id="drawer-chat-form">
 <input autocomplete="off" class="ai-input" id="drawer-chat-input" placeholder="Ask about Manjunath or any general question..." type="text"/>
 <button aria-label="Send message" class="ai-send-btn" id="drawer-send-btn" type="submit">
-<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
 </button>
 </form>
 </aside>
@@ -1251,8 +1613,6 @@ html { scroll-behavior: smooth; }
 
   /* =====================================================
      2. NATURAL, RESPONSIVE PAGE SCROLLING
-        Keep normal wheel/trackpad scrolling responsive; smooth only
-        in-page navigation links.
   ===================================================== */
   (function initResponsiveScroll() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1279,7 +1639,7 @@ html { scroll-behavior: smooth; }
   })();
 
   /* =====================================================
-     4. BACKGROUND CREDIT FADE-OUT
+     3. BACKGROUND CREDIT FADE-OUT
   ===================================================== */
   window.addEventListener("load", function () {
     const credit = document.querySelector(".bg-credit");
@@ -1293,7 +1653,7 @@ html { scroll-behavior: smooth; }
   });
 
   /* =====================================================
-     5. 3-TIER HYBRID AI ASSISTANT
+     4. 3-TIER HYBRID AI ASSISTANT
   ===================================================== */
   (function initAIAssistant() {
     const GEMINI_PROXY_URL = "";
@@ -1783,9 +2143,8 @@ You have two roles:
     resetChat();
   })();
 </script>
-<!-- Automatically highlight the navigation item for the section currently in view -->
 <script>
-  // 1. Scroll-Triggered Reveal for Research Highlight Cards
+  // Scroll-Triggered Reveal & Lightbox for Research Highlight Cards
   document.addEventListener("DOMContentLoaded", function () {
     const cards = document.querySelectorAll(".research-highlight");
 
@@ -1803,7 +2162,6 @@ You have two roles:
 
     cards.forEach((card) => observer.observe(card));
 
-    // 2. Click-to-Enlarge Figure Lightbox
     const lightbox = document.getElementById("figure-lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const figures = document.querySelectorAll(".research-highlight .figure img");
@@ -1829,65 +2187,67 @@ You have two roles:
       }
     });
   });
-</script><script>
-(function initScrollAwareNavigation() {
-  const nav = document.querySelector('body.home-page nav');
-  if (!nav) return;
-  const items = {
-    about: nav.querySelector('.nav-dropdown:nth-child(1)'),
-    research: nav.querySelector('.nav-dropdown:nth-child(2)'),
-    publications: nav.querySelector('.nav-dropdown:nth-child(3)'),
-    more: nav.querySelector('.nav-dropdown.more-menu')
-  };
-  function setActive(name) {
-    Object.entries(items).forEach(([key, item]) => {
-      if (item) item.classList.toggle('active', key === name);
-    });
-    const aboutLabel = items.about?.querySelector(':scope > span');
-    const moreLabel = items.more?.querySelector(':scope > span');
-    const researchTop = items.research?.querySelector(':scope > a');
-    const publicationsTop = items.publications?.querySelector(':scope > a');
-    if (aboutLabel) aboutLabel.classList.toggle('active-sub', name === 'about');
-    if (moreLabel) moreLabel.classList.toggle('active-sub', name === 'more');
-    if (researchTop) researchTop.classList.toggle('active', name === 'research');
-    if (publicationsTop) publicationsTop.classList.toggle('active', name === 'publications');
-    nav.querySelectorAll('.dropdown-content a').forEach(link => link.classList.remove('active-sub'));
-    if (name === 'about') nav.querySelector('.nav-dropdown:nth-child(1) a[href="#about"]')?.classList.add('active-sub');
-    if (name === 'research') nav.querySelector('.nav-dropdown:nth-child(2) a[href="#adc-tmt"]')?.classList.add('active-sub');
-    if (name === 'publications') nav.querySelector('.nav-dropdown:nth-child(3) a[href="#journals"]')?.classList.add('active-sub');
-    if (name === 'more') nav.querySelector('.more-menu a[href="#contact"]')?.classList.add('active-sub');
-  }
-  const sections = [
-    { element: document.getElementById('about'), name: 'about' },
-    { element: document.getElementById('research-highlights'), name: 'research' },
-    { element: document.getElementById('publications'), name: 'publications' },
-    { element: document.getElementById('contact'), name: 'more' },
-    { element: document.querySelector('body.home-page footer'), name: 'more' }
-  ].filter(x => x.element);
-  setActive('about');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio);
-      if (!visible.length) return;
-      const match = sections.find(x => x.element === visible[0].target);
-      if (match) setActive(match.name);
-    }, { rootMargin: '-38% 0px -45% 0px', threshold: [0, .1, .25, .5] });
-    sections.forEach(x => observer.observe(x.element));
-  } else {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const marker = window.innerHeight * .48;
-        let current = sections[0];
-        sections.forEach(x => { if (x.element.getBoundingClientRect().top <= marker) current = x; });
-        if (current) setActive(current.name);
-        ticking = false;
+</script>
+<script>
+  // Automatically highlight the navigation item for the section currently in view
+  (function initScrollAwareNavigation() {
+    const nav = document.querySelector('body.home-page nav');
+    if (!nav) return;
+    const items = {
+      about: nav.querySelector('.nav-dropdown:nth-child(1)'),
+      research: nav.querySelector('.nav-dropdown:nth-child(2)'),
+      publications: nav.querySelector('.nav-dropdown:nth-child(3)'),
+      more: nav.querySelector('.nav-dropdown.more-menu')
+    };
+    function setActive(name) {
+      Object.entries(items).forEach(([key, item]) => {
+        if (item) item.classList.toggle('active', key === name);
       });
-    }, { passive: true });
-  }
-})();
+      const aboutLabel = items.about?.querySelector(':scope > span');
+      const moreLabel = items.more?.querySelector(':scope > span');
+      const researchTop = items.research?.querySelector(':scope > a');
+      const publicationsTop = items.publications?.querySelector(':scope > a');
+      if (aboutLabel) aboutLabel.classList.toggle('active-sub', name === 'about');
+      if (moreLabel) moreLabel.classList.toggle('active-sub', name === 'more');
+      if (researchTop) researchTop.classList.toggle('active', name === 'research');
+      if (publicationsTop) publicationsTop.classList.toggle('active', name === 'publications');
+      nav.querySelectorAll('.dropdown-content a').forEach(link => link.classList.remove('active-sub'));
+      if (name === 'about') nav.querySelector('.nav-dropdown:nth-child(1) a[href="#about"]')?.classList.add('active-sub');
+      if (name === 'research') nav.querySelector('.nav-dropdown:nth-child(2) a[href="#adc-tmt"]')?.classList.add('active-sub');
+      if (name === 'publications') nav.querySelector('.nav-dropdown:nth-child(3) a[href="#journals"]')?.classList.add('active-sub');
+      if (name === 'more') nav.querySelector('.more-menu a[href="#contact"]')?.classList.add('active-sub');
+    }
+    const sections = [
+      { element: document.getElementById('about'), name: 'about' },
+      { element: document.getElementById('research-highlights'), name: 'research' },
+      { element: document.getElementById('publications'), name: 'publications' },
+      { element: document.getElementById('contact'), name: 'more' },
+      { element: document.querySelector('body.home-page footer'), name: 'more' }
+    ].filter(x => x.element);
+    setActive('about');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio);
+        if (!visible.length) return;
+        const match = sections.find(x => x.element === visible[0].target);
+        if (match) setActive(match.name);
+      }, { rootMargin: '-38% 0px -45% 0px', threshold: [0, .1, .25, .5] });
+      sections.forEach(x => observer.observe(x.element));
+    } else {
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const marker = window.innerHeight * .48;
+          let current = sections[0];
+          sections.forEach(x => { if (x.element.getBoundingClientRect().top <= marker) current = x; });
+          if (current) setActive(current.name);
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  })();
 </script>
 </body>
 </html>
