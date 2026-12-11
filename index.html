@@ -39,7 +39,7 @@
   <script src="theme.js"></script>
   <!-- <script src="ai-chat.js" defer></script> -->
 
-  <style>
+    <style>
     .academic-body {
       padding-top: 20px !important;
     }
@@ -95,6 +95,15 @@
     .bg-credit:hover {
       opacity: 1 !important;
       pointer-events: auto;
+    }
+
+    /* Position scroll arrow right at the border between the hero screen and the content section */
+    .hero-scroll-zone {
+      position: relative;
+      z-index: 3;
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+      margin-bottom: 0 !important;
     }
   </style>
 </head>
@@ -320,22 +329,27 @@
   </footer>
 
   <script>
-    /* 0. Keep First Screen Clean (Zero White Box on Front Page) & Start Content on Next Screen */
+            /* 0. Keep First Screen Clean & Place Scroll Arrow Right at the Content Border */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
+      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-      if (!backdrop || !mainBody) return;
+      if (!backdrop || !scrollZone || !mainBody) return;
 
       function syncLayout() {
+        scrollZone.style.marginTop = "";
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
 
         if (window.innerWidth > 768) {
-          const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
-          if (naturalBodyTop < vh) {
-            mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
+          const currentTop = mainBody.getBoundingClientRect().top + window.scrollY;
+          if (currentTop < vh) {
+            const extra = Math.ceil(vh - currentTop);
+            const zoneHeight = scrollZone.getBoundingClientRect().height || 76;
+            scrollZone.style.marginTop = `${Math.max(20, extra - zoneHeight)}px`;
           }
-          backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
+          const finalTop = mainBody.getBoundingClientRect().top + window.scrollY;
+          backdrop.style.height = `${Math.max(vh, finalTop)}px`;
         } else {
           const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
           backdrop.style.height = `${heroBottom}px`;
