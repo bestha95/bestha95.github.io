@@ -5,9 +5,9 @@
   <title>Manjunath Bestha | Exoplanets &amp; Instrumentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta name="description" content="Manjunath Bestha — Astronomer working on astronomical instrumentation, broadband ADCs, and exoplanet spectroscopy." />
+  <!-- SEO & SCHEMA TAGS -->
+  <meta name="description" content="Manjunath Bestha — PhD Candidate at the Indian Institute of Astrophysics researching astronomical instrumentation, broadband ADCs, and exoplanet spectroscopy." />
   <link rel="canonical" href="https://bestha95.github.io/" />
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -15,7 +15,7 @@
     "name": "Manjunath Bestha",
     "url": "https://bestha95.github.io/",
     "email": "mailto:bestha95@gmail.com",
-    "jobTitle": "Astronomer and Researcher in Astronomical Instrumentation",
+    "jobTitle": "PhD Candidate in Astronomy and Astrophysics",
     "affiliation": [
       {
         "@type": "Organization",
@@ -37,570 +37,251 @@
 
   <link rel="stylesheet" href="style.css" />
   <script src="theme.js"></script>
+  <!-- <script src="ai-chat.js" defer></script> -->
 
-  <!-- Homepage-specific refinements -->
   <style>
-    html {
-      scroll-behavior: smooth;
-      scroll-snap-type: none !important;
-    }
-
-    body {
-      scroll-snap-type: none !important;
-    }
-
-    /* Gradual Hanle background shading */
-    .hero-backdrop {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .hero-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: #000;
+    /* Slow fade/shade on Mr. Dorje's photo credit after page load */
+    .bg-credit.dorje-fade {
       opacity: 0;
+      transition: opacity 2.6s ease-in-out;
       pointer-events: none;
-      transition: opacity 0.08s linear;
     }
-
-    .hero-backdrop .bg-credit {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Smooth anchor navigation */
-    #about,
-    #research-interests {
-      scroll-margin-top: 95px;
-    }
-
-    /* Ensure the thesis drawer remains interactive */
-    .thesis-drawer {
-      transition: max-height 0.5s ease, opacity 0.4s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .hero-shade,
-      .thesis-drawer {
-        transition: none;
-      }
+    .bg-credit:hover {
+      opacity: 1 !important;
+      pointer-events: auto;
     }
   </style>
 </head>
 
 <body class="home-page">
 
-  <!-- ==========================================
-       HERO BACKGROUND: HIMALAYAN CHANDRA TELESCOPE
-       ========================================== -->
-
+  <!-- SCREEN 1 BACKDROP: FULL-BLEED 100VH HANLE IMAGE + CREDIT -->
   <div class="hero-backdrop" id="hero-backdrop">
-
-    <!-- Scroll-controlled darkening layer -->
-    <div class="hero-shade" id="hero-shade"></div>
-
-    <div class="bg-credit">
+    <div class="bg-credit" id="dorje-credit">
       Background: Himalayan Chandra Telescope (IAO Hanle) — Photo by
-      <a href="https://x.com/dorje1974"
-         target="_blank"
-         rel="noopener noreferrer">
-        Dorje Angchuk (@dorje1974)
-      </a>
+      <a href="https://x.com/dorje1974" target="_blank" rel="noopener noreferrer">Dorje Angchuk (@dorje1974)</a>
     </div>
-
   </div>
 
-
-  <!-- ==========================================
-       HERO HEADER
-       ========================================== -->
-
+  <!-- HERO HEADER + THESIS STATUS PILL -->
   <header class="hero-top" id="top">
-
     <img
       class="hero-avatar"
       src="images/profile.jpg"
       alt="Manjunath Bestha"
-      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#1e293b&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot;>MB</text></svg>');"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 200 200&quot;><rect width=&quot;200&quot; height=&quot;200&quot; fill=&quot;#1e293b&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;#ffffff&quot; font-family=&quot;Space Grotesk, sans-serif&quot; font-size=&quot;64&quot; font-weight=&quot;700&quot;>MB</text></svg>');"
     />
-
     <h1>Manjunath Bestha</h1>
+    <p class="hero-sub">PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy</p>
+    <p class="hero-sub">Indian Institute of Astrophysics, Bengaluru</p>
 
-    <p class="hero-sub">
-      PhD Candidate · Astronomical Instrumentation &amp; Exoplanet Spectroscopy
-    </p>
-
-    <p class="hero-sub">
-      Indian Institute of Astrophysics, Bengaluru
-    </p>
-
-    <!-- Thesis status ticker -->
-    <div
-      class="live-banner"
-      id="thesis-ticker"
-      role="button"
-      tabindex="0"
-      title="Click to cycle thesis highlights">
-
+    <!-- Dynamic Thesis Status Pill with Silver Shimmer -->
+    <div class="live-banner" id="thesis-ticker" role="button" tabindex="0" title="Click to cycle thesis highlights">
       <span class="pulse-dot"></span>
-
-      <span id="thesis-ticker-text">
-        PhD Thesis Submitted — Awaiting Defense (2026)
-      </span>
-
+      <span id="thesis-ticker-text">PhD Thesis Submitted — Awaiting Defense (2026)</span>
     </div>
-
   </header>
 
-
-  <!-- ==========================================
-       MAIN NAVIGATION
-       ========================================== -->
-
+  <!-- STICKY PILL NAVIGATION (WITH MOON/NO-MOON TOGGLE) -->
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-
     <div class="nav-dropdown active" tabindex="0">
-      <a href="#about" class="active-sub">About</a>
-
+      <span class="active-sub">About</span>
       <div class="dropdown-content">
         <span class="dropdown-label">On This Page</span>
-        <a href="#about">About Me</a>
+        <a class="active-sub" href="#about">About Me</a>
         <a href="#research-interests">Research Interests</a>
       </div>
     </div>
 
-
     <div class="nav-dropdown" tabindex="0">
-      <a href="#research-interests">Research Interests</a>
-
+      <a href="research.html">Research</a>
       <div class="dropdown-content">
-        <span class="dropdown-label">Research Areas</span>
-        <a href="#research-interests">Exoplanet Atmospheres</a>
-        <a href="#research-interests">Astronomical Instrumentation</a>
-        <a href="#research-interests">Observational Systematics</a>
+        <span class="dropdown-label">Research Highlights</span>
+        <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
+        <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+        <a href="research.html#mots-systematics">Transmission Systematics</a>
+        <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
+        <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
+        <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
         <div class="dropdown-divider"></div>
-        <a href="research.html">Open Full Research Page →</a>
+        <a href="research.html">Open Full Research Page</a>
       </div>
     </div>
 
+    <div class="nav-dropdown" tabindex="0">
+      <a href="publications.html">Publications</a>
+      <div class="dropdown-content">
+        <span class="dropdown-label">Publications</span>
+        <a href="publications.html#journals">Journal Articles</a>
+        <a href="publications.html#proceedings">Conference Proceedings</a>
+        <a href="publications.html#manuscripts">Manuscripts in Prep</a>
+        <div class="dropdown-divider"></div>
+        <a href="publications.html">Open Full Publications Page</a>
+      </div>
+    </div>
 
     <div class="nav-dropdown more-menu" tabindex="0">
       <span>More</span>
-
       <div class="dropdown-content">
         <span class="dropdown-label">Explore More</span>
-
-        <a href="publications.html">Publications</a>
         <a href="thoughts.html">Thoughts</a>
         <a href="achievements.html">Honors &amp; Recognitions</a>
         <a href="gallery.html">Gallery</a>
         <a href="ul.html">Useful Links</a>
-
         <div class="dropdown-divider"></div>
-
-        <span class="dropdown-label">Quick Access</span>
-
-        <a href="cv/cv.pdf"
-           target="_blank"
-           rel="noopener noreferrer">
-          Download Full CV (PDF)
-        </a>
-
-        <a href="mailto:bestha95@gmail.com">
-          Contact Me
-        </a>
-
+        <span class="dropdown-label">Quick Navigation</span>
+        <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
+        <a href="contact.html">Get in Touch</a>
       </div>
     </div>
-
 
     <button
       type="button"
       class="theme-toggle-btn"
       id="theme-toggle-btn"
       aria-label="Toggle dark and white theme"
-      title="Switch to Dark Theme">
-    </button>
-
+      title="Switch to Dark Theme"
+    ></button>
   </nav>
 
-
-  <!-- ==========================================
-       HERO SCROLL ARROW
-       ========================================== -->
-
+  <!-- CIRCULAR SCROLL-DOWN ARROW AT THE BOTTOM EDGE OF THE HERO IMAGE -->
   <div class="hero-scroll-zone" id="hero-scroll-zone">
-
-    <a class="scroll-down-link"
-       href="#about"
-       aria-label="Scroll down to About Me">
-
+    <a class="scroll-down-link" href="#about" aria-label="Scroll down to About Me">
       <span class="scroll-down-circle" aria-hidden="true">
-
-        <svg width="20"
-             height="20"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <polyline points="19 12 12 19 5 12"></polyline>
-
         </svg>
-
       </span>
-
       <span class="scroll-down-label">Scroll</span>
-
     </a>
-
   </div>
 
-
-  <!-- ==========================================
-       ACADEMIC CONTENT
-       ========================================== -->
-
+  <!-- CRISP WHITE / DARK ACADEMIC BODY (UP TO RESEARCH INTERESTS) -->
   <main class="academic-body">
 
-
-    <!-- ==========================================
-         SECTION 1: ABOUT ME
-         ========================================== -->
-
+    <!-- SECTION 1: ABOUT ME & PHD THESIS DRAWER -->
     <section class="content-section" id="about">
-
       <div class="section-header-bar">
-
         <h2>About Me</h2>
-
         <div class="subsection-switcher" tabindex="0">
-
-          <span class="subsection-switcher-btn">
-            Jump to Section ▾
-          </span>
-
+          <span class="subsection-switcher-btn">Jump to Section ▾</span>
           <div class="dropdown-content">
-
             <span class="dropdown-label">On This Page</span>
-
             <a href="#about">About Me</a>
             <a href="#research-interests">Research Interests</a>
-
+            <div class="dropdown-divider"></div>
+            <span class="dropdown-label">Other Pages</span>
+            <a href="research.html">Research Highlights</a>
+            <a href="publications.html">Publications</a>
+            <a href="contact.html">Get in Touch</a>
           </div>
-
         </div>
-
       </div>
 
-
       <div class="readable-copy">
-
-        <p class="greeting-heading">
-          Hi there! 👋
-        </p>
-
+        <p class="greeting-heading">Hi there! 👋</p>
         <p class="intro-lead">
-
           I'm an astronomer working at the intersection of
           <strong>astronomical instrumentation</strong> and
           <strong>exoplanet science</strong>, with a particular interest in
           studying planetary atmospheres through ground-based spectroscopy.
-
         </p>
-
-
         <p>
-
           In my observational work, I use ground-based telescopes to measure
           the physical and chemical properties of distant exoplanets. Alongside
           observations, I design and simulate astronomical instruments—bringing
           together optical engineering, mechanical design, and data analysis.
-
         </p>
-
-
         <p>
-
           I completed the Integrated M.Tech–PhD program in Astronomical
-          Instrumentation at the
-          <strong>Indian Institute of Astrophysics (IIA)</strong>,
+          Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
           Bengaluru, and have submitted my PhD thesis to the
-          <strong>University of Calcutta</strong>.
-          I am currently awaiting my thesis defense.
-
+          <strong>University of Calcutta</strong>. I am currently awaiting my
+          thesis defense.
         </p>
-
-
-        <!-- Thesis actions -->
 
         <div class="thesis-actions">
-
-          <button
-            type="button"
-            id="toggle-thesis-btn"
-            aria-expanded="false">
-
-            About My PhD Thesis ▾
-
-          </button>
-
-          <a class="button" href="research.html">
-            Explore Full Research →
-          </a>
-
+          <button type="button" id="toggle-thesis-btn" aria-expanded="false">About My PhD Thesis ▾</button>
+          <a class="button" href="research.html">Explore Full Research →</a>
         </div>
-
-
-        <!-- Expandable thesis drawer -->
 
         <div class="thesis-drawer" id="thesis-drawer">
-
           <div class="thesis-drawer-inner">
-
             <div class="thesis-drawer-content">
-
-
               <div class="thesis-pillar-nav" role="tablist">
-
-                <button
-                  type="button"
-                  class="tab-btn active-tab"
-                  onclick="selectThesisPillar(0)"
-                  role="tab"
-                  aria-selected="true">
-
-                  HROS–TMT ADC
-
-                </button>
-
-
-                <button
-                  type="button"
-                  class="tab-btn"
-                  onclick="selectThesisPillar(1)"
-                  role="tab"
-                  aria-selected="false">
-
-                  Exoplanets &amp; Systematics
-
-                </button>
-
-
-                <button
-                  type="button"
-                  class="tab-btn"
-                  onclick="selectThesisPillar(2)"
-                  role="tab"
-                  aria-selected="false">
-
-                  ELT Fiber Positioning
-
-                </button>
-
+                <button type="button" class="tab-btn active-tab" onclick="selectThesisPillar(0)">HROS–TMT ADC</button>
+                <button type="button" class="tab-btn" onclick="selectThesisPillar(1)">Exoplanets &amp; Systematics</button>
+                <button type="button" class="tab-btn" onclick="selectThesisPillar(2)">ELT Fiber Positioning</button>
               </div>
-
-
-              <p class="thesis-pillar-text"
-                 id="thesis-pillar-text">
-
-                Designed and optimized a broadband Atmospheric Dispersion
-                Corrector (ADC) for the High-Resolution Optical Spectrograph
-                on the Thirty Meter Telescope (HROS–TMT), minimizing residual
-                atmospheric dispersion across a wide optical bandpass.
-
+              <p class="thesis-pillar-text" id="thesis-pillar-text">
+                Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across a wide optical bandpass.
               </p>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </section>
 
-
-
-    <!-- ==========================================
-         SECTION 2: RESEARCH INTERESTS
-         ========================================== -->
-
-    <section
-      class="content-section flat-section"
-      id="research-interests">
-
-
+    <!-- SECTION 2: RESEARCH INTERESTS (3 STACKED ROWS) -->
+    <section class="content-section flat-section" id="research-interests">
       <h2>Research Interests</h2>
-
-
       <p class="section-tagline">
-
-        My work brings together exoplanet atmosphere studies,
-        astronomical instrumentation, and the careful treatment
-        of observational systematics.
-
+        My work brings together exoplanet atmosphere studies, astronomical instrumentation,
+        and the careful treatment of observational systematics.
       </p>
 
-
       <div class="research-interest-grid">
-
-
-        <!-- Exoplanet Atmospheres -->
-
         <article class="research-interest-card">
-
           <h3>Exoplanet Atmospheres</h3>
-
           <p>
-
-            I study exoplanet atmospheres using ground-based low- and
-            high-resolution transmission spectroscopy, with a focus on
-            ultra-hot Jupiters such as <strong>KELT-9 b</strong> and
-            other transiting systems.
-
+            I study exoplanet atmospheres using ground-based low- and high-resolution transmission spectroscopy, with a focus on ultra-hot Jupiters such as <strong>KELT-9 b</strong> and other transiting systems.
           </p>
-
-
           <p>
-
-            Using observations from ground-based facilities—including
-            the 2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I
-            characterize planetary atmospheric composition and develop
-            practical techniques for more precise atmospheric measurements.
-
+            Using observations from ground-based facilities—including the 2 m <strong>Himalayan Chandra Telescope (HCT)</strong>—I characterize planetary atmospheric composition and develop practical techniques for more precise atmospheric measurements.
           </p>
-
-
-          <a class="button" href="research.html">
-            View Research Highlights →
-          </a>
-
+          <a class="button" href="research.html">View Research Highlights →</a>
         </article>
 
-
-
-        <!-- Instrumentation -->
-
         <article class="research-interest-card">
-
           <h3>Instrumentation</h3>
-
           <p>
-
-            I design and simulate astronomical instruments for current
-            and next-generation telescopes, bridging optical ray-tracing
-            with mechanical concept design.
-
+            I design and simulate astronomical instruments for current and next-generation telescopes, bridging optical ray-tracing with mechanical concept design.
           </p>
-
-
           <p>
-
-            My work includes the optical design of a broadband
-            <strong>Atmospheric Dispersion Corrector (ADC)</strong>
-            for <strong>HROS–TMT</strong> (Thirty Meter Telescope)
-            and the mechanical concept design of multi-functional
-            <strong>fiber positioning systems</strong> for extremely
-            large telescopes.
-
+            My work includes the optical design of a broadband <strong>Atmospheric Dispersion Corrector (ADC)</strong> for <strong>HROS–TMT</strong> (Thirty Meter Telescope) and the mechanical concept design of multi-functional <strong>fiber positioning systems</strong> for extremely large telescopes.
           </p>
-
-
-          <a class="button" href="research.html">
-            Explore Instrument Designs →
-          </a>
-
+          <a class="button" href="research.html#adc-tmt">Explore TMT &amp; Fiber Designs →</a>
         </article>
-
-
-
-        <!-- Observational Systematics -->
 
         <article class="research-interest-card">
-
           <h3>Observational Systematics</h3>
-
           <p>
-
-            Ground-based transmission spectroscopy is sensitive to subtle
-            instrumental and atmospheric effects that can mimic or mask
-            real planetary signals.
-
+            Ground-based transmission spectroscopy is sensitive to subtle instrumental and atmospheric effects that can mimic or mask real planetary signals.
           </p>
-
-
           <p>
-
-            I investigate <strong>elevation-dependent effects</strong>,
-            <strong>instrumental flexure</strong>, and
-            <strong>atmospheric refraction</strong>—characterizing and
-            correcting these sources of variability to improve the
-            reliability of atmospheric measurements.
-
+            I investigate <strong>elevation-dependent effects</strong>, <strong>instrumental flexure</strong>, and <strong>atmospheric refraction</strong>—characterizing and correcting these sources of variability to improve the reliability of atmospheric measurements.
           </p>
-
-
-          <a class="button" href="research.html">
-            Explore Systematics Research →
-          </a>
-
+          <a class="button" href="publications.html">Read Related Papers →</a>
         </article>
-
-
       </div>
-
     </section>
-
 
   </main>
 
-
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
-
   <footer>
-
-    <p>
-      © Manjunath Bestha · Indian Institute of Astrophysics, Bengaluru
-    </p>
-
+    <p>© Manjunath Bestha · Indian Institute of Astrophysics, Bengaluru</p>
   </footer>
 
-
-
-  <!-- ==========================================
-       JAVASCRIPT
-       ========================================== -->
-
   <script>
-
-    /* ==========================================
-       1. HERO BACKGROUND AND SCROLL ZONE
-       ========================================== */
-
+    /* 0. Lock Full-Bleed Hanle Hero to 100% Viewport & Pin Scroll Arrow to Bottom Edge of Hero */
     (function initFullScreenHero() {
-
       const backdrop = document.getElementById("hero-backdrop");
       const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-
       if (!backdrop || !scrollZone || !mainBody) return;
 
-
       function syncHeroToViewport() {
-
         scrollZone.style.paddingTop = "0px";
         scrollZone.style.paddingBottom = "22px";
 
@@ -610,330 +291,112 @@
         if (bodyTop < vh) {
           scrollZone.style.paddingTop = `${vh - bodyTop}px`;
         }
-
-        backdrop.style.height = `${Math.max(vh, bodyTop)}px`;
-
+        backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
       }
 
-
       syncHeroToViewport();
-
       window.addEventListener("load", syncHeroToViewport);
       window.addEventListener("resize", syncHeroToViewport);
-
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncHeroToViewport);
       }
-
     })();
 
-
-
-    /* ==========================================
-       2. GRADUAL HANLE BACKGROUND DARKENING
-       ========================================== */
-
-    (function initBackgroundShade() {
-
-      const shade = document.getElementById("hero-shade");
-
-      if (!shade) return;
-
-      const maxShade = 0.62;
-
-      let ticking = false;
-
-
-      function updateShade() {
-
-        const scrollY = window.scrollY;
-        const fadeDistance = Math.max(window.innerHeight * 1.15, 1);
-
-        const progress = Math.min(
-          Math.max(scrollY / fadeDistance, 0),
-          1
-        );
-
-        const opacity = progress * maxShade;
-
-        shade.style.opacity = opacity.toFixed(3);
-
-        ticking = false;
-
-      }
-
-
-      function requestShadeUpdate() {
-
-        if (!ticking) {
-          window.requestAnimationFrame(updateShade);
-          ticking = true;
+    /* 0B. Slowly Shade Out Mr. Dorje's Credit After Page Load */
+    window.addEventListener("load", function () {
+      const credit = document.getElementById("dorje-credit");
+      if (!credit) return;
+      setTimeout(() => {
+        if (!credit.matches(":hover")) {
+          credit.classList.add("dorje-fade");
         }
+      }, 2800);
+    });
 
-      }
-
-
-      window.addEventListener("scroll", requestShadeUpdate, {
-        passive: true
-      });
-
-      window.addEventListener("resize", requestShadeUpdate);
-
-      updateShade();
-
-    })();
-
-
-
-    /* ==========================================
-       3. DYNAMIC THESIS STATUS TICKER
-       ========================================== */
-
+    /* 1. Dynamic Thesis Status Ticker (Matched to Nav Width) */
     (function initThesisTicker() {
-
       const milestones = [
-
         "PhD Thesis Submitted — Awaiting Defense (2026)",
-
         "PhD Thesis · Broadband ADC Design for HROS–TMT",
-
         "PhD Thesis · Exoplanet Spectroscopy (KELT-9 b) & Hanle Systematics",
-
         "PhD Thesis · Multi-Functional Fiber Positioning for ELTs"
-
       ];
-
-
       let idx = 0;
-
       const tickerEl = document.getElementById("thesis-ticker");
       const textEl = document.getElementById("thesis-ticker-text");
       const navEl = document.getElementById("main-nav");
-
       if (!tickerEl || !textEl) return;
 
-
       function syncWidth() {
-
         if (!navEl) return;
-
-        const width = Math.round(
-          navEl.getBoundingClientRect().width
-        );
-
-        if (width > 0) {
-          tickerEl.style.width = `${width}px`;
-        }
-
+        const w = Math.round(navEl.getBoundingClientRect().width);
+        if (w > 0) tickerEl.style.width = `${w}px`;
       }
-
-
       syncWidth();
-
       window.addEventListener("resize", syncWidth);
 
-
       function advance() {
-
         textEl.classList.add("fading");
-
         setTimeout(() => {
-
           idx = (idx + 1) % milestones.length;
-
           textEl.textContent = milestones[idx];
-
           textEl.classList.remove("fading");
-
         }, 550);
-
       }
-
 
       let timer = setInterval(advance, 11000);
-
-
-      function manuallyAdvance() {
-
+      tickerEl.addEventListener("click", () => {
         clearInterval(timer);
-
         advance();
-
         timer = setInterval(advance, 11000);
-
-      }
-
-
-      tickerEl.addEventListener("click", manuallyAdvance);
-
-      tickerEl.addEventListener("keydown", (event) => {
-
-        if (event.key === "Enter" || event.key === " ") {
-
-          event.preventDefault();
-
-          manuallyAdvance();
-
-        }
-
       });
-
     })();
 
-
-
-    /* ==========================================
-       4. NAVIGATION COLOR ADAPTATION
-       ========================================== */
-
-    (function initNavBehavior() {
-
+    /* 2. Sticky Nav Color Adaptation (No Scroll-Driven Tab Switching) */
+    (function initNavColorAdaptation() {
       const nav = document.getElementById("main-nav");
       const hero = document.getElementById("hero-backdrop");
-
       if (!nav || !hero) return;
 
-
       function onScroll() {
-
         const pastHero = window.scrollY > hero.offsetHeight - 60;
-
         nav.classList.toggle("on-white", pastHero);
-
       }
 
-
-      window.addEventListener("scroll", onScroll, {
-        passive: true
-      });
-
+      window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
-
     })();
 
-
-
-    /* ==========================================
-       5. PHD THESIS PILLAR CONTENT
-       ========================================== */
-
+    /* 3. Expandable PhD Thesis Drawer */
     const THESIS_PILLARS = [
-
       "Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across a wide optical bandpass.",
-
-
       "Conducted ground-based transmission spectroscopy of ultra-hot Jupiters (including KELT-9 b) with the 2 m Himalayan Chandra Telescope (HCT), while calibrating elevation-dependent atmospheric dispersion and instrumental flexure at IAO Hanle.",
-
-
       "Developed mechanical concept designs and collision-avoidance target-assignment workflows for multi-functional fiber positioning systems tailored to next-generation Extremely Large Telescopes (ELTs)."
-
     ];
 
-
     function selectThesisPillar(index) {
-
       const i = index % THESIS_PILLARS.length;
-
-      const buttons = document.querySelectorAll(
-        ".thesis-pillar-nav .tab-btn"
-      );
-
-      buttons.forEach((button, idx) => {
-
-        const active = idx === i;
-
-        button.classList.toggle("active-tab", active);
-
-        button.setAttribute(
-          "aria-selected",
-          String(active)
-        );
-
-      });
-
-
-      const textEl = document.getElementById("thesis-pillar-text");
-
-      if (textEl) {
-
-        textEl.classList.add("fading");
-
+      document.querySelectorAll(".thesis-pillar-nav .tab-btn").forEach((b, idx) => b.classList.toggle("active-tab", idx === i));
+      const el = document.getElementById("thesis-pillar-text");
+      if (el) {
+        el.classList.add("fading");
         setTimeout(() => {
-
-          textEl.textContent = THESIS_PILLARS[i];
-
-          textEl.classList.remove("fading");
-
+          el.textContent = THESIS_PILLARS[i];
+          el.classList.remove("fading");
         }, 320);
-
       }
-
     }
 
-
-
-    /* ==========================================
-       6. EXPANDABLE PHD THESIS DRAWER
-       ========================================== */
-
     (function initThesisDrawer() {
-
       const btn = document.getElementById("toggle-thesis-btn");
       const drawer = document.getElementById("thesis-drawer");
-
       if (!btn || !drawer) return;
-
-
       btn.addEventListener("click", () => {
-
         const open = drawer.classList.toggle("open");
-
         btn.setAttribute("aria-expanded", String(open));
-
-        btn.textContent = open
-          ? "Hide Thesis Overview ▴"
-          : "About My PhD Thesis ▾";
-
+        btn.textContent = open ? "Hide Thesis Overview ▴" : "About My PhD Thesis ▾";
       });
-
     })();
-
-
-
-    /* ==========================================
-       7. SMOOTH NAVIGATION
-       ========================================== */
-
-    (function initSmoothNavigation() {
-
-      document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", function(event) {
-
-          const targetId = this.getAttribute("href");
-
-          if (!targetId || targetId === "#") return;
-
-          const target = document.querySelector(targetId);
-
-          if (!target) return;
-
-          event.preventDefault();
-
-          target.scrollIntoView({
-            behavior: window.matchMedia(
-              "(prefers-reduced-motion: reduce)"
-            ).matches ? "auto" : "smooth",
-            block: "start"
-          });
-
-        });
-
-      });
-
-    })();
-
   </script>
-
 </body>
 </html>
