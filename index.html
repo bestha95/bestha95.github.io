@@ -40,22 +40,20 @@
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
-    /*
-      HOME HERO REFINEMENT
-      Keep the existing style.css design, but give the hero enough
-      vertical room to show more of the Hanle photograph.
-    */
+    .academic-body {
+      padding-top: 20px !important;
+    }
 
     @media (min-width: 769px) {
       .hero-backdrop {
         background-size: cover !important;
-        background-position: center 40% !important;
+        background-position: center 42% !important;
         background-repeat: no-repeat !important;
         background-color: #060608;
       }
 
       .hero-top {
-        padding-top: clamp(44px, 7vh, 76px) !important;
+        padding-top: clamp(48px, 8vh, 84px) !important;
       }
 
       .hero-avatar {
@@ -77,13 +75,13 @@
       }
 
       .hero-top {
-        padding-top: 42px !important;
+        padding-top: 38px !important;
       }
 
       .hero-scroll-zone {
-        min-height: 135px;
-        padding-top: 12px !important;
-        padding-bottom: 24px !important;
+        min-height: auto;
+        padding-top: 16px !important;
+        padding-bottom: 20px !important;
       }
     }
 
@@ -322,37 +320,33 @@
   </footer>
 
   <script>
-    /* 0. Keep Hero at 100vh on Desktop and Push Content Cleanly to Next Viewport */
+    /* 0. Keep First Screen Clean (Zero White Box on Front Page) & Start Content on Next Screen */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
-      const scrollZone = document.getElementById("hero-scroll-zone");
       const mainBody = document.querySelector(".academic-body");
-      if (!backdrop || !scrollZone || !mainBody) return;
+      if (!backdrop || !mainBody) return;
 
-      function syncHeroToViewport() {
-        scrollZone.style.paddingBottom = "24px";
+      function syncLayout() {
+        mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
 
         if (window.innerWidth > 768) {
-          backdrop.style.height = `${vh}px`;
-          const bodyTop = mainBody.offsetTop;
-          if (bodyTop < vh) {
-            scrollZone.style.paddingBottom = `${24 + (vh - bodyTop)}px`;
+          const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
+          if (naturalBodyTop < vh) {
+            mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
           }
+          backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
         } else {
           const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
-          backdrop.style.height = `${Math.max(heroBottom, Math.round(vh * 0.9))}px`;
+          backdrop.style.height = `${heroBottom}px`;
         }
       }
 
-      syncHeroToViewport();
-      window.addEventListener("load", syncHeroToViewport);
-      window.addEventListener("resize", syncHeroToViewport);
+      syncLayout();
+      window.addEventListener("load", syncLayout);
+      window.addEventListener("resize", syncLayout);
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(syncHeroBackdropSafe);
-      }
-      function syncHeroBackdropSafe() {
-        syncHeroToViewport();
+        document.fonts.ready.then(syncLayout);
       }
     })();
 
