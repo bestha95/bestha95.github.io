@@ -9,12 +9,11 @@
 
   <style id="index-dynamics">
     /* =====================================================
-       HOME PAGE DYNAMICS ONLY (Base theme lives in style.css)
+       HOME PAGE LAYOUT & CONTROLS (Base theme lives in style.css)
     ===================================================== */
 
     /* 1. Desktop Section Spacing + Balanced Nav Position */
     @media (min-width: 769px) {
-      /* Disable native snap so our slower JS section transition controls page-to-page movement */
       html:has(body.home-page) {
         scroll-snap-type: none;
         scroll-padding-top: 96px;
@@ -275,7 +274,7 @@
       transform: translateY(4px);
     }
 
-    /* 4. Reader-Friendly Typography & Slower Scroll Reveal */
+    /* 4. Static, Reader-Friendly Typography */
     .readable-copy {
       max-width: 74ch;
     }
@@ -301,6 +300,7 @@
       line-height: 1.85;
       color: #e6edf5;
       max-width: 74ch;
+      margin: 0 0 16px;
     }
 
     .readable-copy strong {
@@ -314,33 +314,6 @@
       margin: 0 0 20px;
       max-width: 70ch;
     }
-
-    .para-wrapper {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transform: translateY(12px);
-      margin-bottom: 0;
-      transition:
-        grid-template-rows 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-        margin-bottom 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .para-wrapper.visible {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      transform: translateY(0);
-      margin-bottom: 16px;
-    }
-
-    .para-wrapper.visible:last-child {
-      margin-bottom: 0;
-    }
-
-    .para-inner { overflow: hidden; }
-    .para-inner p { margin: 0; }
 
     /* 5. Expandable PhD Thesis Drawer — FIXED TAB & CONTENT SIZES */
     .thesis-actions {
@@ -568,7 +541,7 @@
 </div>
 
 
-<!-- SECTION 1: ABOUT ME & DYNAMIC PHD THESIS -->
+<!-- SECTION 1: STATIC ABOUT ME & PHD THESIS OVERVIEW -->
 <section id="about">
 
   <div class="section-header-bar">
@@ -598,50 +571,34 @@
       Hi there! 👋
     </p>
 
-    <div class="para-wrapper">
-      <div class="para-inner">
-        <p class="intro-lead">
-          I'm an astronomer working at the intersection of
-          <strong>astronomical instrumentation</strong> and
-          <strong>exoplanet science</strong>, with a particular interest in
-          studying planetary atmospheres through ground-based spectroscopy.
-        </p>
-      </div>
-    </div>
+    <p class="intro-lead">
+      I'm an astronomer working at the intersection of
+      <strong>astronomical instrumentation</strong> and
+      <strong>exoplanet science</strong>, with a particular interest in
+      studying planetary atmospheres through ground-based spectroscopy.
+    </p>
 
-    <div class="para-wrapper">
-      <div class="para-inner">
-        <p>
-          In my observational work, I use ground-based telescopes to measure
-          the physical and chemical properties of distant exoplanets. Alongside
-          observations, I design and simulate astronomical instruments—bringing
-          together optical engineering, mechanical design, and data analysis.
-        </p>
-      </div>
-    </div>
+    <p>
+      In my observational work, I use ground-based telescopes to measure
+      the physical and chemical properties of distant exoplanets. Alongside
+      observations, I design and simulate astronomical instruments—bringing
+      together optical engineering, mechanical design, and data analysis.
+    </p>
 
-    <div class="para-wrapper">
-      <div class="para-inner">
-        <p>
-          I completed the Integrated M.Tech–PhD program in Astronomical
-          Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
-          Bengaluru, and have submitted my PhD thesis to the
-          <strong>University of Calcutta</strong>. I am currently awaiting my
-          thesis defense.
-        </p>
-      </div>
-    </div>
+    <p>
+      I completed the Integrated M.Tech–PhD program in Astronomical
+      Instrumentation at the <strong>Indian Institute of Astrophysics (IIA)</strong>,
+      Bengaluru, and have submitted my PhD thesis to the
+      <strong>University of Calcutta</strong>. I am currently awaiting my
+      thesis defense.
+    </p>
 
-    <!-- Dynamic Thesis Explorer Trigger -->
-    <div class="para-wrapper">
-      <div class="para-inner">
-        <div class="thesis-actions">
-          <button type="button" id="toggle-thesis-btn" aria-expanded="false">
-            About My PhD Thesis ▾
-          </button>
-          <a href="research.html" class="button">Explore Full Research →</a>
-        </div>
-      </div>
+    <!-- Thesis Overview Trigger -->
+    <div class="thesis-actions">
+      <button type="button" id="toggle-thesis-btn" aria-expanded="false">
+        About My PhD Thesis ▾
+      </button>
+      <a href="research.html" class="button">Explore Full Research →</a>
     </div>
 
     <!-- Expandable Thesis Chapters (Fixed Tab & Content Sizes) -->
@@ -850,10 +807,8 @@
       let target;
 
       if (rect.height < availH) {
-        // Center section comfortably below the sticky nav bar
         target = absTop - navClearance - (availH - rect.height) / 2;
       } else {
-        // Align section top cleanly below the sticky nav bar
         target = absTop - navClearance;
       }
       return Math.round(Math.max(0, Math.min(getMaxScroll(), target)));
@@ -871,7 +826,6 @@
         raw.push(Math.round(maxY));
       }
 
-      // Deduplicate stops within 40px of each other
       return raw.filter((y, i) => i === 0 || Math.abs(y - raw[i - 1]) > 40);
     }
 
@@ -949,7 +903,6 @@
       stepSection(e.deltaY > 0 ? 1 : -1);
     }, { passive: false });
 
-    // Smoothly handle PageDown / PageUp / ArrowDown / ArrowUp when not typing
     window.addEventListener("keydown", (e) => {
       if (window.innerWidth <= 768) return;
       if (e.target.closest("input, textarea, .ai-drawer")) return;
@@ -963,7 +916,6 @@
       }
     });
 
-    // Use the same slow, smooth transition for in-page anchor links (Scroll arrow, About Me, Research Interests)
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         const hash = link.getAttribute("href");
@@ -977,43 +929,7 @@
   })();
 
   /* =====================================================
-     3. SLOWER SCROLL-TRIGGERED REVEAL FOR ABOUT ME
-  ===================================================== */
-  document.addEventListener("DOMContentLoaded", function () {
-    function bindSectionReveal(sectionId, staggerMs) {
-      const section = document.getElementById(sectionId);
-      if (!section) return;
-      const wrappers = section.querySelectorAll(".para-wrapper");
-      let revealed = false;
-
-      function trigger() {
-        if (revealed) return;
-        revealed = true;
-        wrappers.forEach((w, i) => {
-          setTimeout(() => w.classList.add("visible"), 350 + i * staggerMs);
-        });
-      }
-
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              trigger();
-              obs.disconnect();
-            }
-          });
-        }, { threshold: 0.18 });
-        observer.observe(section);
-      } else {
-        trigger();
-      }
-    }
-
-    bindSectionReveal("about", 950);
-  });
-
-  /* =====================================================
-     4. READER-CONTROLLED PHD THESIS DRAWER & CHAPTERS
+     3. READER-CONTROLLED PHD THESIS DRAWER & CHAPTERS
   ===================================================== */
   const THESIS_PILLARS = [
     "Designed and optimized a broadband Atmospheric Dispersion Corrector (ADC) for the High-Resolution Optical Spectrograph on the Thirty Meter Telescope (HROS–TMT), minimizing residual atmospheric dispersion across a wide optical bandpass.",
@@ -1049,7 +965,7 @@
   })();
 
   /* =====================================================
-     5. BACKGROUND CREDIT FADE-OUT
+     4. BACKGROUND CREDIT FADE-OUT
   ===================================================== */
   window.addEventListener("load", function () {
     const credit = document.querySelector(".bg-credit");
@@ -1063,7 +979,7 @@
   });
 
   /* =====================================================
-     6. 3-TIER HYBRID AI ASSISTANT
+     5. 3-TIER HYBRID AI ASSISTANT
   ===================================================== */
   (function initAIAssistant() {
     const GEMINI_PROXY_URL = "";
