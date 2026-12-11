@@ -55,11 +55,14 @@
 
       .hero-top {
         padding-top: clamp(48px, 8vh, 84px) !important;
-        padding-bottom: 28px !important;
       }
 
       .hero-avatar {
         margin-bottom: 16px !important;
+      }
+
+      nav.main-nav {
+        margin-bottom: 84px !important;
       }
     }
 
@@ -72,8 +75,7 @@
       }
 
       .hero-top {
-        padding-top: 32px !important;
-        padding-bottom: 12px !important;
+        padding-top: 36px !important;
       }
 
       .hero-avatar {
@@ -96,7 +98,7 @@
 
       nav.main-nav {
         margin-top: 16px !important;
-        margin-bottom: 18px !important;
+        margin-bottom: 64px !important;
       }
     }
 
@@ -322,25 +324,16 @@
   </footer>
 
   <script>
-                /* 0. Match Hanle Backdrop Height to Hero Stack Without Extra White Space */
+                /* 0. Keep About Me Border Fixed & Match Hanle Backdrop Height Seamlessly */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !mainBody) return;
 
       function syncLayout() {
-        mainBody.style.marginTop = "0px";
-        const vh = window.innerHeight;
-        const naturalBodyTop = mainBody.getBoundingClientRect().top + window.scrollY;
-
-        if (window.innerWidth > 768) {
-          if (naturalBodyTop < vh) {
-            mainBody.style.marginTop = `${Math.ceil(vh - naturalBodyTop)}px`;
-          }
-          backdrop.style.height = `${Math.max(vh, mainBody.offsetTop)}px`;
-        } else {
-          backdrop.style.height = `${naturalBodyTop}px`;
-        }
+        const heroBottom = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
+        const minHeight = window.innerWidth > 768 ? window.innerHeight : 0;
+        backdrop.style.height = `${Math.max(heroBottom, minHeight)}px`;
       }
 
       syncLayout();
