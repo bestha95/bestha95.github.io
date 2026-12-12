@@ -39,7 +39,7 @@
   <script src="theme.js"></script>
   <!-- <script src="ai-chat.js" defer></script> -->
 
-      <style>
+  <style>
     .academic-body {
       padding-top: 24px !important;
     }
@@ -102,7 +102,7 @@
 
       nav.main-nav {
         margin-top: 26px !important;
-        margin-bottom: 84px !important;
+        margin-bottom: 48px !important;
       }
     }
 
@@ -328,22 +328,38 @@
   </footer>
 
   <script>
-                /* 0. Move About Me Margin Further Down Below Window Fold & Match Backdrop */
+    /* 0. Desktop Keeps Full Hero Height; Mobile / Mobile-Desktop Mode Crops Image by Moving About Me Up */
     (function initFullScreenHero() {
       const backdrop = document.getElementById("hero-backdrop");
       const mainBody = document.querySelector(".academic-body");
       if (!backdrop || !mainBody) return;
 
+      function isMobileOrMobileDesktop() {
+        const isTouchDevice = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
+        return window.innerWidth <= 768 || isTouchDevice;
+      }
+
       function syncLayout() {
         mainBody.style.marginTop = "0px";
         const vh = window.innerHeight;
-        const targetStart = vh + (window.innerWidth > 768 ? 110 : 72);
+        const mobileMode = isMobileOrMobileDesktop();
         const naturalBodyTop = Math.ceil(mainBody.getBoundingClientRect().top + window.scrollY);
 
-        if (naturalBodyTop < targetStart) {
-          mainBody.style.marginTop = `${targetStart - naturalBodyTop}px`;
+        if (mobileMode) {
+          /* Crop the tall portrait hero image on mobile / mobile-desktop mode by starting About Me higher up */
+          const croppedHeroHeight = Math.min(Math.round(vh * 0.72), 680);
+          const targetStart = Math.max(naturalBodyTop + 16, croppedHeroHeight);
+          if (naturalBodyTop < targetStart) {
+            mainBody.style.marginTop = `${targetStart - naturalBodyTop}px`;
+          }
+          backdrop.style.height = `${Math.max(targetStart, mainBody.offsetTop)}px`;
+        } else {
+          const targetStart = vh + 110;
+          if (naturalBodyTop < targetStart) {
+            mainBody.style.marginTop = `${targetStart - naturalBodyTop}px`;
+          }
+          backdrop.style.height = `${Math.max(targetStart, mainBody.offsetTop)}px`;
         }
-        backdrop.style.height = `${Math.max(targetStart, mainBody.offsetTop)}px`;
       }
 
       syncLayout();
