@@ -3,18 +3,202 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Contact | Manjunath Bestha</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications | Manjunath Bestha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
-  <script src="ai-chat.js" defer></script>
+  <!-- <script src="ai-chat.js" defer></script> -->
+
+  <style>
+    /* Page-specific styles for publications.html
+       Uses style.css variables with safe Observatory fallbacks so it never overrides style.css */
+    body {
+      background-color: var(--background, #060608);
+      color: var(--text, #cbd5e1);
+    }
+
+    .publications-container {
+      width: min(92%, var(--content-width, 1040px));
+      margin: 0 auto;
+      padding: 10px 0 60px;
+    }
+
+    .publications-intro {
+      max-width: 780px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .publications-intro p {
+      font-size: 1.05rem;
+      color: var(--text, #cbd5e1);
+      line-height: 1.8;
+    }
+
+    .publication-section {
+      margin-top: 50px;
+    }
+
+    .publication-section h2 {
+      position: relative;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 1.45rem;
+      margin-bottom: 25px;
+      color: var(--heading, #ffffff);
+    }
+
+    .publication-section h2::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 65px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--heading, #ffffff), transparent);
+    }
+
+    .publication-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .publication-card {
+      position: relative;
+      padding: 26px 30px;
+      margin-bottom: 20px;
+      background: rgba(16, 16, 24, 0.78);
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+      border-left: 3px solid var(--accent, #94a3b8);
+      border-radius: var(--radius, 12px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      transition: var(--transition, all 0.28s cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .publication-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover, rgba(203, 213, 225, 0.4));
+      border-left-color: var(--heading, #ffffff);
+      background: rgba(22, 22, 32, 0.92);
+      box-shadow: var(--shadow-hover, 0 24px 48px rgba(0, 0, 0, 0.9));
+    }
+
+    .publication-title {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: normal;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      color: var(--heading, #ffffff);
+    }
+
+    .publication-authors {
+      display: block;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      color: var(--text-muted, #94a3b8);
+      font-size: 0.95rem;
+    }
+
+    /* Author Highlight */
+    .my-name {
+      color: var(--heading, #ffffff);
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .publication-journal {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--text, #cbd5e1);
+    }
+
+    .publication-journal strong {
+      color: var(--heading, #ffffff);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .publication-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm, 6px);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--heading, #ffffff);
+      text-decoration: none;
+      transition: var(--transition, all 0.28s cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .publication-link:hover {
+      background: var(--heading, #ffffff);
+      color: var(--background, #060608);
+      border-color: var(--heading, #ffffff);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .publication-status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+    }
+
+    .ads-box {
+      text-align: center;
+      margin-top: 50px;
+      padding: 35px;
+      background: var(--panel, rgba(14, 14, 20, 0.88));
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+      border-radius: var(--radius, 12px);
+      box-shadow: var(--shadow-soft, 0 20px 50px rgba(0, 0, 0, 0.75));
+    }
+
+    .ads-box p {
+      color: var(--text-muted, #94a3b8);
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .publication-card {
+        padding: 20px;
+      }
+
+      .publication-title {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <h1>Get in Touch</h1>
-  <p>Collaborations • Research Inquiries • Academic Discussions</p>
+  <h1>Publications</h1>
+  <p>Peer-Reviewed Journals &bull; Conference Proceedings &bull; Book Chapters &bull; Manuscripts</p>
 
   <!-- UNIVERSAL STICKY NAVIGATION WITH SUBSECTION & "MORE" DROPDOWNS -->
   <nav>
@@ -22,28 +206,27 @@
 
     <!-- Research Dropdown -->
     <div class="nav-dropdown" tabindex="0">
-      <a href="figures.html">Research</a>
+      <a href="research.html">Research</a>
       <div class="dropdown-content">
         <span class="dropdown-label">Research Highlights</span>
-        <a href="figures.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
-        <a href="figures.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
-        <a href="figures.html#mots-systematics">Transmission Systematics</a>
-        <a href="figures.html#kelt9b-feii">KELT-9 b Atmosphere</a>
-        <a href="figures.html#mo-hrts">MO-HRTS Simulations</a>
-        <a href="figures.html#elt-fiber">ELT Fiber Positioning</a>
+        <a href="research.html#adc-tmt">Broadband ADC (HROS–TMT)</a>
+        <a href="research.html#hanle-dispersion">Atmospheric Dispersion (Hanle)</a>
+        <a href="research.html#mots-systematics">Transmission Systematics</a>
+        <a href="research.html#kelt9b-feii">KELT-9 b Atmosphere</a>
+        <a href="research.html#mo-hrts">MO-HRTS Simulations</a>
+        <a href="research.html#elt-fiber">ELT Fiber Positioning</a>
       </div>
     </div>
 
-    <!-- Publications Dropdown -->
-    <div class="nav-dropdown" tabindex="0">
-      <a href="publications.html">Publications</a>
+    <!-- Publications Dropdown (Active Page) -->
+    <div class="nav-dropdown active" tabindex="0">
+      <span class="active-sub">Publications</span>
       <div class="dropdown-content">
-        <span class="dropdown-label">Publications & CV</span>
-        <a href="publications.html#journals">Journal Articles</a>
-        <a href="publications.html#proceedings">Conference Proceedings</a>
-        <a href="publications.html#manuscripts">Manuscripts in Prep</a>
-        <div class="dropdown-divider"></div>
-        <a href="cv/cv.pdf" target="_blank">Download Full CV (PDF)</a>
+        <span class="dropdown-label">On This Page</span>
+        <a href="#journals" class="active-sub">Journal Articles</a>
+        <a href="#proceedings">Conference Proceedings</a>
+        <a href="#book-chapters">Book Chapters</a>
+        <a href="#manuscripts">Manuscripts in Prep</a>
       </div>
     </div>
 
@@ -53,110 +236,328 @@
       <div class="dropdown-content">
         <span class="dropdown-label">Explore More</span>
         <a href="thoughts.html">Thoughts</a>
-        <a href="achievements.html">Honors & Recognitions</a>
+        <a href="achievements.html">Honors &amp; Recognitions</a>
         <a href="gallery.html">Gallery</a>
         <a href="ul.html">Useful Links</a>
+        <div class="dropdown-divider"></div>
+        <span class="dropdown-label">Quick Navigation</span>
+        <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
+        <a href="contact.html">Get in Touch</a>
       </div>
     </div>
   </nav>
 </header>
 
 
-<!-- SECTION 1: DIRECT CONTACT CHANNELS -->
-<section id="connect">
-  <div class="section-header-bar">
-    <h2>Direct Channels</h2>
+<main class="publications-container">
+
+  <!-- In-Section Header Bar with Quick Subsection Switcher -->
+  <div class="section-header-bar" style="margin-bottom: 35px;">
+    <h2>Overview</h2>
 
     <div class="subsection-switcher" tabindex="0">
-      <span class="subsection-switcher-btn">Jump to Section ▾</span>
+      <span class="subsection-switcher-btn">Jump to Section &#9662;</span>
       <div class="dropdown-content">
-        <span class="dropdown-label">Contact Page</span>
-        <a href="#connect">Direct Channels</a>
-        <a href="#message">Leave a Message</a>
+        <span class="dropdown-label">Publication Sections</span>
+        <a href="#journals">Journal Articles</a>
+        <a href="#proceedings">Conference Proceedings</a>
+        <a href="#book-chapters">Book Chapters</a>
+        <a href="#manuscripts">Manuscripts in Prep</a>
         <div class="dropdown-divider"></div>
         <span class="dropdown-label">Other Pages</span>
         <a href="index.html">About (Home)</a>
-        <a href="figures.html">Research Highlights</a>
-        <a href="publications.html">Publications</a>
+        <a href="research.html">Research Highlights</a>
         <a href="thoughts.html">Thoughts</a>
-        <a href="achievements.html">Honors & Recognitions</a>
+        <a href="achievements.html">Honors &amp; Recognitions</a>
         <a href="gallery.html">Gallery</a>
         <a href="ul.html">Useful Links</a>
+        <a href="contact.html">Get in Touch</a>
       </div>
     </div>
   </div>
 
-  <p class="center-text" style="margin-bottom: 30px;">
-    You can reach out via email or connect with me through professional academic networks and repositories below.
-  </p>
-
-  <!-- 4-Column Grid for Professional Links -->
-  <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-    
-    <!-- Email -->
-    <a href="mailto:bestha95@gmail.com" class="card" style="text-align: center; text-decoration: none;">
-      <div class="icon-circle">✉</div>
-      <h3>Email</h3>
-      <p style="font-size: 0.85rem; word-break: break-all;">bestha95@gmail.com</p>
-    </a>
-
-    <!-- Google Scholar -->
-    <a href="https://scholar.google.com/citations?hl=en&user=hmMUeOAAAAAJ" target="_blank" class="card" style="text-align: center; text-decoration: none;">
-      <div class="icon-circle">🎓</div>
-      <h3>Google Scholar</h3>
-      <p style="font-size: 0.85rem;">Publications & Citations</p>
-    </a>
-
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/manjunath-bestha/" target="_blank" class="card" style="text-align: center; text-decoration: none;">
-      <div class="icon-circle">in</div>
-      <h3>LinkedIn</h3>
-      <p style="font-size: 0.85rem;">Professional Network</p>
-    </a>
-
-    <!-- GitHub -->
-    <a href="https://github.com/bestha95" target="_blank" class="card" style="text-align: center; text-decoration: none;">
-      <div class="icon-circle">git</div>
-      <h3>GitHub</h3>
-      <p style="font-size: 0.85rem;">Code & Pipelines</p>
-    </a>
-
+  <div class="publications-intro">
+    <p>
+      My research publications span exoplanet atmospheric characterization,
+      high- and low-resolution transmission spectroscopy, astronomical
+      instrumentation, atmospheric dispersion correction, and future
+      spectroscopic facilities.
+    </p>
   </div>
-</section>
 
 
-<!-- SECTION 2: LEAVE A MESSAGE FORM -->
-<section id="message">
-  <h2>Leave a Message</h2>
+  <!-- =========================
+     PEER-REVIEWED JOURNAL ARTICLES
+  ========================= -->
+  <div class="publication-section" id="journals">
+    <h2>Peer-Reviewed Journal Articles</h2>
 
-  <p>
-    If you’d like to share a thought, ask something regarding my research, or just say hi, feel free
-    to drop a message below 🙂
-  </p>
+    <ul class="publication-list">
 
-  <form action="mailto:bestha95@gmail.com" method="post" enctype="text/plain" style="margin-top: 25px;">
-    
-    <div style="margin-bottom: 20px;">
-      <label for="name" style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;">Your Name</label>
-      <input type="text" id="name" name="name" placeholder="Enter your full name" required
-             style="width: 100%; padding: 14px 18px; background: rgba(5, 12, 24, 0.7); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: inherit; font-size: 0.95rem; transition: var(--transition);">
-    </div>
+      <li class="publication-card">
+        <em class="publication-title">A Quiet Host in an Active Planet-Forming Disk: Optical Spectroscopy of WISPIT 2</em>
+        <span class="publication-authors">
+          Swastik, C., <span class="my-name">Bestha, M.</span>,
+          Sonith, L. S., Facchini, S., Sivarani, T.,
+          Banyal, R. K., Wahhaj, Z., et al. (2026)
+        </span>
+        <span class="publication-journal">
+          <strong>Astronomy &amp; Astrophysics</strong> (2026)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1051/0004-6361/202661622" target="_blank" rel="noopener noreferrer">
+          Read Journal Article &rarr;
+        </a>
+      </li>
 
-    <div style="margin-bottom: 24px;">
-      <label for="msg" style="display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;">Your Message</label>
-      <textarea id="msg" name="message" placeholder="Write your message here..." rows="5" required
-                style="width: 100%; padding: 14px 18px; background: rgba(5, 12, 24, 0.7); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: inherit; font-size: 0.95rem; resize: vertical; transition: var(--transition);"></textarea>
-    </div>
+      <li class="publication-card">
+        <em class="publication-title">A New Broadband Atmospheric Dispersion Corrector for HROS–TMT</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>, Sivarani, T., Wehbe, B.,
+          Hasan, A., Chandra, B. P., Divakar, D. K., Unni, A.,
+          Menon, P., Surya, A., Saraf, P., et al. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>RAS Techniques and Instruments (RASTI)</strong> (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1093/rasti/rzaf057" target="_blank" rel="noopener noreferrer">
+          Read Journal Article &rarr;
+        </a>
+      </li>
 
-    <button type="submit" class="button">
-      Send Message ➔
-    </button>
-  </form>
-</section>
+      <li class="publication-card">
+        <em class="publication-title">Doppler Shifted Transient Sodium Detection by KECK/HIRES</em>
+        <span class="publication-authors">
+          Unni, A., Oza, A. V., Hoeijmakers, H. J.,
+          Seidel, J. V., Sivarani, T., Schmidt, C. A.,
+          Kesseli, A. Y., de Kleer, K., Baker, A. D.,
+          Gebek, A., Westram, M. M., Fisher, C., Sallum, S.,
+          <span class="my-name">Bestha, M.</span>, and Bello-Arufe, A. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>Monthly Notices of the Royal Astronomical Society: Letters</strong>, 540, L48–L53 (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1093/mnrasl/slaf031" target="_blank" rel="noopener noreferrer">
+          Read Journal Article &rarr;
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- =========================
+     PEER-REVIEWED CONFERENCE PROCEEDINGS
+  ========================= -->
+  <div class="publication-section" id="proceedings">
+    <h2>Peer-Reviewed Conference Proceedings</h2>
+
+    <ul class="publication-list">
+
+      <li class="publication-card">
+        <em class="publication-title">An Observational Study of Systematics in Differential Transmission Spectroscopy Using HFOSC on the Himalayan Chandra Telescope</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Surya, A., Parvathy, M.,
+          Divakar, D., et al. (2026)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong>, Vol. 13626 (2026)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3104493" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">Addressing Wavelength-Correlated Systematics in Exoplanet Transmission Spectroscopy: A 2D Gaussian Process Approach</em>
+        <span class="publication-authors">
+          Manickavasaham, L., <span class="my-name">Bestha, M.</span>,
+          Sivarani, T., Surya, A., and Unni, A. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong>, Vol. 13627 (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3063572" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">High-Resolution Echelle Spectroscopy for Solar System Planets: A Planet-as-Point-Source Analogy</em>
+        <span class="publication-authors">
+          Menon, P., Sivarani, T., Sriram, S.,
+          <span class="my-name">Bestha, M.</span>,
+          Divakar, D. K., Rajaguru, S. P.,
+          and Surya, A. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong> (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3064459" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">An Initial Assessment of the Hanle Echelle Spectrograph for Exoplanet Atmosphere Studies</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Menon, S., Parvathy, M.,
+          Surya, A., Saraf, P., Divakar, D.,
+          and Manickavasaham, L. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong>, Vol. 13627 (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3064331" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">A Multi-Object Approach for Studying Exoplanet Atmospheres Using High-Resolution Spectrographs</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>, Unni, A.,
+          Sivarani, T., Dhanush, S. R.,
+          Manickavasaham, L., Parvathy, M.,
+          Divakar, D. K., and Surya, A. (2025)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong> (2025)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3064406" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">A Multi-Functional Fiber Positioning System for Extremely Large Telescopes</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>,
+          Sivarani, T., Surya, A., Yadav, S.,
+          Unni, A., Parvathy, M., Divakar, D.,
+          Sriram, S., Prakash, A., and Hasan, A. (2024)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong> (2024)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3019098" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">Slitless Spectroscopy Simulations of Milky Way Dwarf Satellite Galaxies Using TMT-WFOS</em>
+        <span class="publication-authors">
+          Divakar, D. K., Sivarani, T., Sethuram, R.,
+          Fucik, J., Steidel, C.,
+          <span class="my-name">Bestha, M.</span>,
+          and Deshmukh, P. (2024)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong>, Vol. 13099 (2024)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.3019070" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">Atmospheric Dispersion Corrector for a Multi-Object Spectroscopic Mode of HROS–TMT</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>,
+          Hasan, A., Divakar, D., Surya, A.,
+          Sivarani, T., Sriram, S., Prakash, A.,
+          Parvathy, M., and Yadav, S. (2023)
+        </span>
+        <span class="publication-journal">
+          <strong>Proceedings of SPIE</strong> (2023)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1117/12.2677192" target="_blank" rel="noopener noreferrer">
+          Read SPIE Paper &rarr;
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- =========================
+     ACCEPTED BOOK CHAPTERS
+  ========================= -->
+  <div class="publication-section" id="book-chapters">
+    <h2>Book Chapters &amp; Conference Volumes</h2>
+
+    <ul class="publication-list">
+
+      <li class="publication-card">
+        <em class="publication-title">Atmospheric Dispersion Measurement at Hanle Site</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>, Sivarani, T.,
+          Unni, A., Parvathy, M., and Divakar, D. (2026)
+        </span>
+        <span class="publication-journal">
+          <strong>Space for Sustainability: Science, Technology, Education and Policy and 6th Indian Planetary Science Conference, Volume I</strong> (Springer, 2026)
+        </span>
+        <a class="publication-link" href="https://doi.org/10.1007/978-981-92-9632-3_43" target="_blank" rel="noopener noreferrer">
+          Read Book Chapter &rarr;
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- =========================
+     MANUSCRIPTS IN PREPARATION
+  ========================= -->
+  <div class="publication-section" id="manuscripts">
+    <h2>Manuscripts in Preparation</h2>
+
+    <ul class="publication-list">
+
+      <li class="publication-card">
+        <em class="publication-title">On-Sky Atmospheric Dispersion and Its Impact on Spectrophotometric Systematics with HFOSC–HCT</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>,
+          Unni, A., Sivarani, T.,
+          Parvathy, M., and Divakar, D.
+        </span>
+        <span class="publication-status">
+          Manuscript in Preparation
+        </span>
+      </li>
+
+      <li class="publication-card">
+        <em class="publication-title">Probing the Atmosphere of KELT-9 b with High-Resolution Spectroscopy from a 2-m Himalayan Chandra Telescope</em>
+        <span class="publication-authors">
+          <span class="my-name">Bestha, M.</span>,
+          Unni, A., Sivarani, T.,
+          Surya, A., Parvathy, M.,
+          and Divakar, D.
+        </span>
+        <span class="publication-status">
+          Manuscript in Preparation
+        </span>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- NASA ADS -->
+  <div class="ads-box">
+    <p>For a complete and up-to-date list of publications:</p>
+    <a class="button" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20author%3A%22Bestha%2CManjunath%22&sort=date%20desc%2C%20bibcode%20desc&p_=0" target="_blank" rel="noopener noreferrer">
+      NASA ADS Publication List &rarr;
+    </a>
+  </div>
+
+</main>
 
 
 <footer>
-  <p>© Manjunath Bestha</p>
+  <p>&copy; Manjunath Bestha</p>
 </footer>
 
 </body>
