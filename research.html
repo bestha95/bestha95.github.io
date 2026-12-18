@@ -312,7 +312,8 @@
     .paper-btn.status-prep {
       background: rgba(245, 158, 11, 0.1);
       border-color: rgba(245, 158, 11, 0.4);
-      color: color-mix(in srgb, #f59e0b 75%, var(--heading, #ffffff));
+      /* 55% amber + 45% --heading stays legible in both dark and light themes */
+      color: color-mix(in srgb, #f59e0b 55%, var(--heading, #ffffff));
       box-shadow: none;
     }
 
@@ -466,118 +467,9 @@
       flex-shrink: 0;
     }
 
-    /* =====================================================
-       LIGHT MODE OVERRIDES (Fixes hardcoded dark layers in style.css
-       when theme.js toggles moon/sun into any standard light mode)
-    ===================================================== */
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) {
-      color-scheme: light;
-      --background: #f4f7fb;
-      --background-soft: #e8eef6;
-      --panel: rgba(255, 255, 255, 0.88);
-      --panel-light: rgba(255, 255, 255, 0.96);
-      --panel-solid: #e9eff7;
-      --border: rgba(15, 23, 42, 0.12);
-      --border-hover: rgba(15, 23, 42, 0.3);
-      --text: #334155;
-      --text-muted: #52637a;
-      --heading: #0f172a;
-      --accent: #334155;
-      --accent-hover: #0f172a;
-      --accent-royal: #1e293b;
-      --accent-glow: rgba(15, 23, 42, 0.07);
-      --shadow-soft: 0 14px 36px rgba(15, 23, 42, 0.08);
-      --shadow-hover: 0 20px 44px rgba(15, 23, 42, 0.14);
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) body::before,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light)::before {
-      background-image:
-        linear-gradient(
-          to bottom,
-          color-mix(in srgb, var(--background, #f4f7fb) 84%, transparent) 0%,
-          color-mix(in srgb, var(--background, #f4f7fb) 93%, transparent) 45%,
-          var(--background, #f4f7fb) 90%
-        ),
-        url("images/hct.png");
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) body::after,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light)::after {
-      background: radial-gradient(
-        ellipse 90% 45% at 50% 0%,
-        rgba(255, 255, 255, 0.65),
-        transparent 70%
-      );
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) header h1,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) header h1 {
-      color: var(--heading, #0f172a);
-      text-shadow: none;
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) header p,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) header p {
-      color: var(--text, #334155);
-      text-shadow: none;
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) nav,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) nav {
-      background: var(--panel-light, rgba(255, 255, 255, 0.94));
-      border-color: var(--border, rgba(15, 23, 42, 0.12));
-      box-shadow: var(--shadow-soft, 0 12px 30px rgba(15, 23, 42, 0.08));
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(nav > a:hover, nav > a.active, .nav-dropdown:hover > span, .nav-dropdown:hover > a, .nav-dropdown.active > span, .nav-dropdown.active > a),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(nav > a:hover, nav > a.active, .nav-dropdown:hover > span, .nav-dropdown:hover > a, .nav-dropdown.active > span, .nav-dropdown.active > a) {
-      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
-      box-shadow: inset 0 0 0 1px var(--border-hover, rgba(15, 23, 42, 0.25));
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(.dropdown-content, .nav-menu),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(.dropdown-content, .nav-menu) {
-      background: var(--panel-light, rgba(255, 255, 255, 0.98));
-      border-color: var(--border-hover, rgba(15, 23, 42, 0.2));
-      box-shadow: var(--shadow-hover, 0 18px 40px rgba(15, 23, 42, 0.14));
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(.dropdown-content a:hover, .dropdown-content a.active-sub, .subsection-switcher-btn),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(.dropdown-content a:hover, .dropdown-content a.active-sub, .subsection-switcher-btn) {
-      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
-      color: var(--heading, #0f172a);
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(button, .button),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(button, .button) {
-      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
-      border-color: var(--border-hover, rgba(15, 23, 42, 0.3));
-      color: var(--heading, #0f172a);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(button:hover, .button:hover),
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(button:hover, .button:hover) {
-      background: var(--accent-hover, #0f172a);
-      border-color: var(--accent-hover, #0f172a);
-      color: var(--background, #f4f7fb);
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) .paper-btn.status-prep,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) .paper-btn.status-prep {
-      color: #92400e;
-      background: rgba(217, 119, 6, 0.12);
-      border-color: rgba(217, 119, 6, 0.35);
-    }
-
-    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) .bg-credit,
-    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) .bg-credit {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(15, 23, 42, 0.12);
-      color: rgba(15, 23, 42, 0.65);
-    }
+    /* Global header, nav, dropdowns, moon toggle, buttons, and body::before
+       are intentionally controlled solely by style.css and theme.js so this
+       page stays visually identical to index.html in both light and dark modes. */
 
     /* Responsive Mobile & Tablet Adjustments */
     @media (max-width: 850px) {
@@ -1250,124 +1142,6 @@
     applyTheme(activeIndex);
     document.body.appendChild(btn);
   });
-
-  // 4. Theme Sync Bridge: mirrors non-standard theme.js light markers or light background values
-  // onto html[data-resolved-theme="light"] without interfering with dark mode or creating loops.
-  (function () {
-    const root = document.documentElement;
-    const LIGHT_TOKEN_RE = /\b(light|day|daylight|sun)(?:[-_](mode|theme))?\b/i;
-    const DARK_TOKEN_RE = /\b(dark|night|obsidian|moon)(?:[-_](mode|theme))?\b/i;
-    let isSyncing = false;
-
-    function parseColorLuminance(colorStr) {
-      if (!colorStr) return null;
-      const val = colorStr.trim();
-      if (!val || val === "transparent") return null;
-
-      let r, g, b, a = 1;
-      const rgbMatch = val.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
-      const hexMatch = val.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-
-      if (rgbMatch) {
-        r = parseFloat(rgbMatch[1]);
-        g = parseFloat(rgbMatch[2]);
-        b = parseFloat(rgbMatch[3]);
-        if (rgbMatch[4] !== undefined) a = parseFloat(rgbMatch[4]);
-      } else if (hexMatch) {
-        const hex = hexMatch[1].length === 3
-          ? hexMatch[1].split("").map((ch) => ch + ch).join("")
-          : hexMatch[1];
-        r = parseInt(hex.slice(0, 2), 16);
-        g = parseInt(hex.slice(2, 4), 16);
-        b = parseInt(hex.slice(4, 6), 16);
-      } else {
-        return null;
-      }
-
-      if (a < 0.2) return null;
-      const toLinear = (c) => {
-        const s = Math.max(0, Math.min(255, c)) / 255;
-        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-      };
-      return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-    }
-
-    function collectStateTokens(el) {
-      if (!el) return "";
-      const parts = [el.className && typeof el.className === "string" ? el.className : ""];
-      Array.from(el.attributes).forEach((attr) => {
-        if (attr.name.startsWith("data-") && attr.name !== "data-resolved-theme") {
-          parts.push(attr.value || "");
-        }
-      });
-      return parts.join(" ");
-    }
-
-    function syncThemeState() {
-      if (isSyncing) return;
-      isSyncing = true;
-      try {
-        const tokens = `${collectStateTokens(root)} ${collectStateTokens(document.body)}`;
-        let shouldBeLight = false;
-
-        if (DARK_TOKEN_RE.test(tokens)) {
-          shouldBeLight = false;
-        } else if (LIGHT_TOKEN_RE.test(tokens)) {
-          shouldBeLight = true;
-        } else {
-          const hadAttr = root.getAttribute("data-resolved-theme") === "light";
-          if (hadAttr) root.removeAttribute("data-resolved-theme");
-
-          const rootStyles = getComputedStyle(root);
-          const candidateColors = [
-            document.body ? getComputedStyle(document.body).backgroundColor : "",
-            rootStyles.getPropertyValue("--background"),
-            rootStyles.getPropertyValue("--bg"),
-            rootStyles.getPropertyValue("--bg-color")
-          ];
-          shouldBeLight = candidateColors.some((c) => {
-            const lum = parseColorLuminance(c);
-            return lum !== null && lum > 0.55;
-          });
-        }
-
-        if (shouldBeLight) {
-          if (root.getAttribute("data-resolved-theme") !== "light") {
-            root.setAttribute("data-resolved-theme", "light");
-          }
-        } else if (root.hasAttribute("data-resolved-theme")) {
-          root.removeAttribute("data-resolved-theme");
-        }
-      } catch (err) {
-        // Leave theme untouched if computed styles cannot be read
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    const observerConfig = {
-      attributes: true,
-      attributeFilter: [
-        "class",
-        "style",
-        "data-theme",
-        "data-mode",
-        "data-color-scheme",
-        "data-appearance",
-        "data-ui-theme",
-        "data-bs-theme"
-      ]
-    };
-
-    const observer = new MutationObserver(syncThemeState);
-    observer.observe(root, observerConfig);
-    document.addEventListener("DOMContentLoaded", () => {
-      if (document.body) observer.observe(document.body, observerConfig);
-      syncThemeState();
-    });
-    window.addEventListener("load", syncThemeState);
-    syncThemeState();
-  })();
 </script>
 
 </body>
