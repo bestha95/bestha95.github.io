@@ -4,12 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <title>Research Highlights | Manjunath Bestha</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
+  <!-- Keep theme.js synchronous in <head>; flag only if missing (e.g., standalone preview) -->
+  <script src="theme.js" onerror="window.__themeScriptMissing=true;"></script>
   <!-- <script src="ai-chat.js" defer></script> -->
 
   <style>
+    /* Zero-specificity fallback so standalone previews stay legible without overriding style.css or theme.js */
+    :where(body) {
+      background-color: var(--background, #060608);
+      color: var(--text, #cbd5e1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
     /* Completely Transparent Outer Section so Background Shows Through Gaps */
     section.research-wrapper {
       background: transparent;
@@ -20,6 +28,7 @@
       border-radius: 0;
       padding: 12px clamp(16px, 4vw, 64px) 24px;
       margin: 0 auto;
+      max-width: min(94%, var(--content-width, 1080px));
       counter-reset: research-counter;
     }
 
@@ -30,12 +39,12 @@
     section.research-wrapper .section-header-bar {
       margin-bottom: 24px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid var(--border-hover, var(--border, rgba(255, 255, 255, 0.18)));
     }
 
     section.research-wrapper .section-header-bar h2,
     section.research-wrapper .center-text .small {
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 16px color-mix(in srgb, var(--background, #060608) 85%, transparent);
     }
 
     /* Intro Subtitle Enhancement */
@@ -47,7 +56,7 @@
       color: var(--text, #e2e8f0);
     }
 
-    /* Distinct Glassmorphic Cards with Open Background Gaps Between Them */
+    /* Distinct Glassmorphic Cards driven by style.css / theme.js CSS variables */
     .research-highlight {
       position: relative;
       display: grid;
@@ -57,18 +66,19 @@
       margin: 0 auto 68px;
       padding: 36px 38px;
       scroll-margin-top: 105px;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.075) 0%,
-          rgba(255, 255, 255, 0.025) 100%
-        ),
-        rgba(14, 16, 24, 0.68);
+      background-color: var(--panel, rgba(14, 16, 24, 0.72));
+      background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--heading, #ffffff) 6%, transparent) 0%,
+        color-mix(in srgb, var(--heading, #ffffff) 2%, transparent) 100%
+      );
       border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-      border-radius: 16px;
+      border-radius: var(--radius, 16px);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow:
+        var(--shadow-soft, 0 16px 42px rgba(0, 0, 0, 0.45)),
+        inset 0 1px 0 color-mix(in srgb, var(--heading, #ffffff) 8%, transparent);
       counter-increment: research-counter;
       overflow: hidden;
 
@@ -78,12 +88,71 @@
       transition:
         opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
         border-color 0.35s ease,
         box-shadow 0.35s ease;
     }
 
-    .research-highlight:last-of-type {
-      margin-bottom: 24px;
+    /* Hover Elevation & Theme-Aware Border Glow */
+    .research-highlight:hover {
+      background-color: var(--panel-light, rgba(20, 20, 28, 0.9));
+      border-color: var(--border-hover, rgba(203, 213, 225, 0.4));
+      box-shadow: var(--shadow-hover, 0 20px 50px rgba(0, 0, 0, 0.55));
+      transform: translateY(-4px);
+    }
+
+    /* Subtle Top Shimmer Line on Each Card */
+    .research-highlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent, rgba(255, 255, 255, 0.35)), transparent);
+      opacity: 0.55;
+      transition: opacity 0.35s ease;
+    }
+
+    .research-highlight:hover::before {
+      opacity: 1;
+    }
+
+    /* Automatic Numbered Watermark Badge (01 - 06) */
+    .research-highlight::after {
+      content: "0" counter(research-counter);
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: color-mix(in srgb, var(--heading, #ffffff) 7%, transparent);
+      letter-spacing: 1px;
+      pointer-events: none;
+      transition: color 0.35s ease, transform 0.35s ease;
+    }
+
+    .research-highlight:hover::after {
+      color: color-mix(in srgb, var(--accent, #ffffff) 22%, transparent);
+      transform: scale(1.05);
+    }
+
+    /* Figure Container & Interactive Zoom Preview */
+    .research-highlight .figure {
+      position: relative;
+      border-radius: var(--radius, 14px);
+      overflow: hidden;
+      background: var(--panel-solid, rgba(0, 0, 0, 0.4));
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--background, #000000) 45%, transparent);
+      cursor: zoom-in;
+      outline: none;
+    }
+
+    .research-highlight .figure:focus-visible {
+      border-color: var(--accent-hover, var(--heading, #ffffff));
+      box-shadow: 0 0 0 3px var(--accent-glow, rgba(255, 255, 255, 0.25));
     }
 
     /* Alternate Left/Right Figure Layout on Desktop for Clear Visual Separation */
@@ -103,61 +172,6 @@
     .research-highlight.in-view {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    /* Hover Elevation & Mild Border Glow */
-    .research-highlight:hover {
-      border-color: rgba(255, 255, 255, 0.32);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 255, 255, 0.06);
-      transform: translateY(-4px);
-    }
-
-    /* Subtle Top Shimmer Line on Each Card */
-    .research-highlight::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      opacity: 0.5;
-      transition: opacity 0.35s ease;
-    }
-
-    .research-highlight:hover::before {
-      opacity: 1;
-    }
-
-    /* Automatic Numbered Watermark Badge (01 - 06) */
-    .research-highlight::after {
-      content: "0" counter(research-counter);
-      position: absolute;
-      top: 16px;
-      right: 24px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.06);
-      letter-spacing: 1px;
-      pointer-events: none;
-      transition: color 0.35s ease, transform 0.35s ease;
-    }
-
-    .research-highlight:hover::after {
-      color: rgba(255, 255, 255, 0.14);
-      transform: scale(1.05);
-    }
-
-    /* Figure Container & Interactive Zoom Preview */
-    .research-highlight .figure {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      cursor: zoom-in;
     }
 
     .research-highlight .figure img {
@@ -182,11 +196,12 @@
       padding: 4px 10px;
       font-size: 0.72rem;
       font-family: 'Space Grotesk', sans-serif;
-      color: #ffffff;
-      background: rgba(10, 10, 18, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--heading, #ffffff);
+      background: var(--panel-light, rgba(10, 10, 18, 0.78));
+      border: 1px solid var(--border-hover, rgba(255, 255, 255, 0.2));
       border-radius: 12px;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       transform: translateY(4px);
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -212,7 +227,8 @@
       margin-top: 0;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-right: 44px; /* Prevents overlap with 01–06 watermark on narrow viewports */
+      border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
     }
 
     .highlight-text p {
@@ -227,18 +243,109 @@
       margin-top: 20px;
       margin-bottom: 0;
       padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.045);
-      border-left: 3px solid #ffffff;
-      border-radius: 0 12px 12px 0;
+      background: var(--accent-glow, rgba(255, 255, 255, 0.045));
+      border-left: 3px solid var(--accent-hover, var(--heading, #ffffff));
+      border-radius: 0 var(--radius-sm, 12px) var(--radius-sm, 12px) 0;
       font-size: 0.94rem;
       line-height: 1.75;
       color: var(--heading, #f2f4ff);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--background, #000000) 20%, transparent);
     }
 
     .highlight-text p.importance strong {
-      color: #ffffff;
+      color: var(--heading, #ffffff);
       letter-spacing: 0.3px;
+    }
+
+    /* =====================================================
+       RELATED PAPER LINK BUTTONS (Adapts to Active Theme)
+    ===================================================== */
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .paper-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm, 6px);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--heading, #ffffff);
+      background: var(--accent-glow, rgba(255, 255, 255, 0.09));
+      border: 1px solid var(--border-hover, rgba(255, 255, 255, 0.28));
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--background, #000000) 28%, transparent);
+      transition: var(--transition, all 0.28s cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    .paper-btn:hover {
+      color: var(--background, #060608);
+      background: var(--accent-hover, var(--heading, #ffffff));
+      border-color: var(--accent-hover, var(--heading, #ffffff));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px var(--accent-glow, rgba(255, 255, 255, 0.2));
+    }
+
+    .paper-btn.secondary {
+      background: var(--panel-solid, rgba(255, 255, 255, 0.03));
+      border-color: var(--border, rgba(255, 255, 255, 0.14));
+      color: var(--text, #cbd5e1);
+      box-shadow: none;
+    }
+
+    .paper-btn.secondary:hover {
+      background: var(--accent-glow, rgba(255, 255, 255, 0.12));
+      border-color: var(--border-hover, rgba(203, 213, 225, 0.45));
+      color: var(--heading, #ffffff);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--background, #000000) 25%, transparent);
+    }
+
+    .paper-btn.status-prep {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: color-mix(in srgb, #f59e0b 75%, var(--heading, #ffffff));
+      box-shadow: none;
+    }
+
+    .paper-btn.status-prep:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: var(--heading, #fef3c7);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18);
+    }
+
+    .paper-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Footer Callout Link to Complete Publication List */
+    .all-pubs-cta {
+      text-align: center;
+      margin: 18px auto 12px;
+      padding: 28px 24px;
+      background: var(--panel, rgba(14, 16, 24, 0.72));
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+      border-radius: var(--radius, 16px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft, 0 12px 32px rgba(0, 0, 0, 0.4));
+    }
+
+    .all-pubs-cta p {
+      color: var(--text-muted, #94a3b8);
+      font-size: 0.96rem;
+      margin: 0 0 16px;
     }
 
     /* Target Highlight Flash When Jumping from Dropdown Menu */
@@ -247,16 +354,22 @@
     }
 
     @keyframes targetPulse {
-      0% { border-color: #ffffff; box-shadow: 0 0 35px rgba(255, 255, 255, 0.35); }
-      100% { border-color: var(--border, rgba(255, 255, 255, 0.14)); }
+      0% {
+        border-color: var(--accent-hover, #ffffff);
+        box-shadow: 0 0 35px var(--border-hover, rgba(255, 255, 255, 0.35));
+      }
+      100% {
+        border-color: var(--border, rgba(255, 255, 255, 0.14));
+      }
     }
 
     /* Fullscreen Figure Lightbox Modal (Above Fixed Nav) */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 7, 12, 0.92);
+      background: color-mix(in srgb, var(--background, #06070c) 92%, transparent);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -275,16 +388,195 @@
 
     .lightbox-overlay img {
       max-width: 92vw;
-      max-height: 88vh;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      max-height: 86vh;
+      border-radius: var(--radius, 12px);
+      border: 1px solid var(--border-hover, rgba(255, 255, 255, 0.2));
+      box-shadow: var(--shadow-hover, 0 20px 60px rgba(0, 0, 0, 0.8));
       transform: scale(0.95);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
     }
 
     .lightbox-overlay.active img {
       transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--heading, #ffffff);
+      background: var(--panel-light, rgba(16, 18, 28, 0.85));
+      border: 1px solid var(--border-hover, rgba(255, 255, 255, 0.25));
+      cursor: pointer;
+      box-shadow: var(--shadow-soft, 0 8px 24px rgba(0, 0, 0, 0.6));
+      transition: var(--transition, all 0.22s ease);
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent-hover, var(--heading, #ffffff));
+      color: var(--background, #060608);
+      transform: scale(1.06);
+    }
+
+    /* Standalone fallback theme button (rendered only when theme.js fails to load) */
+    .fallback-theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9998;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--heading, #ffffff);
+      background: var(--panel-light, rgba(20, 20, 28, 0.94));
+      border: 1px solid var(--border-hover, rgba(203, 213, 225, 0.4));
+      box-shadow: var(--shadow-soft, 0 12px 30px rgba(0, 0, 0, 0.55));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: var(--transition, all 0.28s ease);
+    }
+
+    .fallback-theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-hover, #ffffff);
+    }
+
+    .fallback-theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================
+       LIGHT MODE OVERRIDES (Fixes hardcoded dark layers in style.css
+       when theme.js toggles moon/sun into any standard light mode)
+    ===================================================== */
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) {
+      color-scheme: light;
+      --background: #f4f7fb;
+      --background-soft: #e8eef6;
+      --panel: rgba(255, 255, 255, 0.88);
+      --panel-light: rgba(255, 255, 255, 0.96);
+      --panel-solid: #e9eff7;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-hover: rgba(15, 23, 42, 0.3);
+      --text: #334155;
+      --text-muted: #52637a;
+      --heading: #0f172a;
+      --accent: #334155;
+      --accent-hover: #0f172a;
+      --accent-royal: #1e293b;
+      --accent-glow: rgba(15, 23, 42, 0.07);
+      --shadow-soft: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 20px 44px rgba(15, 23, 42, 0.14);
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) body::before,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light)::before {
+      background-image:
+        linear-gradient(
+          to bottom,
+          color-mix(in srgb, var(--background, #f4f7fb) 84%, transparent) 0%,
+          color-mix(in srgb, var(--background, #f4f7fb) 93%, transparent) 45%,
+          var(--background, #f4f7fb) 90%
+        ),
+        url("images/hct.png");
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) body::after,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light)::after {
+      background: radial-gradient(
+        ellipse 90% 45% at 50% 0%,
+        rgba(255, 255, 255, 0.65),
+        transparent 70%
+      );
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) header h1,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) header h1 {
+      color: var(--heading, #0f172a);
+      text-shadow: none;
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) header p,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) header p {
+      color: var(--text, #334155);
+      text-shadow: none;
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) nav,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) nav {
+      background: var(--panel-light, rgba(255, 255, 255, 0.94));
+      border-color: var(--border, rgba(15, 23, 42, 0.12));
+      box-shadow: var(--shadow-soft, 0 12px 30px rgba(15, 23, 42, 0.08));
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(nav > a:hover, nav > a.active, .nav-dropdown:hover > span, .nav-dropdown:hover > a, .nav-dropdown.active > span, .nav-dropdown.active > a),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(nav > a:hover, nav > a.active, .nav-dropdown:hover > span, .nav-dropdown:hover > a, .nav-dropdown.active > span, .nav-dropdown.active > a) {
+      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
+      box-shadow: inset 0 0 0 1px var(--border-hover, rgba(15, 23, 42, 0.25));
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(.dropdown-content, .nav-menu),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(.dropdown-content, .nav-menu) {
+      background: var(--panel-light, rgba(255, 255, 255, 0.98));
+      border-color: var(--border-hover, rgba(15, 23, 42, 0.2));
+      box-shadow: var(--shadow-hover, 0 18px 40px rgba(15, 23, 42, 0.14));
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(.dropdown-content a:hover, .dropdown-content a.active-sub, .subsection-switcher-btn),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(.dropdown-content a:hover, .dropdown-content a.active-sub, .subsection-switcher-btn) {
+      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
+      color: var(--heading, #0f172a);
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(button, .button),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(button, .button) {
+      background: var(--accent-glow, rgba(15, 23, 42, 0.07));
+      border-color: var(--border-hover, rgba(15, 23, 42, 0.3));
+      color: var(--heading, #0f172a);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) :is(button:hover, .button:hover),
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) :is(button:hover, .button:hover) {
+      background: var(--accent-hover, #0f172a);
+      border-color: var(--accent-hover, #0f172a);
+      color: var(--background, #f4f7fb);
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) .paper-btn.status-prep,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) .paper-btn.status-prep {
+      color: #92400e;
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    html:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light, [data-resolved-theme="light"]) .bg-credit,
+    body:is([data-theme="light"], [data-theme="day"], [data-theme="daylight"], [data-mode="light"], [data-color-scheme="light"], .light-mode, .light-theme, .theme-light, .day-mode, .light) .bg-credit {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: rgba(15, 23, 42, 0.65);
     }
 
     /* Responsive Mobile & Tablet Adjustments */
@@ -311,12 +603,18 @@
 
       .highlight-text h3 {
         font-size: 1.22rem;
+        padding-right: 36px;
       }
 
       .research-highlight::after {
         font-size: 1.8rem;
         top: 12px;
         right: 16px;
+      }
+
+      .paper-btn {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -326,7 +624,7 @@
 
 <header>
   <h1>Research Highlights</h1>
-  <p>Exoplanet Transmission Spectroscopy • Astronomical Instrumentation • Observational Systematics</p>
+  <p>Exoplanet Transmission Spectroscopy &bull; Astronomical Instrumentation &bull; Observational Systematics</p>
 
   <!-- UNIVERSAL STICKY NAVIGATION WITH SUBSECTION & "MORE" DROPDOWNS -->
   <nav>
@@ -346,18 +644,19 @@
       </div>
     </div>
 
-    <!-- Publications Dropdown -->
+    <!-- Publications Dropdown (Synced with publications.html) -->
     <div class="nav-dropdown" tabindex="0">
       <a href="publications.html">Publications</a>
       <div class="dropdown-content">
         <span class="dropdown-label">Publications</span>
         <a href="publications.html#journals">Journal Articles</a>
         <a href="publications.html#proceedings">Conference Proceedings</a>
+        <a href="publications.html#book-chapters">Book Chapters</a>
         <a href="publications.html#manuscripts">Manuscripts in Prep</a>
       </div>
     </div>
 
-    <!-- "More" Dropdown matching index.html structure -->
+    <!-- "More" Dropdown matching site structure -->
     <div class="nav-dropdown more-menu" tabindex="0">
       <span>More</span>
       <div class="dropdown-content">
@@ -368,6 +667,7 @@
         <a href="ul.html">Useful Links</a>
         <div class="dropdown-divider"></div>
         <span class="dropdown-label">Quick Navigation</span>
+        <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">Download Full CV (PDF)</a>
         <a href="contact.html">Get in Touch</a>
       </div>
     </div>
@@ -382,7 +682,7 @@
     <h2>Selected Doctoral Research</h2>
 
     <div class="subsection-switcher" tabindex="0">
-      <span class="subsection-switcher-btn">Jump to Section ▾</span>
+      <span class="subsection-switcher-btn">Jump to Section &#9662;</span>
       <div class="dropdown-content">
         <span class="dropdown-label">Research</span>
         <a href="#adc-tmt">1. Broadband ADC (TMT)</a>
@@ -414,8 +714,12 @@
 
   <!-- 1. HROS-TMT -->
   <div class="research-highlight" id="adc-tmt">
-    <div class="figure">
-      <img src="images/tmt.jpg" alt="Broadband Atmospheric Dispersion Corrector for HROS-TMT">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge Broadband ADC figure">
+      <img
+        src="images/tmt.jpg"
+        alt="Broadband Atmospheric Dispersion Corrector for HROS-TMT"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=HROS-TMT+Broadband+ADC';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -428,8 +732,8 @@
       </p>
 
       <p>
-        The design provides wavelength coverage from 0.31–1.0 µm and maintains residual
-        atmospheric dispersion below 0.25 arcsec over zenith angles from 0° to 60°.
+        The design provides wavelength coverage from 0.31–1.0 &micro;m and maintains residual
+        atmospheric dispersion below 0.25 arcsec over zenith angles from 0&deg; to 60&deg;.
       </p>
 
       <p class="importance">
@@ -437,14 +741,43 @@
         precision spectroscopy. This design provides a solution for broadband observations
         with future extremely large telescopes.
       </p>
+
+      <!-- Verified CV Paper Links -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1093/rasti/rzaf057" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>RASTI Journal Paper (2025)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a class="paper-btn secondary" href="https://doi.org/10.1117/12.2677192" target="_blank" rel="noopener noreferrer">
+          <span>Proc. SPIE (2023)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 
 
   <!-- 2. Hanle Dispersion -->
   <div class="research-highlight" id="hanle-dispersion">
-    <div class="figure">
-      <img src="images/dispersion.jpg" alt="Atmospheric dispersion measurements at Hanle">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge Hanle Atmospheric Dispersion figure">
+      <img
+        src="images/dispersion.jpg"
+        alt="Atmospheric dispersion measurements at Hanle"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=Hanle+Atmospheric+Dispersion';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -467,14 +800,37 @@
         and are directly relevant for precision spectroscopy and atmospheric dispersion
         correction.
       </p>
+
+      <!-- Verified CV Paper Links -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1007/978-981-92-9632-3_43" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>Springer Book Chapter (2026)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a class="paper-btn status-prep" href="publications.html#manuscripts">
+          <span>HFOSC Manuscript in Prep &rarr;</span>
+        </a>
+      </div>
     </div>
   </div>
 
 
   <!-- 3. Systematics -->
   <div class="research-highlight" id="mots-systematics">
-    <div class="figure">
-      <img src="images/systematics.jpg" alt="Systematics in multi-object transmission spectroscopy">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge MOTS Systematics figure">
+      <img
+        src="images/systematics.jpg"
+        alt="Systematics in multi-object transmission spectroscopy"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=Transmission+Systematics';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -498,14 +854,43 @@
         spectra is essential for distinguishing genuine planetary signals from
         observational systematics.
       </p>
+
+      <!-- Verified CV Paper Links -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1117/12.3104493" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>SPIE Vol. 13626 (2026)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a class="paper-btn secondary" href="https://doi.org/10.1117/12.3063572" target="_blank" rel="noopener noreferrer">
+          <span>2D GP Approach &middot; SPIE (2025)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 
 
   <!-- 4. KELT-9 b -->
   <div class="research-highlight" id="kelt9b-feii">
-    <div class="figure">
-      <img src="images/sys.jpg" alt="Possible Fe II detection in KELT-9 b">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge KELT-9 b Fe II figure">
+      <img
+        src="images/sys.jpg"
+        alt="Possible Fe II detection in KELT-9 b"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=KELT-9+b+Fe+II+Analysis';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -526,14 +911,39 @@
         extremely irradiated atmosphere. Detecting ionized species such as Fe II
         helps probe the composition and physical conditions of its atmosphere.
       </p>
+
+      <!-- Verified CV Paper Links -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1117/12.3064331" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>HESP Assessment &middot; SPIE (2025)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <a class="paper-btn status-prep" href="publications.html#manuscripts">
+          <span>KELT-9 b Manuscript in Prep &rarr;</span>
+        </a>
+      </div>
     </div>
   </div>
 
 
   <!-- 5. MO-HRTS -->
   <div class="research-highlight" id="mo-hrts">
-    <div class="figure">
-      <img src="images/mohrts.jpg" alt="Multi-Object High-Resolution Transmission Spectroscopy simulations">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge MO-HRTS simulations figure">
+      <img
+        src="images/mohrts.jpg"
+        alt="Multi-Object High-Resolution Transmission Spectroscopy simulations"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=MO-HRTS+Simulations';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -555,14 +965,35 @@
         toward combining the complementary strengths of low- and high-resolution
         transmission spectroscopy in future multi-object spectroscopic observations.
       </p>
+
+      <!-- Verified CV Paper Link -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1117/12.3064406" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Proc. SPIE (2025)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 
 
   <!-- 6. Fiber Positioning -->
   <div class="research-highlight" id="elt-fiber">
-    <div class="figure">
-      <img src="images/fiber.jpg" alt="Multi-functional fiber positioning system">
+    <div class="figure" tabindex="0" role="button" aria-label="Enlarge ELT Fiber Positioning figure">
+      <img
+        src="images/fiber.jpg"
+        alt="Multi-functional fiber positioning system"
+        onerror="this.onerror=null;this.src='https://placehold.co/800x520/0e1018/cbd5e1?text=ELT+Fiber+Positioning';"
+      >
     </div>
 
     <div class="highlight-text">
@@ -585,65 +1016,358 @@
         the number of simultaneously observed targets directly improves scientific
         efficiency.
       </p>
+
+      <!-- Verified CV Paper Link -->
+      <div class="paper-links">
+        <a class="paper-btn" href="https://doi.org/10.1117/12.3019098" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Proc. SPIE (2024)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
+  </div>
+
+
+  <!-- Complete Publication List CTA -->
+  <div class="all-pubs-cta">
+    <p>Looking for the full list of journal articles, conference proceedings, book chapters, and manuscripts?</p>
+    <a class="button" href="publications.html">View All Publications &rarr;</a>
   </div>
 
 </section>
 
 <!-- Lightbox Container for Enlarging Figures -->
-<div class="lightbox-overlay" id="figure-lightbox" aria-hidden="true">
+<div class="lightbox-overlay" id="figure-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged research figure preview">
+  <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close enlarged figure">&times;</button>
   <img src="" alt="Enlarged Research Figure" id="lightbox-img">
 </div>
 
 <footer>
-  <p>© Manjunath Bestha</p>
+  <p>&copy; Manjunath Bestha</p>
 </footer>
 
 <script>
-  // 1. Scroll-Triggered Reveal for Research Highlight Cards
   document.addEventListener("DOMContentLoaded", function () {
-    const cards = document.querySelectorAll(".research-highlight");
+    // 1. Scroll-Triggered Reveal for Research Highlight Cards
+    try {
+      const cards = document.querySelectorAll(".research-highlight");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
 
-    cards.forEach((card) => observer.observe(card));
+        cards.forEach((card) => observer.observe(card));
+      } else {
+        // Fallback for older browsers without IntersectionObserver
+        cards.forEach((card) => card.classList.add("in-view"));
+      }
+    } catch (err) {
+      document.querySelectorAll(".research-highlight").forEach((card) => card.classList.add("in-view"));
+    }
 
-    // 2. Click-to-Enlarge Figure Lightbox
+    // 2. Click & Keyboard-Accessible Figure Lightbox
     const lightbox = document.getElementById("figure-lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
-    const figures = document.querySelectorAll(".research-highlight .figure img");
+    const closeBtn = document.getElementById("lightbox-close-btn");
+    const figureContainers = document.querySelectorAll(".research-highlight .figure");
 
-    figures.forEach((img) => {
-      img.parentElement.addEventListener("click", () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add("active");
-        lightbox.setAttribute("aria-hidden", "false");
+    function openLightbox(img) {
+      if (!img || !lightbox || !lightboxImg) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    figureContainers.forEach((container) => {
+      const img = container.querySelector("img");
+      container.addEventListener("click", () => openLightbox(img));
+      container.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(img);
+        }
       });
     });
 
-    lightbox.addEventListener("click", () => {
-      lightbox.classList.remove("active");
-      lightbox.setAttribute("aria-hidden", "true");
-    });
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+    }
+
+    if (lightboxImg) {
+      // Prevent closing when clicking directly on the enlarged figure itself
+      lightboxImg.addEventListener("click", (e) => e.stopPropagation());
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener("click", closeLightbox);
+    }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("active")) {
-        lightbox.classList.remove("active");
-        lightbox.setAttribute("aria-hidden", "true");
+      if (e.key === "Escape" && lightbox && lightbox.classList.contains("active")) {
+        closeLightbox();
       }
     });
   });
+
+  // 3. Fallback Theme Switcher — ONLY activates if external theme.js fails to load (e.g., standalone Preview)
+  window.addEventListener("load", function () {
+    if (!window.__themeScriptMissing) return;
+
+    const THEMES = [
+      {
+        name: "Obsidian",
+        vars: {
+          "--background": "#060608",
+          "--background-soft": "#0b0b10",
+          "--panel": "rgba(14, 14, 20, 0.88)",
+          "--panel-light": "rgba(20, 20, 28, 0.94)",
+          "--panel-solid": "#09090e",
+          "--border": "rgba(255, 255, 255, 0.09)",
+          "--border-hover": "rgba(203, 213, 225, 0.4)",
+          "--text": "#cbd5e1",
+          "--text-muted": "#94a3b8",
+          "--heading": "#ffffff",
+          "--accent": "#94a3b8",
+          "--accent-hover": "#ffffff",
+          "--accent-royal": "#334155",
+          "--accent-glow": "rgba(255, 255, 255, 0.08)",
+          "--shadow-soft": "0 20px 50px rgba(0, 0, 0, 0.75)",
+          "--shadow-hover": "0 24px 48px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 255, 255, 0.08)"
+        }
+      },
+      {
+        name: "Deep Blue",
+        vars: {
+          "--background": "#040914",
+          "--background-soft": "#081226",
+          "--panel": "rgba(12, 22, 42, 0.78)",
+          "--panel-light": "rgba(16, 30, 56, 0.92)",
+          "--panel-solid": "#071020",
+          "--border": "rgba(147, 197, 253, 0.16)",
+          "--border-hover": "rgba(147, 197, 253, 0.48)",
+          "--text": "#dbeafe",
+          "--text-muted": "#93c5fd",
+          "--heading": "#f0f9ff",
+          "--accent": "#60a5fa",
+          "--accent-hover": "#bae6fd",
+          "--accent-royal": "#1d4ed8",
+          "--accent-glow": "rgba(96, 165, 250, 0.14)",
+          "--shadow-soft": "0 20px 50px rgba(2, 6, 23, 0.78)",
+          "--shadow-hover": "0 24px 48px rgba(2, 6, 23, 0.92), 0 0 28px rgba(96, 165, 250, 0.18)"
+        }
+      },
+      {
+        name: "Daylight",
+        vars: {
+          "--background": "#f8fafc",
+          "--background-soft": "#f1f5f9",
+          "--panel": "rgba(255, 255, 255, 0.9)",
+          "--panel-light": "rgba(241, 245, 249, 0.96)",
+          "--panel-solid": "#e2e8f0",
+          "--border": "rgba(15, 23, 42, 0.12)",
+          "--border-hover": "rgba(15, 23, 42, 0.35)",
+          "--text": "#334155",
+          "--text-muted": "#64748b",
+          "--heading": "#0f172a",
+          "--accent": "#334155",
+          "--accent-hover": "#0f172a",
+          "--accent-royal": "#1e293b",
+          "--accent-glow": "rgba(15, 23, 42, 0.08)",
+          "--shadow-soft": "0 16px 40px rgba(15, 23, 42, 0.08)",
+          "--shadow-hover": "0 20px 48px rgba(15, 23, 42, 0.15)"
+        }
+      }
+    ];
+
+    let activeIndex = 0;
+    try {
+      const saved = localStorage.getItem("mb_preview_theme");
+      const found = THEMES.findIndex((t) => t.name === saved);
+      if (found >= 0) activeIndex = found;
+    } catch (e) {
+      // Ignore storage access errors in restricted preview iframes
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fallback-theme-toggle";
+    btn.setAttribute("aria-label", "Switch color theme");
+
+    function applyTheme(index) {
+      const theme = THEMES[index];
+      Object.entries(theme.vars).forEach(([key, value]) => {
+        document.documentElement.style.setProperty(key, value);
+      });
+      document.documentElement.setAttribute("data-theme", theme.name.toLowerCase().replace(/\s+/g, "-"));
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span>Theme: ${theme.name}</span>
+      `;
+      try {
+        localStorage.setItem("mb_preview_theme", theme.name);
+      } catch (e) {
+        // Ignore storage write errors in restricted preview iframes
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      activeIndex = (activeIndex + 1) % THEMES.length;
+      applyTheme(activeIndex);
+    });
+
+    applyTheme(activeIndex);
+    document.body.appendChild(btn);
+  });
+
+  // 4. Theme Sync Bridge: mirrors non-standard theme.js light markers or light background values
+  // onto html[data-resolved-theme="light"] without interfering with dark mode or creating loops.
+  (function () {
+    const root = document.documentElement;
+    const LIGHT_TOKEN_RE = /\b(light|day|daylight|sun)(?:[-_](mode|theme))?\b/i;
+    const DARK_TOKEN_RE = /\b(dark|night|obsidian|moon)(?:[-_](mode|theme))?\b/i;
+    let isSyncing = false;
+
+    function parseColorLuminance(colorStr) {
+      if (!colorStr) return null;
+      const val = colorStr.trim();
+      if (!val || val === "transparent") return null;
+
+      let r, g, b, a = 1;
+      const rgbMatch = val.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+      const hexMatch = val.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+
+      if (rgbMatch) {
+        r = parseFloat(rgbMatch[1]);
+        g = parseFloat(rgbMatch[2]);
+        b = parseFloat(rgbMatch[3]);
+        if (rgbMatch[4] !== undefined) a = parseFloat(rgbMatch[4]);
+      } else if (hexMatch) {
+        const hex = hexMatch[1].length === 3
+          ? hexMatch[1].split("").map((ch) => ch + ch).join("")
+          : hexMatch[1];
+        r = parseInt(hex.slice(0, 2), 16);
+        g = parseInt(hex.slice(2, 4), 16);
+        b = parseInt(hex.slice(4, 6), 16);
+      } else {
+        return null;
+      }
+
+      if (a < 0.2) return null;
+      const toLinear = (c) => {
+        const s = Math.max(0, Math.min(255, c)) / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+    }
+
+    function collectStateTokens(el) {
+      if (!el) return "";
+      const parts = [el.className && typeof el.className === "string" ? el.className : ""];
+      Array.from(el.attributes).forEach((attr) => {
+        if (attr.name.startsWith("data-") && attr.name !== "data-resolved-theme") {
+          parts.push(attr.value || "");
+        }
+      });
+      return parts.join(" ");
+    }
+
+    function syncThemeState() {
+      if (isSyncing) return;
+      isSyncing = true;
+      try {
+        const tokens = `${collectStateTokens(root)} ${collectStateTokens(document.body)}`;
+        let shouldBeLight = false;
+
+        if (DARK_TOKEN_RE.test(tokens)) {
+          shouldBeLight = false;
+        } else if (LIGHT_TOKEN_RE.test(tokens)) {
+          shouldBeLight = true;
+        } else {
+          const hadAttr = root.getAttribute("data-resolved-theme") === "light";
+          if (hadAttr) root.removeAttribute("data-resolved-theme");
+
+          const rootStyles = getComputedStyle(root);
+          const candidateColors = [
+            document.body ? getComputedStyle(document.body).backgroundColor : "",
+            rootStyles.getPropertyValue("--background"),
+            rootStyles.getPropertyValue("--bg"),
+            rootStyles.getPropertyValue("--bg-color")
+          ];
+          shouldBeLight = candidateColors.some((c) => {
+            const lum = parseColorLuminance(c);
+            return lum !== null && lum > 0.55;
+          });
+        }
+
+        if (shouldBeLight) {
+          if (root.getAttribute("data-resolved-theme") !== "light") {
+            root.setAttribute("data-resolved-theme", "light");
+          }
+        } else if (root.hasAttribute("data-resolved-theme")) {
+          root.removeAttribute("data-resolved-theme");
+        }
+      } catch (err) {
+        // Leave theme untouched if computed styles cannot be read
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    const observerConfig = {
+      attributes: true,
+      attributeFilter: [
+        "class",
+        "style",
+        "data-theme",
+        "data-mode",
+        "data-color-scheme",
+        "data-appearance",
+        "data-ui-theme",
+        "data-bs-theme"
+      ]
+    };
+
+    const observer = new MutationObserver(syncThemeState);
+    observer.observe(root, observerConfig);
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.body) observer.observe(document.body, observerConfig);
+      syncThemeState();
+    });
+    window.addEventListener("load", syncThemeState);
+    syncThemeState();
+  })();
 </script>
 
 </body>
